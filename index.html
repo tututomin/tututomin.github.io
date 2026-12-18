@@ -434,6 +434,9 @@ html.case-fluxo .pagina{display:none}
 .linha--pequenas .linha-itens{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr))}
 .linha--pequenas .moldura{aspect-ratio:1;background:#fff}
 .linha--pequenas .moldura img{object-fit:scale-down}
+/* Solo: uma imagem vertical sozinha, centralizada, com largura máxima (280px no celular) */
+.linha--solo .linha-itens{justify-content:center}
+.linha--solo .item{flex:0 1 420px;max-width:420px}
 /* Carrossel: fileira que rola pro lado (snap) e sangra até a borda direita da tela */
 .carrossel{margin-right:calc(50% - 50vw);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
 .carrossel::-webkit-scrollbar{display:none}
@@ -554,6 +557,7 @@ html.case-fluxo .pagina{display:none}
   .linha--feed .linha-itens{flex-wrap:wrap;justify-content:center}
   .linha--feed .item{flex:0 0 calc(50% - var(--g-img) / 2)}
   .linha--feed .item:first-child{flex:0 0 100%;max-width:300px}
+  .linha--solo .item{flex-basis:280px;max-width:280px}
   .linha--quatro .item{flex:0 0 calc(50% - var(--g-img) / 2)}
   .slide{width:78vw}
   .videos{grid-template-columns:minmax(0, 1fr);gap:40px}
@@ -881,6 +885,7 @@ html.case-fluxo .pagina{display:none}
             <button class="copiar" type="button" data-email="arthurtomin@gmail.com" hidden>Copiar e-mail</button>
           </div>
           <ul class="redes" data-fade>
+            <li><a class="link" href="https://wa.me/5511974109267?text=Oi%2C%20Arthur!%20Vi%20seu%20portf%C3%B3lio." target="_blank" rel="noopener">WhatsApp</a></li>
             <li><a class="link" href="https://www.linkedin.com/in/arthur-tomin-riccio-7b43441b0/" target="_blank" rel="noopener">LinkedIn</a></li>
             <li><a class="link" href="https://www.instagram.com/t_tomiin/" target="_blank" rel="noopener">Instagram</a></li>
             <!-- Behance (https://www.behance.net/arthurtomin1) volta quando for atualizado -->
@@ -1446,6 +1451,24 @@ html.case-fluxo .pagina{display:none}
             <div class="linha-itens">
               <div class="item" style="--r:0.8000"><div class="moldura" data-imagem><img src="img/davila/09-boas-festas.jpg" width="1600" height="2000" loading="lazy" decoding="async" alt="Post: boas festas"></div><p class="legenda">Fim de ano, sem foto e no mesmo sistema</p></div>
               <div class="item" style="--r:0.8000"><div class="moldura" data-imagem><img src="img/davila/10-reducao-da-jornada.jpg" width="1600" height="2000" loading="lazy" decoding="async" alt="Post: redução da jornada"></div></div>
+            </div>
+          </figure>
+          <div class="grade c-paragrafo">
+            <div class="c-paragrafo-in">
+              <p class="c-texto" data-fade>Também desenhei o calendário de mesa de 2027 do escritório, com as ondas e o vinho da identidade. Os dois semestres ficam na mesma folha, que dobra e vira cavalete.</p>
+            </div>
+          </div>
+          <figure class="linha linha--dupla">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.4728"><div class="moldura" data-imagem><img src="img/davila/13-calendario-jan-jun.jpg" width="2000" height="1358" loading="lazy" decoding="async" alt="Calendário de mesa 2027 do D'Avila e Coelho, lado de janeiro a junho, com os feriados marcados em vinho"></div></div>
+              <div class="item" style="--r:1.4728"><div class="moldura" data-imagem><img src="img/davila/14-calendario-jul-dez.jpg" width="2000" height="1358" loading="lazy" decoding="async" alt="Calendário de mesa 2027 do D'Avila e Coelho, lado de julho a dezembro"></div></div>
+            </div>
+            <figcaption class="legenda">Calendário de mesa 2027, em cavalete: um lado pra cada semestre, com os feriados marcados</figcaption>
+          </figure>
+          <!-- planificação: sozinha e centralizada (até 420px; 280px no celular), fora do parallax pra não cortar a borda da folha -->
+          <figure class="linha linha--solo">
+            <div class="linha-itens">
+              <div class="item" style="--r:0.5616"><div class="moldura" data-imagem><img src="img/davila/15-calendario-planificacao.jpg" width="1797" height="3200" loading="lazy" decoding="async" alt="Planificação do calendário de mesa, com os dois lados na mesma folha e a dobra no meio"></div><p class="legenda">A folha aberta, antes da dobra (arte final, ainda não impressa)</p></div>
             </div>
           </figure>
         </div>
@@ -2559,9 +2582,9 @@ html.case-fluxo .pagina{display:none}
         });
 
         // Parallax nas galerias: a imagem anda dentro da moldura (8% da altura no total).
-        // Fora: posts, pequenas, ilustrações, o feed do D'Avila (print de tela, não pode cortar), carrosséis e vídeos. A imagem fica 8% mais alta pra não abrir borda.
+        // Fora: posts, pequenas, ilustrações, o feed do D'Avila (print de tela, não pode cortar), as imagens solo, carrosséis e vídeos. A imagem fica 8% mais alta pra não abrir borda.
         art.querySelectorAll('.c-fluxo .moldura').forEach(function (m) {
-          if (m.closest('.linha--posts, .linha--pequenas, .linha--ilustras, .linha--feed, .carrossel, .videos')) return;
+          if (m.closest('.linha--posts, .linha--pequenas, .linha--ilustras, .linha--feed, .linha--solo, .carrossel, .videos')) return;
           var img = m.querySelector('img');
           if (!img) return;
           gsap.set(img, { top: '-4%', height: '108%' });
