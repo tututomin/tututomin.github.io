@@ -1,0 +1,3199 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arthur de Tomin · Portfólio</title>
+<meta name="description" content="Estudante de Design no Mackenzie e designer no Estúdio Cori. Faço marca, embalagem e ilustração.">
+<meta name="theme-color" content="#0F4C81">
+
+<!-- Open Graph (prévia do link no WhatsApp, LinkedIn, e-mail) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Arthur de Tomin · Portfólio">
+<meta property="og:description" content="Estudante de Design no Mackenzie e designer no Estúdio Cori. Faço marca, embalagem e ilustração.">
+<!-- TROCAR: depois de publicar, coloque o endereço completo (https://...) no og:image e adicione <meta property="og:url"> -->
+<meta property="og:image" content="img/og-imagem.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Oi, eu sou o Arthur. Branding, embalagem e ilustração.">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Favicon provisório: quadrado azul com AT em off-white -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230F4C81'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='700' letter-spacing='-1' fill='%23F2EEE6'%3EAT%3C/text%3E%3C/svg%3E">
+
+<!-- Conexões antecipadas -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
+<!-- Fonte: Stack Sans (Headline nos títulos, Text no resto) -->
+<link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@500;700&family=Stack+Sans+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.11/dist/lenis.css">
+
+<!-- Marca o documento como "com JS" antes de pintar.
+     Plano B: se o JS principal não rodar em 4 s (CDN fora do ar), volta tudo pro modo estático e visível. -->
+<script>
+(function (d) {
+  d.classList.remove('no-js');
+  d.classList.add('js', 'anima');
+  setTimeout(function () {
+    if (!d.classList.contains('pronto')) { d.classList.remove('js'); d.classList.remove('anima'); }
+  }, 4000);
+})(document.documentElement);
+</script>
+
+<style>
+/* =========================================================
+   01. TOKENS (cores, tipo, grade, motion)
+   ========================================================= */
+:root{
+  /* Cores: só estas três, na proporção 60/30/10 */
+  --azul:#0F4C81;      /* PANTONE 19-4052 Classic Blue, 60% */
+  --offwhite:#F2EEE6;  /* 30% */
+  --laranja:#FF6B3D;   /* 10%, só em detalhe */
+
+  /* Derivados: só transparência das cores acima */
+  --azul-80:rgba(15, 76, 129, .8);    /* texto secundário sobre o off-white (0.8 pra passar AA) */
+  --azul-20:rgba(15, 76, 129, .2);    /* filetes sobre o off-white */
+  --azul-10:rgba(15, 76, 129, .1);    /* fundo de imagem carregando, sobre o off-white */
+  --off-72:rgba(242, 238, 230, .72);  /* texto secundário sobre o azul (passa AA) */
+  --off-30:rgba(242, 238, 230, .3);   /* filetes sobre o azul */
+  --escurece:rgba(0, 0, 0, .18);      /* placeholder e véu sobre o azul */
+
+  /* Tipografia */
+  --f-titulo:"Stack Sans Headline", "Helvetica Neue", Arial, sans-serif;
+  --f-texto:"Stack Sans Text", "Helvetica Neue", Arial, sans-serif;
+  --step--1:clamp(0.78rem, 0.75rem + 0.15vw, 0.86rem);
+  --step-0:clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+  --step-1:clamp(1.3rem, 1.15rem + 0.7vw, 1.75rem);
+  --step-2:clamp(2rem, 1.5rem + 2.2vw, 3.5rem);
+  --step-3:clamp(3rem, 1.8rem + 5.5vw, 7rem);
+  --step-4:clamp(3.5rem, 1.5rem + 9vw, 10rem);
+  --manchete:clamp(3.5rem, 1.975rem + 8.64vw, 9.75rem);  /* 64px no celular, 156px em 1440 */
+  --nome-indice:clamp(1.75rem, 1.1rem + 3.1vw, 4.25rem);
+  /* Entrelinha dos nomes de projeto (card, título do case, "Próximo projeto"). Acento maiúsculo vai a 0,91em
+     da base e as letras de cima descem 0,02em: com 1.02 sobram 0,09em entre as linhas (TRÊS, DIÁLOGO). */
+  --entrelinha-nome:1.02;
+
+  /* Grade e ritmo */
+  --margem:clamp(20px, 5vw, 96px);
+  --gap:24px;
+  --secao:clamp(96px, 14vh, 200px);
+  --largura:1440px;
+  /* Imagens: um raio só pra tudo (esteira, cards, capas, galerias, vídeos) e um espaço só entre elas */
+  --raio:14px;
+  --g-img:16px;
+  /* Folhas da home: canto de cima de cada seção que sobe e o véu da que fica atrás */
+  --raio-folha:28px;
+  --veu-folha:#07243D;  /* o azul com metade de preto: só pro véu que escurece a folha de trás */
+  /* Altura dos quadros da esteira (4:5) */
+  --quadro-h:max(460px, 68vh);
+
+  /* Motion (as mesmas curvas e durações estão no JS, seção 00) */
+  --ease-saida:cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-traco:cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-io:cubic-bezier(0.76, 0, 0.24, 1);
+  --t-curta:220ms;
+  --t-media:480ms;
+  --t-longa:760ms;
+}
+
+/* =========================================================
+   02. BASE
+   ========================================================= */
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--azul);color:var(--offwhite);scrollbar-gutter:stable;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html:not(.js){scroll-behavior:smooth}
+/* Lenis parado já bloqueia a roda do mouse; a barra de rolagem continua no lugar (sem faixa nem pulo) */
+html.js.lenis.lenis-stopped{overflow:visible}
+body{margin:0;background:var(--azul);color:var(--offwhite);font-family:var(--f-texto);font-size:var(--step-0);line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+img,video,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+strong{font-weight:700}
+::selection{background:var(--laranja);color:var(--azul)}
+:focus-visible{outline:3px solid var(--laranja);outline-offset:3px;box-shadow:0 0 0 3px var(--azul)}
+[tabindex="-1"]:focus-visible{outline:none;box-shadow:none}
+/* Com o JS rodando, o contorno só aparece depois de usar o Tab (clique, toque e foco por script não deixam contorno) */
+.js:not(.teclado) :focus-visible{outline:none;box-shadow:none}
+[hidden]{display:none !important}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Pular direto pro trabalho (aparece só no Tab) */
+.pular{position:absolute;left:var(--margem);top:-120px;z-index:100;background:var(--laranja);color:var(--azul);padding:12px 16px;font-weight:700;border-radius:999px}
+.pular:focus-visible{top:12px}
+
+/* =========================================================
+   03. GRADE E TIPOS QUE SE REPETEM
+   ========================================================= */
+.wrap{width:100%;max-width:calc(var(--largura) + 2 * var(--margem));margin-inline:auto;padding-inline:var(--margem)}
+.grade{display:grid;grid-template-columns:repeat(12, minmax(0, 1fr));column-gap:var(--gap)}
+.secao{padding-block:var(--secao)}
+
+.rotulo{font:700 var(--step--1)/1.3 var(--f-texto);text-transform:uppercase;letter-spacing:.1em}
+.titulo-secao{font:700 var(--step-3)/.88 var(--f-titulo);letter-spacing:-.04em;text-transform:uppercase}
+.titulo-grande{font:700 var(--step-4)/.86 var(--f-titulo);letter-spacing:-.045em;text-transform:uppercase}
+
+/* Máscara das linhas do SplitText: folga pra acento e cedilha não cortarem */
+.ln-mask{padding-block:.12em;margin-block:-.12em}
+
+/* Link com sublinhado laranja: desenha da esquerda, some pela direita */
+.link{position:relative;display:inline-block}
+/* O mesmo traço serve de filete do card de projeto (embaixo da imagem): uma linguagem só */
+.link::after,
+.card-texto::before{content:"";position:absolute;left:0;right:0;height:max(2px, .07em);background:var(--laranja);transform:scaleX(0);transform-origin:right center;transition:transform var(--t-media) var(--ease-traco)}
+.link::after{bottom:-.14em}
+.card-texto::before{top:-10px}
+html:not(.js) .link:focus-visible::after,
+html:not(.js) .card-link:focus-visible .card-texto::before,
+.teclado .link:focus-visible::after,
+.teclado .card-link:focus-visible .card-texto::before{transform:scaleX(1);transform-origin:left center}
+@media (hover:hover){
+  .link:hover::after,
+  .card-link:hover .card-texto::before{transform:scaleX(1);transform-origin:left center}
+}
+
+/* Botão principal (laranja, texto azul). 19px bold = "texto grande" pro contraste AA */
+.botao{display:inline-flex;align-items:center;background:var(--laranja);color:var(--azul);font:700 1.1875rem/1 var(--f-texto);padding:.8em 1.15em;white-space:nowrap;border-radius:999px}
+
+/* =========================================================
+   04. BARRA DO TOPO
+   ========================================================= */
+.pagina{position:relative;z-index:1}
+.barra{position:absolute;top:0;left:0;right:0;z-index:5;padding-top:clamp(16px, 3.2vh, 32px)}
+.barra .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.marca{font:700 22px/1 var(--f-titulo);text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap}
+.nav ul{display:flex;align-items:center;gap:clamp(18px, 2.4vw, 32px)}
+.nav .link{font-size:16px;font-weight:500}
+
+/* =========================================================
+   05. HERO (modelo B: bloco de cor)
+   ========================================================= */
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-top:clamp(80px, 11vh, 120px);padding-bottom:clamp(20px, 3.5vh, 40px)}
+.hero > .wrap{flex:1 0 auto;display:flex;flex-direction:column}
+/* container: o título mede a largura útil (cqi = 1% dela) */
+.hero-meio{padding-block:clamp(8px, 2vh, 28px) clamp(16px, 2.5vh, 32px);display:flex;flex-direction:column;gap:clamp(18px, 3vh, 28px);container-type:inline-size}
+.hero-topo{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px}
+
+.hero-rotulo{color:var(--offwhite)}
+.hero-sub{font:500 var(--step-1)/1.2 var(--f-titulo);letter-spacing:-.01em}
+
+/* Título de margem a margem em duas linhas, quebrando depois de "OI,": "EU SOU O ARTHUR." mede 8,04em na Stack Sans,
+   então 12,4cqi enche a largura útil. A primeira linha (vw) é a reserva pra navegador sem container query. */
+.manchete{font:700 var(--manchete)/.84 var(--f-titulo);font-size:clamp(2rem, 11.2vw, 15rem);font-size:clamp(2rem, 12.4cqi, 15rem);letter-spacing:-.045em;text-transform:uppercase;white-space:nowrap}
+
+.hero-texto{font-size:clamp(1.05rem, .95rem + .35vw, 1.25rem);line-height:1.4;max-width:40ch}
+/* Esteira: de ponta a ponta da tela, logo abaixo da manchete. Quadros verticais 4:5 de --quadro-h de altura;
+   eles passam da primeira dobra de propósito, pra convidar a rolar. */
+.hero{overflow-x:clip}
+.hero-pe{flex:none;display:flex;flex-direction:column}
+.esteira{display:flex;margin-inline:calc(50% - 50vw);padding-inline:var(--margem);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--margem);scrollbar-width:none;overscroll-behavior-x:contain}
+.esteira::-webkit-scrollbar{display:none}
+/* Com animação (JS), a esteira anda sozinha: sem barra, sem snap, sem padding (o loop precisa começar no zero) */
+.esteira.viva{overflow:hidden;scroll-snap-type:none;padding-inline:0}
+.esteira-trilho{flex:none;display:flex;gap:var(--g-img)}
+.esteira.viva .esteira-trilho{padding-right:var(--g-img);will-change:transform}
+.esteira-item{flex:none;display:flex;width:calc(var(--quadro-h) * .8);scroll-snap-align:start}
+.mini{flex:1;display:flex;flex-direction:column;gap:12px}
+.mini-moldura{position:relative;display:block;flex:none;height:var(--quadro-h);overflow:hidden;border-radius:var(--raio);background:var(--escurece)}
+.mini-zoom{position:absolute;inset:0;transition:transform var(--t-longa) var(--ease-saida)}
+.mini-zoom img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* Easy Lift: o mesmo recorte do card (15% maior), pra logo e tagline aparecerem inteiros */
+.mini-zoom img.zoom-115{left:-7.5%;top:-7.5%;width:115%;height:115%;max-width:none}
+/* Giro: as outras imagens do case ficam empilhadas, escondidas pela máscara até a vez delas */
+.mini-giro{clip-path:inset(100% 0% 0% 0%)}
+.mini-legenda{font:700 16px/1.3 var(--f-texto)}
+@media (hover:hover){
+  .mini:hover .mini-zoom{transform:scale(1.05)}
+}
+
+/* =========================================================
+   05b. FOLHAS DA HOME
+   Hero, faixa + Trabalhos, Fora do branding, Sobre e Contato são folhas empilhadas.
+   Cada folha sobe por cima da anterior com os cantos de cima arredondados; o JS segura a de trás,
+   encolhe e escurece (só com animação). Sem JS ou com movimento reduzido, ficam uma embaixo da outra.
+   ========================================================= */
+/* As folhas de trás descem enquanto são cobertas; o recorte no main não deixa a última delas passar
+   por baixo do Contato, cobrir o rodapé nem aumentar a altura da página */
+#conteudo{overflow:clip}
+.folha{position:relative;background:var(--azul)}
+.folha + .folha{border-radius:var(--raio-folha) var(--raio-folha) 0 0;overflow:clip}
+/* Mesma cor da folha de trás: uma sombra suave em cima pra transição continuar visível */
+.folha--sombra{box-shadow:0 -18px 48px rgba(0, 0, 0, .28)}
+.folha-veu{position:absolute;inset:0;z-index:20;background:var(--veu-folha);opacity:0;pointer-events:none}
+
+/* =========================================================
+   06. CABEÇA DAS SEÇÕES
+   ========================================================= */
+.cabeca{align-items:end;row-gap:16px;margin-bottom:clamp(40px, 6vw, 88px)}
+.cabeca-titulos{grid-column:1 / 13;display:flex;flex-direction:column;gap:clamp(14px, 2vw, 22px)}
+/* Trabalhos selecionados: "SELECIONADOS" mede 6,9em na Stack Sans (com o espaçamento -0,045em),
+   então 14,5cqi enche a largura útil. "TRABALHOS" fica em cima, encostado na margem direita. */
+.cabeca-trabalho{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:clamp(20px, 3vw, 40px);container-type:inline-size}
+.titulo-trabalho{font:700 clamp(2.5rem, 13.9vw, 15rem)/.8 var(--f-titulo);font-size:clamp(2.5rem, 14.5cqi, 15rem);letter-spacing:-.045em;text-transform:uppercase;color:var(--offwhite)}
+.titulo-trabalho .tt-1,
+.titulo-trabalho .tt-2{display:block;white-space:nowrap}
+.titulo-trabalho .tt-1{text-align:right}
+/* Etiquetas em pílula por cima das letras, levemente tortas */
+.etiqueta{position:absolute;z-index:2;display:inline-block;padding:.5em .95em .55em;border-radius:999px;background:var(--laranja);color:var(--azul);font:700 clamp(.95rem, .7rem + 1vw, 1.6rem)/1 var(--f-texto);white-space:nowrap;pointer-events:none}
+.etiqueta--1{left:6%;top:calc(14.5cqi * .9);transform:rotate(-6deg)}
+.etiqueta--2{right:3%;top:calc(14.5cqi * .03);transform:rotate(5deg)}
+.cabeca-nota{align-self:flex-end;width:min(100%, 34ch);color:var(--off-72);font-size:var(--step-0)}
+
+/* =========================================================
+   07. FAIXA CORRENDO (entre o hero e o trabalho)
+   Duas cópias iguais lado a lado; a trilha anda -50% e recomeça sem emenda.
+   ========================================================= */
+.faixa{background:var(--offwhite);color:var(--azul);overflow:hidden;padding-block:clamp(14px, 1.6vw, 22px)}
+.faixa-trilho{display:flex;width:max-content;animation:faixa 60s linear infinite}
+.faixa-grupo{display:flex;flex-shrink:0}
+.faixa-grupo span{font:700 clamp(1.4rem, 1rem + 1.6vw, 2.6rem)/1 var(--f-titulo);letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap;padding-right:.6em}
+@keyframes faixa{to{transform:translateX(-50%)}}
+
+/* =========================================================
+   07b. TRABALHO (cards 4:5 em 2 colunas)
+   ========================================================= */
+.cards{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:clamp(48px, 6vw, 96px) var(--gap)}
+.card-link{display:flex;flex-direction:column;gap:20px}
+.card-img{position:relative;display:block;aspect-ratio:4 / 5;overflow:hidden;border-radius:var(--raio);background:var(--escurece)}
+.card-zoom{position:absolute;inset:0;transition:transform var(--t-longa) var(--ease-saida)}
+.card-zoom img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+/* Giro no hover: as fotos do data-giro ficam empilhadas por cima da capa, escondidas pela máscara */
+.card-zoom img.card-giro{position:absolute;inset:0;clip-path:inset(100% 0% 0% 0%)}
+/* Rodapé: logo redondo, nome e setor, botão de seta */
+.card-texto{position:relative;display:grid;grid-template-columns:56px minmax(0, 1fr) 48px;column-gap:16px;align-items:center}
+.cards--produto .card-texto{grid-template-columns:minmax(0, 1fr) 48px}
+.card-logo{width:56px;height:56px;border-radius:50%}
+.card-titulos{display:flex;flex-direction:column;gap:8px;min-width:0}
+.card-nome{font:700 var(--step-2)/var(--entrelinha-nome) var(--f-titulo);letter-spacing:-.035em;text-transform:uppercase}
+.card-setor{display:flex;align-items:flex-start;gap:8px;font:700 16px/1.25 var(--f-texto);text-transform:uppercase;letter-spacing:.08em;color:var(--off-72)}
+/* ponto laranja de 8px antes do setor, no meio da primeira linha (linha de 20px: (20 - 8) / 2 = 6px) */
+.card-setor::before{content:"";flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:var(--laranja)}
+.card-seta{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:var(--laranja);color:var(--azul);transition:transform var(--t-media) var(--ease-saida)}
+.card-seta svg{width:22px;height:22px;transition:transform var(--t-media) var(--ease-saida)}
+.teclado .card-link:focus-visible .card-seta{transform:scale(1.1)}
+.teclado .card-link:focus-visible .card-seta svg{transform:rotate(45deg)}
+@media (hover:hover){
+  .card-link:hover .card-zoom{transform:scale(1.04)}
+  .card-link:hover .card-seta{transform:scale(1.1)}
+  .card-link:hover .card-seta svg{transform:rotate(45deg)}
+}
+
+/* =========================================================
+   08. SOBRE (folha off-white)
+   ========================================================= */
+.sobre{background:var(--offwhite);color:var(--azul)}
+.sobre-corpo{row-gap:48px}
+.sobre-texto{grid-column:1 / 8;grid-row:1 / span 2;display:flex;flex-direction:column;gap:1.1em}
+.sobre-lead{font:500 var(--step-1)/1.3 var(--f-titulo);letter-spacing:-.01em;max-width:40ch}
+.sobre-texto p:not(.sobre-lead){max-width:52ch}
+.sobre-lado{grid-column:9 / 13;grid-row:2;display:flex;flex-direction:column;gap:44px}
+.sobre-foto{grid-column:9 / 13;grid-row:1;margin:0;aspect-ratio:4 / 5;border-radius:var(--raio);overflow:hidden;background:var(--azul-10)}
+.sobre-foto img{display:block;width:100%;height:100%;object-fit:cover}
+.sobre-lado .rotulo{margin-bottom:14px}
+.servicos li{font:700 var(--step-1)/1.1 var(--f-titulo);letter-spacing:-.02em;text-transform:uppercase;padding-block:12px;border-top:1px solid var(--azul-20)}
+.servicos li:last-child{border-bottom:1px solid var(--azul-20)}
+.etapas-bloco > .rotulo{margin-bottom:28px}
+.etapas{row-gap:48px}
+.etapa{grid-column:span 4;position:relative;padding-top:24px;display:flex;flex-direction:column;gap:12px}
+.etapa-filete{position:absolute;top:0;left:0;right:0;height:2px;background:var(--azul);transform-origin:left center}
+.etapa-num{font:700 var(--step-2)/1 var(--f-titulo);letter-spacing:-.03em;color:var(--laranja)}
+.etapa-titulo{font:700 var(--step-1)/1.05 var(--f-titulo);letter-spacing:-.02em;text-transform:uppercase}
+.etapa-texto{max-width:36ch}
+
+/* =========================================================
+   09. CONTATO E RODAPÉ
+   ========================================================= */
+.contato{padding-top:var(--secao);padding-bottom:clamp(56px, 9vw, 120px)}
+.contato-titulo{font:700 clamp(3rem, 1rem + 7.2vw, 8.5rem)/.86 var(--f-titulo);letter-spacing:-.045em;text-transform:uppercase}
+.contato-corpo{row-gap:clamp(28px, 4vw, 48px)}
+.contato-texto{grid-column:1 / 8;color:var(--off-72);max-width:46ch}
+.email-bloco{grid-column:1 / 13;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.email{font:500 clamp(1.25rem, .4rem + 5.4vw, 6rem)/1.05 var(--f-titulo);letter-spacing:-.035em;overflow-wrap:anywhere}
+.copiar{border:1.5px solid var(--offwhite);border-radius:999px;padding:10px 18px;font:700 14px/1 var(--f-texto);transition:background-color var(--t-curta) var(--ease-saida), color var(--t-curta) var(--ease-saida)}
+.copiar:hover{background:var(--offwhite);color:var(--azul)}
+.redes{grid-column:1 / 13;display:flex;flex-wrap:wrap;gap:12px 32px;font-weight:700}
+.rodape{border-top:1px solid var(--off-30);padding-block:22px;font-size:var(--step--1);color:var(--off-72)}
+.rodape .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+.rodape-fim{flex-basis:100%;color:var(--offwhite);font-weight:700}
+
+/* =========================================================
+   10. CAMADA DOS CASES
+   Com JS: durante as transições é uma folha fixa por cima da home;
+   com o case aberto, vira a própria página (.fluxo) e a home sai do fluxo.
+   Sem JS: os cases aparecem no fim da página.
+   ========================================================= */
+.camada{background:var(--offwhite);color:var(--azul)}
+.js .camada{position:fixed;inset:0;z-index:60;overflow:hidden;visibility:hidden}
+.js .camada.aberta{visibility:visible}
+.js .camada.fluxo{position:relative;inset:auto;z-index:auto;overflow:visible}
+html.case-fluxo .pagina{display:none}
+.camada-in{position:relative}
+.camada-barra{display:none}
+.js .camada-barra{display:block;position:sticky;top:0;z-index:3;height:0}
+/* O filete off-white faz o botão continuar visível quando passa pelos blocos azuis */
+.fechar{position:absolute;top:clamp(16px, 3.2vh, 32px);right:var(--margem);display:inline-flex;align-items:center;gap:10px;background:var(--azul);color:var(--offwhite);border:1.5px solid var(--offwhite);border-radius:999px;padding:12px 15px;font:700 15px/1 var(--f-texto)}
+.fechar svg{width:12px;height:12px;transition:transform var(--t-media) var(--ease-saida)}
+@media (hover:hover){
+  .fechar:hover svg{transform:rotate(90deg)}
+}
+
+/* Véu sobre a home quando o case abre (a home recua atrás) */
+/* Capa que segue o mouse no "Fora do branding" (só desktop, criada pelo JS) */
+.cursor-capa{position:fixed;left:0;top:0;z-index:50;width:280px;aspect-ratio:4 / 5;overflow:hidden;border-radius:var(--raio);pointer-events:none;visibility:hidden;opacity:0;background:var(--escurece)}
+.cursor-capa img{width:100%;height:100%;object-fit:cover}
+.cursor-capa img.foco-esq{position:absolute;left:-6.5%;top:-6.5%;width:113%;height:113%;max-width:none;filter:brightness(1.15)}
+/* Cortina do menu (criada pelo JS) */
+.cortina{position:fixed;inset:0;z-index:80;background:var(--azul);pointer-events:none;visibility:hidden}
+.veu{position:fixed;inset:0;z-index:55;background:var(--escurece);visibility:hidden;opacity:0;pointer-events:none}
+
+/* "Voo": a imagem que sai da miniatura e vira a abertura do case */
+.voo{position:fixed;z-index:70;overflow:hidden;border-radius:var(--raio);pointer-events:none;background:var(--azul-10)}
+.voo-in{position:absolute;inset:0}
+.voo-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.voo-hd{opacity:0;transition:opacity .3s linear}
+.voo-hd.ok{opacity:1}
+.voo-marca{position:fixed;visibility:hidden;pointer-events:none}
+
+/* =========================================================
+   11. PÁGINA DO CASE
+   ========================================================= */
+/* 1. Abertura */
+.c-abertura{padding-top:clamp(16px, 3.2vh, 32px)}
+.c-topo{display:flex;align-items:center;min-height:44px}
+.c-cabeca{align-items:start;row-gap:clamp(22px, 3vw, 40px);padding-block:clamp(36px, 7vh, 88px) clamp(36px, 6vh, 64px)}
+.c-num{grid-column:1 / 2;grid-row:1;align-self:start;font:700 var(--step-1)/1 var(--f-titulo);color:var(--laranja);padding-top:.25em}
+.c-titulo{grid-column:2 / 13;grid-row:1;font:700 var(--step-3)/var(--entrelinha-nome) var(--f-titulo);letter-spacing:-.04em;text-transform:uppercase}
+.c-frase{grid-column:2 / 8;grid-row:2;font:500 var(--step-1)/1.25 var(--f-titulo);letter-spacing:-.01em;max-width:30ch}
+.ficha{grid-column:9 / 13;grid-row:2;display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:18px 24px}
+.ficha dt,
+.creditos-lista dt{font:700 var(--step--1)/1.3 var(--f-texto);text-transform:uppercase;letter-spacing:.1em;color:var(--azul-80);margin-bottom:4px}
+.ficha dd,
+.creditos-lista dd{font-size:clamp(.875rem, .84rem + .15vw, .95rem);line-height:1.4}
+/* --r = largura/altura da imagem de capa: tela cheia, mas nunca mais alta que a própria imagem (corte mínimo) */
+/* A capa fica dentro das margens do texto, com o raio de todas as imagens */
+.c-capa{--larg:min(100vw - 2 * var(--margem), var(--largura));position:relative;width:var(--larg);margin-inline:auto;height:100vh;height:min(100svh - 2 * var(--margem), calc(var(--larg) / var(--r, 1.6)));overflow:hidden;border-radius:var(--raio);background:var(--azul-10)}
+.c-capa-img{position:absolute;inset:0}
+.c-capa-img img{width:100%;height:100%;object-fit:cover}
+/* Capa vertical ou quadrada: aparece inteira, na altura da tela, centralizada (sem cortar uma faixa) */
+.c-capa.c-capa--retrato{height:auto;width:min(var(--larg), calc(100vh * var(--r)));width:min(var(--larg), calc(100svh * var(--r)));aspect-ratio:var(--r);margin-inline:auto;background:none}
+/* Três Marias: a imagem 01 tem duas fotos lado a lado; no card aparece só a da esquerda.
+   A caixa da imagem é 13% maior e centralizada (zoom de 1.13), pra borda branca sumir.
+   (Não dá pra usar a propriedade scale: o GSAP zera ela ao animar a revelação.) */
+.card-zoom img.foco-esq{position:absolute;left:-6.5%;top:-6.5%;width:113%;height:113%;max-width:none;object-position:9% 50%}
+/* Easy Lift no card: imagem 15% maior e centralizada, pra o texto do rodapé da capa ("2026") sair da borda */
+/* Design de produto: seção mais discreta, cards menores (3 colunas; 2 no celular) */
+.produto{padding-bottom:var(--secao)}
+.produto-cabeca{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding-top:24px;border-top:1px solid var(--off-30);margin-bottom:clamp(28px, 4vw, 48px)}
+.produto-titulo{font:700 var(--step-1)/1 var(--f-titulo);letter-spacing:-.02em;text-transform:uppercase}
+.produto-nota{font-size:var(--step--1);color:var(--off-72)}
+.cards.cards--produto{grid-template-columns:repeat(3, minmax(0, 1fr))}
+.cards--produto .card-nome{font-size:var(--step-1)}
+.card-zoom img.zoom-115{position:absolute;left:-7.5%;top:-7.5%;width:115%;height:115%;max-width:none}
+/* Três Marias: um pouco mais clara no card e no "Próximo projeto" */
+.card-zoom img.foco-esq,
+.proximo-img img.clareia{filter:brightness(1.15)}
+
+/* 2. Corpo do case: leitura contínua, tudo no mesmo fundo off-white.
+   Texto (problema, decisão, blocos extras) e linhas de imagem se alternam numa coluna só. */
+.c-corpo{padding-bottom:clamp(72px, 10vw, 160px)}
+.c-fluxo{display:flex;flex-direction:column;gap:var(--g-img)}
+.c-paragrafo{padding-block:clamp(56px, 8vw, 136px)}
+.c-paragrafo:first-child{padding-top:var(--secao)}
+.c-paragrafo-in{grid-column:4 / 12}
+/* Problema e decisão no mesmo estilo; a medida segura no máximo umas 12 palavras por linha */
+.c-texto{font:500 clamp(1.35rem, 1rem + 1.3vw, 2.25rem)/1.18 var(--f-titulo);letter-spacing:-.018em;max-width:34em}
+/* Título pequeno dos blocos extras ("A embalagem", "Os vídeos"), dos créditos e do "Próximo projeto" */
+.c-titulinho{display:block;font:700 var(--step-1)/1.15 var(--f-titulo);letter-spacing:-.015em}
+.c-paragrafo .c-titulinho{margin-bottom:.7em}
+.creditos .c-titulinho{grid-column:1 / 4}
+
+/* 3. Linhas de imagem. Todas ficam nas margens do texto e com o mesmo espaço entre si.
+   Cada item traz --r (largura/altura): numa linha, as larguras são proporcionais a --r, então as alturas ficam iguais
+   e nada é cortado. Tipos: cheia, dupla, tripla, destaque (8 + 4 colunas), quatro, posts, pequenas e carrossel. */
+.linha-itens{display:flex;align-items:flex-start;gap:var(--g-img)}
+.item{flex:var(--r) 1 0%;min-width:0}
+.item .moldura{aspect-ratio:var(--r)}
+.moldura{position:relative;overflow:hidden;border-radius:var(--raio);background:var(--azul-10)}
+.moldura img,
+.moldura video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.legenda{display:block;font-size:var(--step--1);line-height:1.45;color:var(--azul-80);max-width:60ch}
+.linha .legenda{margin-top:10px}
+.linha:has(.legenda){margin-bottom:14px}
+/* Posts: grade de 3 colunas (2 no celular), todos 4:5 */
+.linha--posts .linha-itens{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr))}
+.linha--posts .moldura{aspect-ratio:4 / 5}
+/* Pequenas (ilustrações de 630px e o símbolo): 3 colunas (2 linhas de 3), quadradas, nunca maiores que o arquivo.
+   O fundo é o branco do próprio arquivo, pra imagem não parecer recortada. */
+.linha--pequenas .linha-itens{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr))}
+.linha--pequenas .moldura{aspect-ratio:1;background:#fff}
+.linha--pequenas .moldura img{object-fit:scale-down}
+/* Carrossel: fileira que rola pro lado (snap) e sangra até a borda direita da tela */
+.carrossel{margin-right:calc(50% - 50vw);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.carrossel::-webkit-scrollbar{display:none}
+.carrossel.arrastavel{cursor:grab}
+.carrossel.arrastando{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.carrossel-trilho{display:flex;gap:var(--g-img);width:max-content;padding-right:var(--margem)}
+.slide{flex:none;width:30vw;max-width:520px;scroll-snap-align:start}
+.slide .moldura{aspect-ratio:4 / 5}
+.slide img{-webkit-user-drag:none;user-select:none}
+.carrossel-dica{display:block;margin-top:10px;font-size:var(--step--1);font-weight:700;color:var(--azul-80)}
+.linha .carrossel-dica + .legenda{margin-top:2px}
+.case{overflow-x:clip}
+/* Vídeos verticais lado a lado; botão de som bem visível (off-white desligado, laranja ligado) */
+.videos{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:var(--g-img)}
+.video-moldura{position:relative;aspect-ratio:9 / 16;overflow:hidden;border-radius:var(--raio);background:var(--azul-10)}
+.video-moldura video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.video .legenda{margin-top:10px}
+.video-som{position:absolute;left:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;background:var(--offwhite);color:var(--azul);font:700 15px/1 var(--f-texto)}
+.video-som.ligado{background:var(--laranja)}
+.video-som svg{width:20px;height:20px}
+.video-play{position:absolute;inset:0;z-index:2;margin:auto;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--offwhite);color:var(--azul)}
+.video-play svg{width:34px;height:34px;margin-left:4px}
+
+/* 5. Créditos e próximo projeto */
+.creditos{padding-block:clamp(56px, 8vw, 112px);border-top:1px solid var(--azul-20)}
+.creditos-lista{grid-column:4 / 13;display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:20px var(--gap)}
+/* último item (Estúdio Cori, faculdade): sem rótulo visível, alinhado com os nomes */
+.creditos-lista .sem-rotulo dd{padding-top:calc(var(--step--1) * 1.3 + 4px)}
+.proximo{display:block;border-top:1px solid var(--azul-20);padding-block:clamp(56px, 9vw, 128px)}
+.proximo-in{align-items:end;row-gap:28px}
+.proximo-texto{grid-column:1 / 8;display:flex;flex-direction:column;gap:18px}
+.proximo-texto .c-titulinho{color:var(--azul-80)}
+.proximo-nome{display:flex;align-items:center;gap:.22em;font:700 var(--step-3)/var(--entrelinha-nome) var(--f-titulo);letter-spacing:-.04em;text-transform:uppercase}
+.proximo-seta{width:.55em;height:.55em;flex:none;transition:transform var(--t-media) var(--ease-saida)}
+.proximo-img{grid-column:8 / 13;position:relative;display:block;aspect-ratio:4 / 3;overflow:hidden;border-radius:var(--raio);background:var(--azul-10)}
+.proximo-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform var(--t-longa) var(--ease-saida)}
+@media (hover:hover){
+  .proximo:hover .proximo-seta{transform:translateX(.12em)}
+  .proximo:hover .proximo-img img{transform:scale(1.05)}
+}
+
+/* =========================================================
+   12. JS: ESTADOS ANTES DA ANIMAÇÃO (some se o JS falhar)
+   ========================================================= */
+.anima [data-intro],
+.anima [data-titulo],
+.anima .card-nome,
+.anima .etiqueta{visibility:hidden}
+
+/* =========================================================
+   13. TABLET (768 a 1023)
+   ========================================================= */
+@media (max-width:1023px){
+  .sobre-texto,
+  .sobre-lado,
+  .sobre-foto{grid-column:1 / -1;grid-row:auto}
+  .sobre-foto{width:100%;max-width:320px}
+  .contato-texto{grid-column:1 / -1}
+
+
+  .c-frase{grid-column:2 / -1}
+  .ficha{grid-column:2 / -1;grid-row:3;grid-template-columns:repeat(4, minmax(0, 1fr))}
+  .c-paragrafo-in{grid-column:3 / -1}
+  .creditos-lista{grid-column:4 / -1}
+  .proximo-texto{grid-column:1 / -1}
+  .proximo-img{grid-column:1 / 9}
+  .slide{width:40vw}
+}
+
+/* =========================================================
+   14. CELULAR (até 767): 1 coluna, pensada, não só empilhada
+   ========================================================= */
+@media (max-width:767px){
+  :root{--raio:10px;--g-img:10px;--raio-folha:18px;--quadro-h:56vh}
+  /* Manchete em três linhas ("OI," / "EU SOU O" / "ARTHUR."): "EU SOU O" mede 4,1em, então 24,1cqi quase enche
+     a largura útil e "ARTHUR." quebra sozinho pra linha de baixo (sem elemento escondido, que o SplitText
+     transformava em quebra extra no desktop depois de abrir e fechar um case) */
+  .manchete{font-size:clamp(2rem, 21.6vw, 15rem);font-size:clamp(2rem, 24.1cqi, 15rem);white-space:normal}
+  .grade{grid-template-columns:minmax(0, 1fr)}
+  .grade > *{grid-column:1 / -1 !important;grid-row:auto !important}
+
+  /* Topo: fica o nome e o botão */
+  .nav .nav-sec{display:none}
+  .marca{font-size:17px}
+  .botao{padding:.7em .95em}
+
+
+  /* Título: etiquetas menores, encostadas na borda das linhas, pra palavra continuar legível */
+  .etiqueta{font-size:.72rem;padding:.45em .8em .5em}
+  .etiqueta--1{left:3%;top:calc(14.5cqi * .55)}
+  .etiqueta--2{right:1%;top:calc(14.5cqi * -.28)}
+  .cabeca-nota{align-self:stretch;width:auto}
+
+  .cards{grid-template-columns:minmax(0, 1fr)}
+  .cards.cards--produto{grid-template-columns:repeat(2, minmax(0, 1fr))}
+  .card-texto{grid-template-columns:44px minmax(0, 1fr) 44px;column-gap:12px}
+  .cards--produto .card-texto{grid-template-columns:minmax(0, 1fr) 40px;column-gap:8px}
+  .card-logo{width:44px;height:44px}
+  .card-seta{width:44px;height:44px}
+  .cards--produto .card-seta{width:40px;height:40px}
+  .card-seta svg{width:20px;height:20px}
+
+  .sobre-lado{gap:36px}
+  .contato-titulo{font-size:clamp(3rem, 15vw, 5rem)}
+  .rodape .wrap{flex-direction:column}
+
+  .c-cabeca{padding-block:28px 32px;row-gap:18px}
+  .ficha{grid-template-columns:repeat(2, minmax(0, 1fr))}
+  .c-capa{height:min(100svh - 2 * var(--margem), calc(var(--larg) / var(--r, 1.6)))}
+  .c-paragrafo{padding-block:48px}
+  .c-paragrafo:first-child{padding-top:64px}
+  .c-texto{max-width:none}
+  /* Galeria no celular: posts e pequenas em 2 colunas; a linha de quatro verticais vira 2 + 2 */
+  .linha--posts .linha-itens,
+  .linha--pequenas .linha-itens{grid-template-columns:repeat(2, minmax(0, 1fr))}
+  .linha--quatro .linha-itens{flex-wrap:wrap}
+  /* feed do D'Avila: o print fica sozinho em cima (até 300px) e os dois posts vão pra baixo, lado a lado */
+  .linha--feed .linha-itens{flex-wrap:wrap;justify-content:center}
+  .linha--feed .item{flex:0 0 calc(50% - var(--g-img) / 2)}
+  .linha--feed .item:first-child{flex:0 0 100%;max-width:300px}
+  .linha--quatro .item{flex:0 0 calc(50% - var(--g-img) / 2)}
+  .slide{width:78vw}
+  .videos{grid-template-columns:minmax(0, 1fr);gap:40px}
+  .creditos-lista{grid-template-columns:minmax(0, 1fr)}
+  .creditos-lista .sem-rotulo dd{padding-top:0}
+  .proximo-nome{font-size:clamp(2.4rem, 11vw, 3.5rem)}
+}
+
+/* =========================================================
+   15. MOVIMENTO REDUZIDO
+   ========================================================= */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms !important;scroll-behavior:auto !important}
+  .faixa-trilho{animation:none}
+  /* seta parada; o botão ainda muda de tamanho pra mostrar o foco */
+  .card-link:hover .card-seta svg,
+  .card-link:focus-visible .card-seta svg{transform:none}
+}
+</style>
+</head>
+<body>
+
+<a class="pular" href="#trabalho">Pular para o trabalho</a>
+
+<div class="pagina">
+
+  <!-- =========================================================
+       BARRA DO TOPO (desenhada por cima do hero)
+       ========================================================= -->
+  <header class="barra" data-intro>
+    <div class="wrap">
+      <a class="marca" href="#topo">Arthur Tomin</a>
+      <nav class="nav" aria-label="Principal">
+        <ul>
+          <li class="nav-sec"><a class="link" href="#trabalho">Trabalho</a></li>
+          <li class="nav-sec"><a class="link" href="#sobre">Sobre</a></li>
+          <li><a class="botao" href="#contato" data-magnetico>Bora conversar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- =========================================================
+         HERO
+         ========================================================= -->
+    <section class="hero folha" id="topo" aria-labelledby="manchete">
+      <div class="wrap">
+        <div class="hero-meio">
+          <div class="hero-topo">
+            <p class="rotulo hero-rotulo" data-intro>Designer em formação · São Paulo</p>
+            <p class="hero-texto" data-intro>Estudante de Design no Mackenzie e designer no Estúdio Cori. Faço marca, embalagem e ilustração.</p>
+          </div>
+          <h1 class="manchete" id="manchete" data-intro>Oi,<br>eu sou o Arthur.</h1>
+          <p class="hero-sub" data-intro>Branding, embalagem e ilustração.</p>
+        </div>
+
+        <div class="hero-pe">
+          <!-- Esteira: os 6 trabalhos de branding passando devagar. O JS duplica a lista pro loop sem emenda.
+               Use a MESMA imagem da abertura de cada case (é dela que sai o voo).
+               data-giro: imagens da galeria que passam sozinhas no quadro (a capa sempre volta antes do voo). -->
+          <div class="esteira" data-intro>
+            <ul class="esteira-trilho" aria-label="Projetos em destaque">
+            <li class="esteira-item">
+              <a class="mini" href="#case-easy-lift" data-case="easy-lift" data-giro="img/easy-lift-verticais/01-operador-com-cracha.jpg, img/easy-lift-verticais/03-camiseta-costas.jpg, img/easy-lift-verticais/04-embalagem.jpg">
+                <span class="mini-moldura"><span class="mini-zoom">
+                  <img class="zoom-115" src="img/easy-lift-paginas/01-capa.jpg" style="object-position:50% 50%" width="1754" height="1242" alt="" fetchpriority="high">
+                </span></span>
+                <span class="mini-legenda">Easy Lift / Branding</span>
+              </a>
+            </li>
+            <li class="esteira-item">
+              <a class="mini" href="#case-koji" data-case="koji" data-giro="img/koji/23-sacola-poke-verso.jpg, img/koji/27-fachada-foto-real.jpg">
+                <span class="mini-moldura"><span class="mini-zoom">
+                  <img src="img/koji/00-capa-sacola-poke-gato.jpg" width="1500" height="1875" alt="" fetchpriority="high">
+                </span></span>
+                <span class="mini-legenda">Koji / Restaurante</span>
+              </a>
+            </li>
+            <li class="esteira-item">
+              <a class="mini" href="#case-casablanca" data-case="casablanca" data-giro="img/casablanca/05-mosaico-30-unidades.jpg, img/casablanca/carrossel-30-anos/02.jpg, img/casablanca/carrossel-frota/01.jpg">
+                <span class="mini-moldura"><span class="mini-zoom">
+                  <img src="img/casablanca/00-capa-campanha-30-anos.jpg" width="1920" height="2400" alt="" fetchpriority="high">
+                </span></span>
+                <span class="mini-legenda">Casablanca / Broadcast</span>
+              </a>
+            </li>
+            <li class="esteira-item">
+              <a class="mini" href="#case-davila" data-case="davila" data-giro="img/davila/01-assedio-eleitoral.jpg, img/davila/04-agentes-de-saude.jpg, img/davila/09-boas-festas.jpg">
+                <span class="mini-moldura"><span class="mini-zoom">
+                  <img src="img/davila/00-capa-escala-6x1.jpg" width="1600" height="2000" alt="">
+                </span></span>
+                <span class="mini-legenda">D'Avila e Coelho / Advocacia</span>
+              </a>
+            </li>
+            <li class="esteira-item">
+              <a class="mini" href="#case-cantucci" data-case="cantucci" data-giro="img/cantucci/07-cardapio-antipasti.jpg, img/cantucci/09-cardapio-carnes.jpg, img/cantucci/11-cardapio-especiais.jpg">
+                <span class="mini-moldura"><span class="mini-zoom">
+                  <img src="img/cantucci/10-cardapio-parmegiana.jpg" style="object-position:50% 35%" width="1414" height="2000" alt="">
+                </span></span>
+                <span class="mini-legenda">Cantucci / Restaurante</span>
+              </a>
+            </li>
+            <li class="esteira-item">
+              <a class="mini" href="#case-arymax" data-case="arymax" data-giro="img/arymax/06-cracha.jpg, img/arymax/07-relatorio-capa.jpg, img/arymax/12-infografico-mercado.jpg">
+                <span class="mini-moldura"><span class="mini-zoom">
+                  <img src="img/arymax/02-convite-2-mostarda.jpg" style="object-position:50% 0%" width="1027" height="1814" alt="">
+                </span></span>
+                <span class="mini-legenda">Arymax / Fundação</span>
+              </a>
+            </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         01. TRABALHO
+         ========================================================= -->
+    <!-- Folha 2: faixa + Trabalhos (sobe por cima do hero) -->
+    <div class="folha folha--sombra">
+    <!-- Faixa correndo. Pra mudar as palavras, troque nas duas cópias (faixa-grupo). -->
+    <div class="faixa" aria-hidden="true">
+      <div class="faixa-trilho">
+        <div class="faixa-grupo"><span>Faz sentido</span><span>•</span><span>E ainda fica bonito</span><span>•</span><span>Faz sentido</span><span>•</span><span>E ainda fica bonito</span><span>•</span><span>Faz sentido</span><span>•</span><span>E ainda fica bonito</span><span>•</span><span>Faz sentido</span><span>•</span><span>E ainda fica bonito</span><span>•</span></div>
+        <div class="faixa-grupo"><span>Faz sentido</span><span>•</span><span>E ainda fica bonito</span><span>•</span><span>Faz sentido</span><span>•</span><span>E ainda fica bonito</span><span>•</span><span>Faz sentido</span><span>•</span><span>E ainda fica bonito</span><span>•</span><span>Faz sentido</span><span>•</span><span>E ainda fica bonito</span><span>•</span></div>
+      </div>
+    </div>
+
+    <section class="secao trabalho" id="trabalho" aria-labelledby="t-trabalho">
+      <div class="wrap">
+        <div class="cabeca cabeca-trabalho">
+          <!-- "SELECIONADOS" vai de margem a margem; "TRABALHOS" fica alinhado à direita, em cima -->
+          <h2 class="titulo-trabalho" id="t-trabalho" data-titulo><span class="tt-1">Trabalhos</span> <span class="tt-2">selecionados</span></h2>
+          <span class="etiqueta etiqueta--1" aria-hidden="true">Dá orgulho</span>
+          <span class="etiqueta etiqueta--2" aria-hidden="true">Só os bons</span>
+          <p class="cabeca-nota" data-fade>Branding feito no estúdio e na faculdade.</p>
+        </div>
+
+        <ol class="cards">
+          <li class="card">
+            <a class="card-link" href="#case-easy-lift" data-case="easy-lift" data-giro="img/easy-lift-verticais/01-operador-com-cracha.jpg, img/easy-lift-verticais/03-camiseta-costas.jpg, img/easy-lift-verticais/04-embalagem.jpg">
+              <!-- a mesma imagem da abertura do case (é dela que sai o voo) -->
+              <span class="card-img"><span class="card-zoom"><img class="zoom-115" src="img/easy-lift-paginas/01-capa.jpg" style="object-position:50% 50%" width="1754" height="1242" loading="lazy" alt=""></span></span>
+              <span class="card-texto">
+                <img class="card-logo" src="img/logos/badge-easy-lift.png" width="256" height="256" loading="lazy" alt="">
+                <span class="card-titulos">
+                  <span class="card-nome">Easy Lift</span>
+                  <span class="card-setor">Movimentação de carga</span>
+                </span>
+                <span class="card-seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span>
+              </span>
+            </a>
+          </li>
+          <li class="card">
+            <a class="card-link" href="#case-koji" data-case="koji" data-giro="img/koji/23-sacola-poke-verso.jpg, img/koji/27-fachada-foto-real.jpg">
+              <!-- a mesma imagem da abertura do case (é dela que sai o voo) -->
+              <span class="card-img"><span class="card-zoom"><img src="img/koji/00-capa-sacola-poke-gato.jpg" width="1500" height="1875" loading="lazy" alt=""></span></span>
+              <span class="card-texto">
+                <img class="card-logo" src="img/logos/badge-koji.png" width="256" height="256" loading="lazy" alt="">
+                <span class="card-titulos">
+                  <span class="card-nome">Koji</span>
+                  <span class="card-setor">Restaurante</span>
+                </span>
+                <span class="card-seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span>
+              </span>
+            </a>
+          </li>
+          <li class="card">
+            <a class="card-link" href="#case-casablanca" data-case="casablanca" data-giro="img/casablanca/05-mosaico-30-unidades.jpg, img/casablanca/carrossel-30-anos/02.jpg, img/casablanca/carrossel-frota/01.jpg">
+              <!-- a mesma imagem da abertura do case (é dela que sai o voo) -->
+              <span class="card-img"><span class="card-zoom"><img src="img/casablanca/00-capa-campanha-30-anos.jpg" width="1920" height="2400" loading="lazy" alt=""></span></span>
+              <span class="card-texto">
+                <img class="card-logo" src="img/logos/badge-casablanca.png" width="256" height="256" loading="lazy" alt="">
+                <span class="card-titulos">
+                  <span class="card-nome">Casablanca Online</span>
+                  <span class="card-setor">Broadcast e transmissão</span>
+                </span>
+                <span class="card-seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span>
+              </span>
+            </a>
+          </li>
+          <li class="card">
+            <a class="card-link" href="#case-davila" data-case="davila" data-giro="img/davila/01-assedio-eleitoral.jpg, img/davila/04-agentes-de-saude.jpg, img/davila/09-boas-festas.jpg">
+              <!-- a mesma imagem da abertura do case (é dela que sai o voo) -->
+              <span class="card-img"><span class="card-zoom"><img src="img/davila/00-capa-escala-6x1.jpg" width="1600" height="2000" loading="lazy" alt=""></span></span>
+              <span class="card-texto">
+                <img class="card-logo" src="img/logos/badge-davila.png" width="256" height="256" loading="lazy" alt="">
+                <span class="card-titulos">
+                  <span class="card-nome">D'Avila e Coelho</span>
+                  <span class="card-setor">Direito trabalhista e previdenciário</span>
+                </span>
+                <span class="card-seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span>
+              </span>
+            </a>
+          </li>
+          <li class="card">
+            <a class="card-link" href="#case-cantucci" data-case="cantucci" data-giro="img/cantucci/07-cardapio-antipasti.jpg, img/cantucci/09-cardapio-carnes.jpg, img/cantucci/11-cardapio-especiais.jpg">
+              <!-- a mesma imagem da abertura do case (é dela que sai o voo) -->
+              <span class="card-img"><span class="card-zoom"><img src="img/cantucci/10-cardapio-parmegiana.jpg" style="object-position:50% 35%" width="1414" height="2000" loading="lazy" alt=""></span></span>
+              <span class="card-texto">
+                <img class="card-logo" src="img/logos/badge-cantucci.png" width="256" height="256" loading="lazy" alt="">
+                <span class="card-titulos">
+                  <span class="card-nome">Cantucci</span>
+                  <span class="card-setor">Restaurante</span>
+                </span>
+                <span class="card-seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span>
+              </span>
+            </a>
+          </li>
+          <li class="card">
+            <a class="card-link" href="#case-arymax" data-case="arymax" data-giro="img/arymax/06-cracha.jpg, img/arymax/07-relatorio-capa.jpg, img/arymax/12-infografico-mercado.jpg">
+              <!-- a mesma imagem da abertura do case (é dela que sai o voo) -->
+              <span class="card-img"><span class="card-zoom"><img src="img/arymax/02-convite-2-mostarda.jpg" style="object-position:50% 0%" width="1027" height="1814" loading="lazy" alt=""></span></span>
+              <span class="card-texto">
+                <img class="card-logo" src="img/logos/badge-arymax.png" width="256" height="256" loading="lazy" alt="">
+                <span class="card-titulos">
+                  <span class="card-nome">Arymax</span>
+                  <span class="card-setor">Economia do Cuidado</span>
+                </span>
+                <span class="card-seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span>
+              </span>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    </div><!-- /folha 2 -->
+
+    <!-- =========================================================
+         DESIGN DE PRODUTO (seção menor, logo depois do Trabalho)
+         ========================================================= -->
+    <section class="produto folha folha--sombra" id="produto" aria-labelledby="t-produto">
+      <div class="wrap">
+        <div class="produto-cabeca">
+          <h2 class="produto-titulo" id="t-produto">Fora do branding</h2>
+          <p class="produto-nota" data-fade>Objetos projetados na faculdade</p>
+        </div>
+        <ol class="cards cards--produto">
+          <li class="card">
+            <a class="card-link" href="#case-tres-marias" data-case="tres-marias" data-giro="img/tres-marias-verticais/01-acesa-inteira.jpg, img/tres-marias-verticais/02-acesa-angulo.jpg, img/tres-marias-verticais/03-acesa-lateral.jpg, img/tres-marias-verticais/04-render.jpg">
+              <!-- a mesma imagem da abertura do case (é dela que sai o voo) -->
+              <span class="card-img"><span class="card-zoom"><img class="foco-esq" src="img/tres-marias/01-foto-acesa-1.jpg" width="2000" height="1125" loading="lazy" alt=""></span></span>
+              <span class="card-texto">
+                <span class="card-titulos">
+                  <span class="card-nome">Luminária Três Marias</span>
+                  <span class="card-setor">Design de produto</span>
+                </span>
+                <span class="card-seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span>
+              </span>
+            </a>
+          </li>
+          <li class="card">
+            <a class="card-link" href="#case-luva" data-case="luva" data-giro="img/luva/01-luvas-cruzadas.jpg">
+              <!-- a mesma imagem da abertura do case (é dela que sai o voo) -->
+              <span class="card-img"><span class="card-zoom"><img src="img/luva/00-capa-par-de-luvas.jpg" width="1600" height="2000" loading="lazy" alt=""></span></span>
+              <span class="card-texto">
+                <span class="card-titulos">
+                  <span class="card-nome">Luva de MMA</span>
+                  <span class="card-setor">Design de produto</span>
+                </span>
+                <span class="card-seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span>
+              </span>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SOBRE
+         ========================================================= -->
+    <section class="secao sobre folha" id="sobre" aria-labelledby="t-sobre">
+      <div class="wrap">
+        <div class="cabeca grade">
+          <div class="cabeca-titulos">
+            <h2 class="titulo-grande" id="t-sobre" data-titulo>Um pouco de mim</h2>
+          </div>
+        </div>
+
+        <div class="sobre-corpo grade">
+          <!-- foto: na coluna da direita, acima de "O que eu faço"; no celular e no tablet vem antes do texto -->
+          <figure class="sobre-foto" data-fade><img src="img/sobre/arthur.jpg" width="604" height="755" loading="lazy" decoding="async" alt="Arthur de Tomin sorrindo, de óculos e moletom preto"></figure>
+          <div class="sobre-texto">
+            <p class="sobre-lead" data-fade>Sou o Arthur, estou no 6º semestre de Design no Mackenzie e me especializando em branding. Trabalho no Estúdio Cori, onde faço identidade, redes sociais, ilustração e vídeo pra restaurante, escritório de advocacia, empresa de broadcast e fundação. Depois do branding, quero ir pra embalagem.</p>
+          </div>
+
+          <div class="sobre-lado">
+            <div>
+              <h3 class="rotulo">O que eu faço</h3>
+              <ul class="servicos" data-fade>
+                <li>Identidade visual</li>
+                <li>Embalagem</li>
+                <li>Ilustração</li>
+                <li>Redes sociais</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="rotulo">Agora</h3>
+              <p data-fade>6º semestre de Design no Mackenzie e designer no Estúdio Cori. Procurando estágio em estúdio ou agência de branding e embalagem.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CONTATO
+         ========================================================= -->
+    <section class="contato folha" id="contato" aria-labelledby="t-contato">
+      <div class="wrap">
+        <div class="cabeca grade">
+          <div class="cabeca-titulos">
+            <h2 class="contato-titulo" id="t-contato" data-titulo>Bora conversar?</h2>
+          </div>
+        </div>
+
+        <div class="contato-corpo grade">
+          <p class="contato-texto" data-fade>Tem um projeto, uma vaga ou só quer trocar ideia? Me manda uma mensagem.</p>
+          <div class="email-bloco" data-fade>
+            <a class="email link" href="mailto:arthurtomin@gmail.com">arthurtomin@gmail.com</a>
+            <button class="copiar" type="button" data-email="arthurtomin@gmail.com" hidden>Copiar e-mail</button>
+          </div>
+          <ul class="redes" data-fade>
+            <li><a class="link" href="https://www.linkedin.com/in/arthur-tomin-riccio-7b43441b0/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a class="link" href="https://www.instagram.com/t_tomiin/" target="_blank" rel="noopener">Instagram</a></li>
+            <!-- Behance (https://www.behance.net/arthurtomin1) volta quando for atualizado -->
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap">
+      <p class="rodape-fim">Pronto, acabou o site.</p>
+      <span>São Paulo, Brasil</span>
+      <span>© <span data-ano>2026</span> Arthur de Tomin Riccio</span>
+      <a class="link" href="#topo">Voltar ao topo</a>
+    </div>
+  </footer>
+</div><!-- /.pagina -->
+
+
+<div class="veu" aria-hidden="true"></div>
+<p class="sr-only" id="aviso" aria-live="polite"></p>
+
+<!-- =========================================================
+     CASES (folha off-white que sobe por cima da home)
+     Leitura contínua: abertura, problema, galeria com a decisão no meio, créditos e próximo.
+     ========================================================= -->
+<div class="camada" id="camada">
+  <div class="camada-in">
+
+    <div class="camada-barra">
+      <button class="fechar" type="button">Fechar<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    </div>
+
+    <!-- ===================== CASE 01: EASY LIFT (img/easy-lift-paginas/) ===================== -->
+    <article class="case" id="case-easy-lift" data-case-id="easy-lift" aria-labelledby="t-easy-lift">
+      <header class="c-abertura">
+        <div class="wrap">
+          <div class="c-topo"><a class="marca" href="#topo" data-fechar>Arthur Tomin</a></div>
+          <div class="grade c-cabeca">
+            <p class="c-num" aria-hidden="true">01</p>
+            <h2 class="c-titulo" id="t-easy-lift" tabindex="-1" data-titulo>Easy Lift</h2>
+            <p class="c-frase">Prática, compacta e com cara de investimento.</p>
+            <dl class="ficha">
+              <div><dt>Cliente</dt><dd>Easy Lift (cliente real)</dd></div>
+              <div><dt>Ano</dt><dd>2026</dd></div>
+              <div><dt>Escopo</dt><dd>Branding, brand book</dd></div>
+            </dl>
+          </div>
+        </div>
+        <!-- capa: a mesma imagem da miniatura, do índice e do "Próximo projeto" -->
+        <figure class="c-capa" style="--r:1.4122">
+          <div class="c-capa-img"><img src="img/easy-lift-paginas/01-capa.jpg" width="1754" height="1242" loading="lazy" alt="Capa do brand book da Easy Lift"></div>
+        </figure>
+      </header>
+
+      <div class="c-corpo">
+        <div class="wrap c-fluxo">
+          <div class="grade c-paragrafo">
+            <div class="c-paragrafo-in">
+              <h3 class="sr-only" id="p-easy-lift">Problema</h3>
+              <p class="c-texto" data-fade>A Easy Lift vende empilhadeiras portáteis para empresas que movimentam carga todo dia e não precisam, ou não podem pagar, uma empilhadeira de grande porte. Ela ocupa um espaço entre o carrinho manual e a máquina industrial, e o risco era parecer mais um produto importado genérico. A marca precisava passar praticidade, inovação e a sensação de um bom investimento.</p>
+            </div>
+          </div>
+          <h3 class="sr-only" id="r-easy-lift">Resultado</h3>
+          <figure class="linha linha--cheia">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.4122"><div class="moldura" data-imagem><img src="img/easy-lift-paginas/02-empilhadeira-no-escuro.jpg" width="1754" height="1242" loading="lazy" decoding="async" alt="Empilhadeira no escuro, página de abertura do brand book"></div><p class="legenda">Empilhadeira no escuro</p></div>
+            </div>
+          </figure>
+          <figure class="linha linha--dupla">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.4122"><div class="moldura" data-imagem><img src="img/easy-lift-paginas/03-a-marca.jpg" width="1754" height="1242" loading="lazy" decoding="async" alt="Página A marca"></div><p class="legenda">A marca</p></div>
+              <div class="item" style="--r:1.4130"><div class="moldura" data-imagem><img src="img/easy-lift-paginas/04-manifesto.jpg" width="1755" height="1242" loading="lazy" decoding="async" alt="Página do manifesto"></div><p class="legenda">Manifesto</p></div>
+            </div>
+          </figure>
+          <figure class="linha linha--dupla">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.4122"><div class="moldura" data-imagem><img src="img/easy-lift-paginas/05-plataforma-de-marca.jpg" width="1754" height="1242" loading="lazy" decoding="async" alt="Plataforma de marca"></div><p class="legenda">Plataforma de marca</p></div>
+              <div class="item" style="--r:1.4130"><div class="moldura" data-imagem><img src="img/easy-lift-paginas/06-como-somos.jpg" width="1755" height="1242" loading="lazy" decoding="async" alt="Página Como somos"></div><p class="legenda">Como somos</p></div>
+            </div>
+          </figure>
+          <div class="grade c-paragrafo">
+            <div class="c-paragrafo-in">
+              <h3 class="sr-only" id="d-easy-lift">Decisão</h3>
+              <p class="c-texto" data-fade>O símbolo é um monograma LE construído em grade: o L é a empilhadeira e o E é a carga empilhada, com o módulo tirado da largura da haste do L. A tagline "Elevando o seu trabalho" fala ao mesmo tempo de levantar a carga e de subir o nível de quem opera. O grafismo vem das cantoneiras: soltas, as peças são o padrão; encaixadas, são a marca. A fotografia é em preto e branco com o vermelho como destaque, o que deixa a identidade reconhecível em qualquer imagem.</p>
+            </div>
+          </div>
+          <figure class="linha linha--dupla">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.4122"><div class="moldura" data-imagem><img src="img/easy-lift-paginas/07-tagline.jpg" width="1754" height="1242" loading="lazy" decoding="async" alt="Tagline Elevando o seu trabalho"></div><p class="legenda">Tagline</p></div>
+              <div class="item" style="--r:1.4122"><div class="moldura" data-imagem><img src="img/easy-lift-paginas/08-assinatura-principal.jpg" width="1754" height="1242" loading="lazy" decoding="async" alt="Assinatura principal"></div><p class="legenda">Assinatura principal</p></div>
+            </div>
+          </figure>
+          <figure class="linha linha--dupla">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.4122"><div class="moldura" data-imagem><img src="img/easy-lift-paginas/09-grid-do-simbolo.jpg" width="1754" height="1242" loading="lazy" decoding="async" alt="Grid do símbolo"></div><p class="legenda">Grid do símbolo</p></div>
+              <div class="item" style="--r:1.4122"><div class="moldura" data-imagem><img src="img/easy-lift-paginas/10-construcao-geometrica.jpg" width="1754" height="1242" loading="lazy" decoding="async" alt="Construção geométrica do símbolo"></div><p class="legenda">Construção geométrica</p></div>
+            </div>
+          </figure>
+          <figure class="linha linha--dupla">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.4130"><div class="moldura" data-imagem><img src="img/easy-lift-paginas/11-versao-negativa.jpg" width="1755" height="1242" loading="lazy" decoding="async" alt="Versão negativa da marca"></div><p class="legenda">Versão negativa</p></div>
+              <div class="item" style="--r:1.4122"><div class="moldura" data-imagem><img src="img/easy-lift-paginas/12-cores.jpg" width="1754" height="1242" loading="lazy" decoding="async" alt="Cores da marca"></div><p class="legenda">Cores</p></div>
+            </div>
+          </figure>
+          <figure class="linha linha--dupla">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.4130"><div class="moldura" data-imagem><img src="img/easy-lift-paginas/13-aplicacao-sobre-foto.jpg" width="1755" height="1242" loading="lazy" decoding="async" alt="Marca aplicada sobre foto"></div><p class="legenda">Aplicação sobre foto</p></div>
+              <div class="item" style="--r:1.4122"><div class="moldura" data-imagem><img src="img/easy-lift-paginas/14-marca-no-evento.jpg" width="1754" height="1242" loading="lazy" decoding="async" alt="Marca aplicada no evento"></div><p class="legenda">Marca no evento</p></div>
+            </div>
+          </figure>
+          <figure class="linha linha--dupla">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.4122"><div class="moldura" data-imagem><img src="img/easy-lift-paginas/15-tipografia.jpg" width="1754" height="1242" loading="lazy" decoding="async" alt="Tipografia"></div><p class="legenda">Tipografia</p></div>
+              <div class="item" style="--r:1.4122"><div class="moldura" data-imagem><img src="img/easy-lift-paginas/16-grafismo-as-pecas.jpg" width="1754" height="1242" loading="lazy" decoding="async" alt="Grafismo: as peças"></div><p class="legenda">Grafismo: as peças</p></div>
+            </div>
+          </figure>
+          <figure class="linha linha--cheia">
+            <div class="linha-itens">
+              <div class="item" style="--r:2.8249"><div class="moldura" data-imagem><img src="img/easy-lift-paginas/17-grafismo-da-desordem-a-pilha.jpg" width="2000" height="708" loading="lazy" decoding="async" alt="Grafismo: da desordem à pilha"></div><p class="legenda">Grafismo: da desordem à pilha</p></div>
+            </div>
+          </figure>
+          <figure class="linha linha--dupla">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.4122"><div class="moldura" data-imagem><img src="img/easy-lift-paginas/18-estilo-fotografico.jpg" width="1754" height="1242" loading="lazy" decoding="async" alt="Estilo fotográfico"></div><p class="legenda">Estilo fotográfico</p></div>
+              <div class="item" style="--r:1.4122"><div class="moldura" data-imagem><img src="img/easy-lift-paginas/19-foto-van.jpg" width="1754" height="1242" loading="lazy" decoding="async" alt="Foto da van com a marca"></div><p class="legenda">Foto aplicada</p></div>
+            </div>
+          </figure>
+          <figure class="linha linha--dupla">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.4122"><div class="moldura" data-imagem><img src="img/easy-lift-paginas/20-papelaria.jpg" width="1754" height="1242" loading="lazy" decoding="async" alt="Papelaria"></div><p class="legenda">Papelaria</p></div>
+              <div class="item" style="--r:1.4130"><div class="moldura" data-imagem><img src="img/easy-lift-paginas/21-cracha.jpg" width="1755" height="1242" loading="lazy" decoding="async" alt="Crachá"></div><p class="legenda">Crachá</p></div>
+            </div>
+          </figure>
+          <figure class="linha linha--dupla">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.4122"><div class="moldura" data-imagem><img src="img/easy-lift-paginas/22-uniforme.jpg" width="1754" height="1242" loading="lazy" decoding="async" alt="Uniforme"></div><p class="legenda">Uniforme</p></div>
+              <div class="item" style="--r:1.4130"><div class="moldura" data-imagem><img src="img/easy-lift-paginas/23-camiseta-costas.jpg" width="1755" height="1242" loading="lazy" decoding="async" alt="Camiseta, costas"></div><p class="legenda">Camiseta: costas</p></div>
+            </div>
+          </figure>
+          <figure class="linha linha--dupla">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.4122"><div class="moldura" data-imagem><img src="img/easy-lift-paginas/24-cartazes.jpg" width="1754" height="1242" loading="lazy" decoding="async" alt="Cartazes"></div><p class="legenda">Cartazes</p></div>
+              <div class="item" style="--r:1.4130"><div class="moldura" data-imagem><img src="img/easy-lift-paginas/25-folheto.jpg" width="1755" height="1242" loading="lazy" decoding="async" alt="Folheto"></div><p class="legenda">Folheto</p></div>
+            </div>
+          </figure>
+          <figure class="linha linha--cheia">
+            <div class="linha-itens">
+              <div class="item" style="--r:2.8249"><div class="moldura" data-imagem><img src="img/easy-lift-paginas/26-caminhao.jpg" width="2000" height="708" loading="lazy" decoding="async" alt="Caminhão com a marca"></div><p class="legenda">Caminhão</p></div>
+            </div>
+          </figure>
+          <figure class="linha linha--dupla">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.4130"><div class="moldura" data-imagem><img src="img/easy-lift-paginas/27-marca-na-maquina.jpg" width="1755" height="1242" loading="lazy" decoding="async" alt="A marca aplicada na empilhadeira"></div><p class="legenda">Marca na máquina</p></div>
+              <div class="item" style="--r:1.4122"><div class="moldura" data-imagem><img src="img/easy-lift-paginas/28-embalagem.jpg" width="1754" height="1242" loading="lazy" decoding="async" alt="Embalagem com a marca"></div><p class="legenda">Embalagem</p></div>
+            </div>
+          </figure>
+          <figure class="linha linha--dupla">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.4130"><div class="moldura" data-imagem><img src="img/easy-lift-paginas/29-vamos-elevar-juntos.jpg" width="1755" height="1242" loading="lazy" decoding="async" alt="Página Vamos elevar juntos"></div><p class="legenda">Vamos elevar juntos</p></div>
+              <div class="item" style="--r:1.4122"><div class="moldura" data-imagem><img src="img/easy-lift-paginas/30-contracapa.jpg" width="1754" height="1242" loading="lazy" decoding="async" alt="Contracapa do brand book"></div><p class="legenda">Contracapa</p></div>
+            </div>
+          </figure>
+        </div>
+      </div>
+
+      <footer class="c-fim">
+        <div class="wrap grade creditos">
+          <h3 class="c-titulinho">Créditos</h3>
+          <dl class="creditos-lista">
+            <div><dt>Branding</dt><dd>Arthur de Tomin</dd></div>
+            <div><dt>Orientação</dt><dd>Prof. Kito Castanha</dd></div>
+            <div class="sem-rotulo"><dt class="sr-only">Contexto</dt><dd>Projeto de faculdade, Mackenzie, 2026</dd></div>
+          </dl>
+        </div>
+        <a class="proximo" href="#case-koji" data-case="koji">
+          <span class="wrap grade proximo-in">
+            <span class="proximo-texto">
+              <span class="c-titulinho">Próximo projeto</span>
+              <span class="proximo-nome">Koji<svg class="proximo-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h18M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span>
+            </span>
+            <span class="proximo-img"><img src="img/koji/00-capa-sacola-poke-gato.jpg" style="object-position:50% 70%" width="1500" height="1875" loading="lazy" alt=""></span>
+          </span>
+        </a>
+      </footer>
+    </article>
+
+    <!-- ===================== CASE 02: KOJI (img/koji/) ===================== -->
+    <article class="case" id="case-koji" data-case-id="koji" aria-labelledby="t-koji">
+      <header class="c-abertura">
+        <div class="wrap">
+          <div class="c-topo"><a class="marca" href="#topo" data-fechar>Arthur Tomin</a></div>
+          <div class="grade c-cabeca">
+            <p class="c-num" aria-hidden="true">02</p>
+            <h2 class="c-titulo" id="t-koji" tabindex="-1" data-titulo>Koji</h2>
+            <p class="c-frase">Uma marca filha que nasce da casa e vai pra rua dentro de uma sacola.</p>
+            <dl class="ficha">
+              <div><dt>Cliente</dt><dd>Koji, Brasília</dd></div>
+              <div><dt>Ano</dt><dd>2026</dd></div>
+              <div><dt>Escopo</dt><dd>Marca, ilustração, embalagem</dd></div>
+            </dl>
+          </div>
+        </div>
+        <!-- capa: a mesma imagem da miniatura, do índice e do "Próximo projeto" -->
+        <figure class="c-capa c-capa--retrato" style="--r:0.8000">
+          <div class="c-capa-img"><img src="img/koji/00-capa-sacola-poke-gato.jpg" width="1500" height="1875" loading="lazy" alt="Sacola de delivery do Koji Poke, com a ilustração do gato pescador (mockup)"></div>
+        </figure>
+      </header>
+
+      <div class="c-corpo">
+        <div class="wrap c-fluxo">
+          <div class="grade c-paragrafo">
+            <div class="c-paragrafo-in">
+              <h3 class="sr-only" id="p-koji">Problema</h3>
+              <p class="c-texto" data-fade>O Koji queria vender poke no delivery, uma ideia do Alexandre, dono do restaurante. O desafio era lançar uma linha nova que parecesse do Koji sem virar só mais um item do cardápio, e que funcionasse sozinha dentro de uma sacola, longe do salão.</p>
+            </div>
+          </div>
+          <h3 class="sr-only" id="r-koji">Resultado</h3>
+          <figure class="linha linha--cheia">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.4144"><div class="moldura" data-imagem><img src="img/koji/01-capa-materiais-graficos.jpg" width="2000" height="1414" loading="lazy" decoding="async" alt="Capa da apresentação dos materiais gráficos do Koji"></div></div>
+            </div>
+            <figcaption class="legenda">Capa da apresentação dos materiais gráficos</figcaption>
+          </figure>
+          <figure class="linha linha--cheia">
+            <div class="linha-itens">
+              <div class="item" style="--r:2.6727"><div class="moldura" data-imagem><img src="img/koji/25-koji-poke-assinaturas.jpg" width="2940" height="1100" loading="lazy" decoding="async" alt="Três assinaturas do Koji poke: em arco, vertical e horizontal"></div></div>
+            </div>
+            <figcaption class="legenda">Três assinaturas pra três formatos</figcaption>
+          </figure>
+          <figure class="linha linha--cheia">
+            <div class="linha-itens">
+              <div class="item" style="--r:2.0000"><div class="moldura" data-imagem><img src="img/koji/26-koji-poke-versoes.jpg" width="3160" height="1580" loading="lazy" decoding="async" alt="Versões de cor das assinaturas do Koji poke"></div></div>
+            </div>
+            <figcaption class="legenda">Cinco versões de cor em cada assinatura</figcaption>
+          </figure>
+          <div class="grade c-paragrafo">
+            <div class="c-paragrafo-in">
+              <h3 class="sr-only" id="d-koji">Decisão</h3>
+              <p class="c-texto" data-fade>Criei o Koji poke como uma marca filha. O "Koji.", que já existia, foi adaptado e ficou em cima como assinatura da casa, e o "poke" ganhou uma serifa clássica que contrasta com o desenho geométrico da marca-mãe. O ponto vermelho é o elo entre as duas. A marca tem três assinaturas (em arco, vertical e horizontal) pra se adaptar a cada formato, cada uma em cinco versões de cor.</p>
+            </div>
+          </div>
+          <div class="grade c-paragrafo">
+            <div class="c-paragrafo-in">
+              <h3 class="c-titulinho" id="e-koji">A embalagem</h3>
+              <p class="c-texto" data-fade>As ilustrações em traço vermelho que desenhei pro Koji viraram personagens. Na sacola kraft, o gato pescador segura a marca e divide espaço com o padrão de escamas na lateral, e o mesmo traço aparece no rótulo do pote. O conjunto se completa com o hashi, o shoyu e o papel manteiga, desenvolvidos pela equipe do estúdio. As mesmas ilustrações também foram aplicadas no Koji, no cardápio e na fachada, onde os peixes viraram cardume na parede.</p>
+            </div>
+          </div>
+          <figure class="linha linha--cheia">
+            <div class="linha-itens">
+              <div class="item" style="--r:2.0000"><div class="moldura" data-imagem><img src="img/koji/24-cena-poke-shoyu-sacola.jpg" width="1536" height="768" loading="lazy" decoding="async" alt="Pote, molho e sacola do Koji no balcão (mockup)"></div></div>
+            </div>
+            <figcaption class="legenda">Pote, molho e sacola no balcão</figcaption>
+          </figure>
+          <figure class="linha linha--tripla">
+            <div class="linha-itens">
+              <div class="item" style="--r:0.4090"><div class="moldura" data-imagem><img src="img/koji/02-hashi-mockup-frente.jpg" width="818" height="2000" loading="lazy" decoding="async" alt="Embalagem do hashi, frente (mockup)"></div></div>
+              <div class="item" style="--r:0.4090"><div class="moldura" data-imagem><img src="img/koji/03-hashi-mockup-verso.jpg" width="818" height="2000" loading="lazy" decoding="async" alt="Embalagem do hashi, verso (mockup)"></div></div>
+              <div class="item" style="--r:0.8000"><div class="moldura" data-imagem><img src="img/koji/23-sacola-poke-verso.jpg" width="1500" height="1875" loading="lazy" decoding="async" alt="Verso da sacola do Koji poke (mockup)"></div></div>
+            </div>
+            <figcaption class="legenda">Embalagem do hashi, frente e verso, e o verso da sacola do Koji poke (mockups)</figcaption>
+          </figure>
+          <figure class="linha linha--dupla">
+            <div class="linha-itens">
+              <div class="item" style="--r:3.5960"><div class="moldura" data-imagem><img src="img/koji/04-hashi-embalagem-faca.jpg" width="1985" height="552" loading="lazy" decoding="async" alt="Faca da embalagem do hashi aberta"></div><p class="legenda">A embalagem do hashi aberta na faca</p></div>
+              <div class="item" style="--r:1.4706"><div class="moldura" data-imagem><img src="img/koji/05-shoyu-rotulo-nikiri-hd.jpg" width="2000" height="1360" loading="lazy" decoding="async" alt="Rótulo do shoyu Nikiri"></div><p class="legenda">Rótulo do shoyu Nikiri, molho de soja temperado da casa</p></div>
+            </div>
+          </figure>
+          <figure class="linha linha--dupla">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.4144"><div class="moldura" data-imagem><img src="img/koji/06-adesivos-poke-delivery.jpg" width="2000" height="1414" loading="lazy" decoding="async" alt="Adesivos do poke delivery e tampas dos molhos"></div></div>
+              <div class="item" style="--r:1.4144"><div class="moldura" data-imagem><img src="img/koji/07-papel-manteiga.jpg" width="2000" height="1414" loading="lazy" decoding="async" alt="Papel manteiga com o símbolo"></div></div>
+            </div>
+            <figcaption class="legenda">Adesivos do poke delivery e papel manteiga</figcaption>
+          </figure>
+          <figure class="linha linha--quatro">
+            <div class="linha-itens">
+              <div class="item" style="--r:0.4040"><div class="moldura" data-imagem><img src="img/koji/08-cardapio-capa.jpg" width="808" height="2000" loading="lazy" decoding="async" alt="Capa do cardápio com padrão de escamas"></div></div>
+              <div class="item" style="--r:0.4040"><div class="moldura" data-imagem><img src="img/koji/09-cardapio-pagina-1.jpg" width="808" height="2000" loading="lazy" decoding="async" alt="Primeira página do cardápio"></div></div>
+              <div class="item" style="--r:0.4040"><div class="moldura" data-imagem><img src="img/koji/10-cardapio-sushibar.jpg" width="808" height="2000" loading="lazy" decoding="async" alt="Página do sushibar"></div></div>
+              <div class="item" style="--r:0.4040"><div class="moldura" data-imagem><img src="img/koji/11-cardapio-bebidas.jpg" width="808" height="2000" loading="lazy" decoding="async" alt="Página de bebidas"></div></div>
+            </div>
+            <figcaption class="legenda">Ilustrações aplicadas no cardápio do Koji (diagramação da equipe do estúdio)</figcaption>
+          </figure>
+          <!-- símbolo e peixes: vetores em 2000px, numa tripla (fora do parallax, pra não cortar a borda do desenho) -->
+          <figure class="linha linha--tripla linha--ilustras">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.0000"><div class="moldura" data-imagem><img src="img/koji/17-simbolo-koji-hd.jpg" width="2000" height="2000" loading="lazy" decoding="async" alt="Símbolo do Koji: o kanji 麹 em vermelho"></div></div>
+              <div class="item" style="--r:1.6000"><div class="moldura" data-imagem><img src="img/koji/18-peixe-com-simbolo-hd.jpg" width="2000" height="1250" loading="lazy" decoding="async" alt="Símbolo entre dois peixes"></div></div>
+              <div class="item" style="--r:1.2369"><div class="moldura" data-imagem><img src="img/koji/12-fachada-arte-peixes.jpg" width="2000" height="1617" loading="lazy" decoding="async" alt="Arte de peixes para a fachada"></div></div>
+            </div>
+            <figcaption class="legenda">O kanji 麹, que dá nome à casa, o símbolo entre dois peixes e a arte dos peixes pra fachada</figcaption>
+          </figure>
+          <!-- fachada: o render e a foto real, os dois verticais -->
+          <figure class="linha linha--dupla">
+            <div class="linha-itens">
+              <div class="item" style="--r:0.7500"><div class="moldura" data-imagem><img src="img/koji/13-fachada-render.jpg" width="1086" height="1448" loading="lazy" decoding="async" alt="Render da fachada com os peixes aplicados (simulação)"></div><p class="legenda">Render da fachada</p></div>
+              <div class="item" style="--r:0.8000"><div class="moldura" data-imagem><img src="img/koji/27-fachada-foto-real.jpg" width="980" height="1225" loading="lazy" decoding="async" alt="Fachada do restaurante Koji com dezenas de peixes de metal laranja presos na parede escura"></div><p class="legenda">O cardume na fachada do Koji, em Brasília</p></div>
+            </div>
+          </figure>
+          <figure class="linha linha--cheia">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.4144"><div class="moldura" data-imagem><img src="img/koji/15-fardamento-salao.jpg" width="2000" height="1414" loading="lazy" decoding="async" alt="Fardamento do salão (mockup)"></div></div>
+            </div>
+          </figure>
+          <figure class="linha linha--dupla">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.4144"><div class="moldura" data-imagem><img src="img/koji/14-avental.jpg" width="2000" height="1414" loading="lazy" decoding="async" alt="Aventais do balcão (mockup)"></div></div>
+              <div class="item" style="--r:1.4144"><div class="moldura" data-imagem><img src="img/koji/16-camisetas.jpg" width="2000" height="1414" loading="lazy" decoding="async" alt="Camisetas com ilustração (mockup)"></div></div>
+            </div>
+            <figcaption class="legenda">Fardamento do salão, avental e camisetas (mockups, simulação)</figcaption>
+          </figure>
+          <!-- ilustrações: seis quadradas em 2000px, duas triplas -->
+          <figure class="linha linha--tripla linha--ilustras">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.0000"><div class="moldura" data-imagem><img src="img/koji/19-ilustra-peixe-boia-hd.jpg" width="2000" height="2000" loading="lazy" decoding="async" alt="Ilustração de peixe na boia"></div></div>
+              <div class="item" style="--r:1.0000"><div class="moldura" data-imagem><img src="img/koji/20-ilustra-camarao-patinete-hd.jpg" width="2000" height="2000" loading="lazy" decoding="async" alt="Ilustração de camarão de patinete"></div></div>
+              <div class="item" style="--r:1.0000"><div class="moldura" data-imagem><img src="img/koji/21-ilustra-polvo-chef-hd.jpg" width="2000" height="2000" loading="lazy" decoding="async" alt="Ilustração de polvo chef"></div></div>
+            </div>
+          </figure>
+          <figure class="linha linha--tripla linha--ilustras">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.0000"><div class="moldura" data-imagem><img src="img/koji/22-ilustra-sereia-hd.jpg" width="2000" height="2000" loading="lazy" decoding="async" alt="Ilustração de sereia"></div></div>
+              <div class="item" style="--r:1.0000"><div class="moldura" data-imagem><img src="img/koji/28-ilustra-gato-pescador.jpg" width="2000" height="2000" loading="lazy" decoding="async" alt="Ilustração de um gato pescador com uma tigela de lámen, em traço vermelho"></div></div>
+              <div class="item" style="--r:1.0000"><div class="moldura" data-imagem><img src="img/koji/29-ilustra-tubarao-garcom.jpg" width="2000" height="2000" loading="lazy" decoding="async" alt="Ilustração de um tubarão garçom segurando uma bandeja de sushi, em traço vermelho"></div></div>
+            </div>
+            <figcaption class="legenda">As ilustrações de traço: peixe na boia, camarão no patinete, polvo chef, sereia, gato pescador e tubarão garçom</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <footer class="c-fim">
+        <div class="wrap grade creditos">
+          <h3 class="c-titulinho">Créditos</h3>
+          <dl class="creditos-lista">
+            <div><dt>Direção de arte e design</dt><dd>Monica Tomin Pimentel</dd></div>
+            <div><dt>Design e ilustração</dt><dd>Arthur de Tomin</dd></div>
+            <div class="sem-rotulo"><dt class="sr-only">Contexto</dt><dd>Estúdio Cori, 2026</dd></div>
+          </dl>
+        </div>
+        <a class="proximo" href="#case-casablanca" data-case="casablanca">
+          <span class="wrap grade proximo-in">
+            <span class="proximo-texto">
+              <span class="c-titulinho">Próximo projeto</span>
+              <span class="proximo-nome">Casablanca Online<svg class="proximo-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h18M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span>
+            </span>
+            <span class="proximo-img"><img src="img/casablanca/00-capa-campanha-30-anos.jpg" width="1920" height="2400" loading="lazy" alt=""></span>
+          </span>
+        </a>
+      </footer>
+    </article>
+
+    <!-- ===================== CASE 03: CASABLANCA ONLINE (img/casablanca/) ===================== -->
+    <article class="case" id="case-casablanca" data-case-id="casablanca" aria-labelledby="t-casablanca">
+      <header class="c-abertura">
+        <div class="wrap">
+          <div class="c-topo"><a class="marca" href="#topo" data-fechar>Arthur Tomin</a></div>
+          <div class="grade c-cabeca">
+            <p class="c-num" aria-hidden="true">03</p>
+            <h2 class="c-titulo" id="t-casablanca" tabindex="-1" data-titulo>Casablanca Online</h2>
+            <p class="c-frase">Uma empresa de transmissão de 30 anos falando como quem está no campo.</p>
+            <dl class="ficha">
+              <div><dt>Cliente</dt><dd>Casablanca Online</dd></div>
+              <div><dt>Ano</dt><dd>2026</dd></div>
+              <div><dt>Escopo</dt><dd>Marca, selo, redes sociais, edição de vídeo</dd></div>
+            </dl>
+          </div>
+        </div>
+        <!-- capa: a mesma imagem da miniatura, do card e do "Próximo projeto" -->
+        <figure class="c-capa c-capa--retrato" style="--r:0.8000">
+          <div class="c-capa-img"><img src="img/casablanca/00-capa-campanha-30-anos.jpg" width="1920" height="2400" loading="lazy" alt="Peça da campanha de 30 anos da Casablanca Online"></div>
+        </figure>
+      </header>
+
+      <div class="c-corpo">
+        <div class="wrap c-fluxo">
+          <div class="grade c-paragrafo">
+            <div class="c-paragrafo-in">
+              <h3 class="sr-only" id="p-casablanca">Problema</h3>
+              <p class="c-texto" data-fade>A Casablanca opera unidades móveis de uplink e estúdios para transmissões esportivas no Brasil e em outros países da América Latina. A comunicação precisava acompanhar esse tamanho: sustentar a expansão pra fora do Brasil, marcar os 30 anos da empresa e explicar um serviço técnico pra quem não é do meio.</p>
+            </div>
+          </div>
+          <h3 class="sr-only" id="r-casablanca">Resultado</h3>
+          <figure class="linha linha--cheia">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.8403"><div class="moldura" data-imagem><img src="img/casablanca/logo-latam-versoes.jpg" width="3180" height="1728" loading="lazy" decoding="async" alt="Versões do logo Casablanca Online Latin America"></div></div>
+            </div>
+            <figcaption class="legenda">Logo Latin America em quatro versões</figcaption>
+          </figure>
+          <figure class="linha linha--destaque">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.6000"><div class="moldura" data-imagem><img src="img/casablanca/logo-latam-construcao.jpg" width="3200" height="2000" loading="lazy" decoding="async" alt="Construção do logo Casablanca Online Latin America"></div><p class="legenda">Construção: x e x/2 no mesmo eixo</p></div>
+              <div class="item" style="--r:0.8004"><div class="moldura" data-imagem><img src="img/casablanca/05-mosaico-30-unidades.jpg" width="1921" height="2400" loading="lazy" decoding="async" alt="Mosaico das 30 unidades"></div><p class="legenda">30 anos, 30 unidades</p></div>
+            </div>
+          </figure>
+          <div class="grade c-paragrafo">
+            <div class="c-paragrafo-in">
+              <h3 class="sr-only" id="d-casablanca">Decisão</h3>
+              <p class="c-texto" data-fade>Pra expansão pro Paraguai e o Peru, adaptei a marca pra uma versão Latin America, em que CASABLANCA define a altura e LATIN AMERICA entra com metade dela, separado por um fio, pra regionalizar sem criar um segundo logo. Pros 30 anos, desenhei um selo que junta o número com a unidade móvel que começou tudo, em 1996. Nas redes, os posts seguem a mesma lógica: foto da operação, título em caixa alta sobre uma tarja vinho e conteúdo que explica o broadcast por dentro, como o que compõe uma SNG ou o caminho do sinal.</p>
+            </div>
+          </div>
+          <figure class="linha linha--cheia">
+            <div class="linha-itens">
+              <div class="item" style="--r:3.4444"><div class="moldura" data-imagem><img src="img/casablanca/selo-30-anos-versoes.jpg" width="3100" height="900" loading="lazy" decoding="async" alt="Versões do selo de 30 anos"></div></div>
+            </div>
+            <figcaption class="legenda">Selo de 30 anos</figcaption>
+          </figure>
+          <figure class="linha linha--carrossel">
+            <div class="carrossel" tabindex="0" aria-label="Carrossel da campanha de 30 anos: 7 slides, role pro lado">
+              <ul class="carrossel-trilho">
+                <li class="slide"><div class="moldura" data-imagem><img src="img/casablanca/carrossel-30-anos/01.jpg" width="1200" height="1500" loading="lazy" decoding="async" draggable="false" alt="Carrossel da campanha de 30 anos, slide 1 de 7"></div></li>
+                <li class="slide"><div class="moldura" data-imagem><img src="img/casablanca/carrossel-30-anos/02.jpg" width="1200" height="1500" loading="lazy" decoding="async" draggable="false" alt="Carrossel da campanha de 30 anos, slide 2 de 7"></div></li>
+                <li class="slide"><div class="moldura" data-imagem><img src="img/casablanca/carrossel-30-anos/03.jpg" width="1200" height="1500" loading="lazy" decoding="async" draggable="false" alt="Carrossel da campanha de 30 anos, slide 3 de 7"></div></li>
+                <li class="slide"><div class="moldura" data-imagem><img src="img/casablanca/carrossel-30-anos/04.jpg" width="1200" height="1500" loading="lazy" decoding="async" draggable="false" alt="Carrossel da campanha de 30 anos, slide 4 de 7"></div></li>
+                <li class="slide"><div class="moldura" data-imagem><img src="img/casablanca/carrossel-30-anos/05.jpg" width="1200" height="1500" loading="lazy" decoding="async" draggable="false" alt="Carrossel da campanha de 30 anos, slide 5 de 7"></div></li>
+                <li class="slide"><div class="moldura" data-imagem><img src="img/casablanca/carrossel-30-anos/06.jpg" width="1200" height="1500" loading="lazy" decoding="async" draggable="false" alt="Carrossel da campanha de 30 anos, slide 6 de 7"></div></li>
+                <li class="slide"><div class="moldura" data-imagem><img src="img/casablanca/carrossel-30-anos/07.jpg" width="1200" height="1500" loading="lazy" decoding="async" draggable="false" alt="Carrossel da campanha de 30 anos, slide 7 de 7"></div></li>
+              </ul>
+            </div>
+            <figcaption><span class="carrossel-dica" aria-hidden="true">Arraste pro lado</span><span class="legenda">Carrossel de lançamento da campanha de 30 anos</span></figcaption>
+          </figure>
+          <figure class="linha linha--carrossel">
+            <div class="carrossel" tabindex="0" aria-label="Carrossel sobre as maiores frotas: 6 slides, role pro lado">
+              <ul class="carrossel-trilho">
+                <li class="slide"><div class="moldura" data-imagem><img src="img/casablanca/carrossel-frota/01.jpg" width="1200" height="1500" loading="lazy" decoding="async" draggable="false" alt="Carrossel sobre as maiores frotas, slide 1 de 6"></div></li>
+                <li class="slide"><div class="moldura" data-imagem><img src="img/casablanca/carrossel-frota/02.jpg" width="1200" height="1500" loading="lazy" decoding="async" draggable="false" alt="Carrossel sobre as maiores frotas, slide 2 de 6"></div></li>
+                <li class="slide"><div class="moldura" data-imagem><img src="img/casablanca/carrossel-frota/03.jpg" width="1200" height="1500" loading="lazy" decoding="async" draggable="false" alt="Carrossel sobre as maiores frotas, slide 3 de 6"></div></li>
+                <li class="slide"><div class="moldura" data-imagem><img src="img/casablanca/carrossel-frota/04.jpg" width="1200" height="1500" loading="lazy" decoding="async" draggable="false" alt="Carrossel sobre as maiores frotas, slide 4 de 6"></div></li>
+                <li class="slide"><div class="moldura" data-imagem><img src="img/casablanca/carrossel-frota/05.jpg" width="1200" height="1500" loading="lazy" decoding="async" draggable="false" alt="Carrossel sobre as maiores frotas, slide 5 de 6"></div></li>
+                <li class="slide"><div class="moldura" data-imagem><img src="img/casablanca/carrossel-frota/06.jpg" width="1200" height="1500" loading="lazy" decoding="async" draggable="false" alt="Carrossel sobre as maiores frotas, slide 6 de 6"></div></li>
+              </ul>
+            </div>
+            <figcaption><span class="carrossel-dica" aria-hidden="true">Arraste pro lado</span><span class="legenda">Uma das maiores frotas da América Latina, em 6 slides</span></figcaption>
+          </figure>
+          <figure class="linha linha--posts">
+            <div class="linha-itens">
+              <div class="item" style="--r:0.8000"><div class="moldura" data-imagem><img src="img/casablanca/06-post-varias-cameras.jpg" width="1920" height="2400" loading="lazy" decoding="async" alt="Post: várias câmeras"></div></div>
+              <div class="item" style="--r:0.8000"><div class="moldura" data-imagem><img src="img/casablanca/07-post-o-que-compoe-uma-sng.jpg" width="1920" height="2400" loading="lazy" decoding="async" alt="Post: o que compõe uma SNG"></div></div>
+              <div class="item" style="--r:0.8004"><div class="moldura" data-imagem><img src="img/casablanca/08-post-caminho-do-sinal.jpg" width="1921" height="2400" loading="lazy" decoding="async" alt="Post: o caminho do sinal"></div></div>
+              <div class="item" style="--r:0.8004"><div class="moldura" data-imagem><img src="img/casablanca/09-post-satelite-fibra-ip.jpg" width="1921" height="2400" loading="lazy" decoding="async" alt="Post: satélite, fibra e IP"></div></div>
+              <div class="item" style="--r:0.8004"><div class="moldura" data-imagem><img src="img/casablanca/10-post-final-copa-do-brasil.jpg" width="1921" height="2400" loading="lazy" decoding="async" alt="Post: final da Copa do Brasil"></div></div>
+              <div class="item" style="--r:0.8000"><div class="moldura" data-imagem><img src="img/casablanca/11-post-boas-festas.jpg" width="1920" height="2400" loading="lazy" decoding="async" alt="Post de boas festas"></div></div>
+            </div>
+          </figure>
+          <div class="grade c-paragrafo">
+            <div class="c-paragrafo-in">
+              <h3 class="c-titulinho" id="v-casablanca">Os vídeos</h3>
+              <p class="c-texto" data-fade>Editei os vídeos de destaque da empresa com a mesma linguagem dos posts, cortados no ritmo da música.</p>
+            </div>
+          </div>
+          <!-- Vídeos: tocam mudos em loop quando aparecem; um só com som por vez -->
+          <ul class="videos">
+          <li class="video" data-video>
+            <div class="video-moldura" data-imagem>
+              <!-- sem JS, o vídeo fica com os controles do navegador -->
+              <video src="img/casablanca/videos/video-1-sng.mp4" poster="img/casablanca/videos/video-1-sng-poster.jpg" width="720" height="1280" muted loop playsinline preload="none" controls aria-label="Vídeo da Casablanca Online: SNG"></video>
+              <button class="video-play" type="button" aria-label="Tocar o vídeo SNG" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+              <button class="video-som" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Ligar som</span></button>
+            </div>
+            <p class="legenda">SNG</p>
+          </li>
+          <li class="video" data-video>
+            <div class="video-moldura" data-imagem>
+              <!-- sem JS, o vídeo fica com os controles do navegador -->
+              <video src="img/casablanca/videos/video-2-estudios.mp4" poster="img/casablanca/videos/video-2-estudios-poster.jpg" width="720" height="1280" muted loop playsinline preload="none" controls aria-label="Vídeo da Casablanca Online: Estúdios"></video>
+              <button class="video-play" type="button" aria-label="Tocar o vídeo Estúdios" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+              <button class="video-som" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Ligar som</span></button>
+            </div>
+            <p class="legenda">Estúdios</p>
+          </li>
+          <li class="video" data-video>
+            <div class="video-moldura" data-imagem>
+              <!-- sem JS, o vídeo fica com os controles do navegador -->
+              <video src="img/casablanca/videos/video-3-jobs-4-tri.mp4" poster="img/casablanca/videos/video-3-jobs-4-tri-poster.jpg" width="720" height="1280" muted loop playsinline preload="none" controls aria-label="Vídeo da Casablanca Online: Jobs do 4º trimestre"></video>
+              <button class="video-play" type="button" aria-label="Tocar o vídeo Jobs do 4º trimestre" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+              <button class="video-som" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Ligar som</span></button>
+            </div>
+            <p class="legenda">Trabalhos do quarto trimestre</p>
+          </li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="c-fim">
+        <div class="wrap grade creditos">
+          <h3 class="c-titulinho">Créditos</h3>
+          <dl class="creditos-lista">
+            <div><dt>Direção de arte e design</dt><dd>Monica Tomin Pimentel</dd></div>
+            <div><dt>Design e edição de vídeo</dt><dd>Arthur de Tomin</dd></div>
+            <div class="sem-rotulo"><dt class="sr-only">Contexto</dt><dd>Estúdio Cori, 2026</dd></div>
+          </dl>
+        </div>
+        <a class="proximo" href="#case-davila" data-case="davila">
+          <span class="wrap grade proximo-in">
+            <span class="proximo-texto">
+              <span class="c-titulinho">Próximo projeto</span>
+              <span class="proximo-nome">D'Avila e Coelho<svg class="proximo-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h18M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span>
+            </span>
+            <span class="proximo-img"><img src="img/davila/00-capa-escala-6x1.jpg" style="object-position:50% 40%" width="1600" height="2000" loading="lazy" alt=""></span>
+          </span>
+        </a>
+      </footer>
+    </article>
+
+    <!-- ===================== CASE 04: D'AVILA E COELHO (img/davila/) ===================== -->
+    <article class="case" id="case-davila" data-case-id="davila" aria-labelledby="t-davila">
+      <header class="c-abertura">
+        <div class="wrap">
+          <div class="c-topo"><a class="marca" href="#topo" data-fechar>Arthur Tomin</a></div>
+          <div class="grade c-cabeca">
+            <p class="c-num" aria-hidden="true">04</p>
+            <h2 class="c-titulo" id="t-davila" tabindex="-1" data-titulo>D'Avila e Coelho</h2>
+            <p class="c-frase">Direito trabalhista com cara de gente, não de escritório.</p>
+            <dl class="ficha">
+              <div><dt>Cliente</dt><dd>D'Avila e Coelho Advogadas</dd></div>
+              <div><dt>Ano</dt><dd>2026</dd></div>
+              <div><dt>Escopo</dt><dd>Identidade de redes sociais, direção de imagem</dd></div>
+            </dl>
+          </div>
+        </div>
+        <!-- capa: a mesma imagem da miniatura, do card e do "Próximo projeto" -->
+        <figure class="c-capa c-capa--retrato" style="--r:0.8000">
+          <div class="c-capa-img"><img src="img/davila/00-capa-escala-6x1.jpg" width="1600" height="2000" loading="lazy" alt="Post da D'Avila e Coelho Advogadas sobre o fim da escala 6x1"></div>
+        </figure>
+      </header>
+
+      <div class="c-corpo">
+        <div class="wrap c-fluxo">
+          <div class="grade c-paragrafo">
+            <div class="c-paragrafo-in">
+              <h3 class="sr-only" id="p-davila">Problema</h3>
+              <p class="c-texto" data-fade>O D'Avila e Coelho é um escritório de advocacia trabalhista e previdenciária que fala com trabalhadores. O conteúdo é sério e cheio de mudança de lei, e o perfil precisava ser fácil de ler sem perder a credibilidade de um escritório.</p>
+            </div>
+          </div>
+          <h3 class="sr-only" id="r-davila">Resultado</h3>
+          <!-- o feed (print vertical, 0,49) numa tripla com os dois posts verticais: todos na mesma altura, sem corte -->
+          <figure class="linha linha--tripla linha--feed">
+            <div class="linha-itens">
+              <div class="item" style="--r:0.4941"><div class="moldura" data-imagem><img src="img/davila/00b-feed-instagram.jpg" width="1179" height="2386" loading="lazy" decoding="async" alt="Print do perfil do Instagram do D'Avila e Coelho, com a grade de posts em tons de vinho e rosa"></div><p class="legenda">O feed do @davilaecoelho.adv</p></div>
+              <div class="item" style="--r:0.8000"><div class="moldura" data-imagem><img src="img/davila/01-assedio-eleitoral.jpg" width="1600" height="2000" loading="lazy" decoding="async" alt="Post: assédio eleitoral"></div></div>
+              <div class="item" style="--r:0.8000"><div class="moldura" data-imagem><img src="img/davila/02-assedio-eleitoral-interno.jpg" width="1600" height="2000" loading="lazy" decoding="async" alt="Post: assédio eleitoral interno"></div><p class="legenda">O carrossel por dentro</p></div>
+            </div>
+          </figure>
+          <div class="grade c-paragrafo">
+            <div class="c-paragrafo-in">
+              <h3 class="sr-only" id="d-davila">Decisão</h3>
+              <p class="c-texto" data-fade>Montei um sistema visual pras redes que se repete em todo post. A direção de imagem é sempre a mesma: pessoas do mundo do trabalho, luz quente e tons terrosos puxados pro vinho da marca. A tipografia mistura uma serifa itálica, pro título com tom humano, com uma sans firme pra informação, e uma tarja vinho marca o que importa. Um selo circular de "saiba mais" vira a chamada fixa do perfil. O sistema funciona até sem foto, como no post de fim de ano.</p>
+            </div>
+          </div>
+          <figure class="linha linha--posts">
+            <div class="linha-itens">
+              <div class="item" style="--r:0.8000"><div class="moldura" data-imagem><img src="img/davila/03-lei-maria-da-penha.jpg" width="1600" height="2000" loading="lazy" decoding="async" alt="Post: Lei Maria da Penha"></div></div>
+              <div class="item" style="--r:0.8000"><div class="moldura" data-imagem><img src="img/davila/04-agentes-de-saude.jpg" width="1600" height="2000" loading="lazy" decoding="async" alt="Post: agentes de saúde"></div></div>
+              <div class="item" style="--r:0.8000"><div class="moldura" data-imagem><img src="img/davila/05-dia-da-consciencia-negra.jpg" width="1600" height="2000" loading="lazy" decoding="async" alt="Post: Dia da Consciência Negra"></div></div>
+              <div class="item" style="--r:0.8000"><div class="moldura" data-imagem><img src="img/davila/06-decimo-terceiro.jpg" width="1600" height="2000" loading="lazy" decoding="async" alt="Post: décimo terceiro"></div></div>
+              <div class="item" style="--r:0.8000"><div class="moldura" data-imagem><img src="img/davila/07-quem-assume-o-risco.jpg" width="1600" height="2000" loading="lazy" decoding="async" alt="Post: quem assume o risco"></div></div>
+              <div class="item" style="--r:0.8000"><div class="moldura" data-imagem><img src="img/davila/08-escala-5x2.jpg" width="1600" height="2000" loading="lazy" decoding="async" alt="Post: escala 5x2"></div></div>
+            </div>
+          </figure>
+          <figure class="linha linha--dupla">
+            <div class="linha-itens">
+              <div class="item" style="--r:0.8000"><div class="moldura" data-imagem><img src="img/davila/09-boas-festas.jpg" width="1600" height="2000" loading="lazy" decoding="async" alt="Post: boas festas"></div><p class="legenda">Fim de ano, sem foto e no mesmo sistema</p></div>
+              <div class="item" style="--r:0.8000"><div class="moldura" data-imagem><img src="img/davila/10-reducao-da-jornada.jpg" width="1600" height="2000" loading="lazy" decoding="async" alt="Post: redução da jornada"></div></div>
+            </div>
+          </figure>
+        </div>
+      </div>
+
+      <footer class="c-fim">
+        <div class="wrap grade creditos">
+          <h3 class="c-titulinho">Créditos</h3>
+          <dl class="creditos-lista">
+            <div><dt>Direção de arte e design</dt><dd>Monica Tomin Pimentel</dd></div>
+            <div><dt>Design</dt><dd>Arthur de Tomin</dd></div>
+            <div class="sem-rotulo"><dt class="sr-only">Contexto</dt><dd>Estúdio Cori, 2026</dd></div>
+          </dl>
+        </div>
+        <a class="proximo" href="#case-cantucci" data-case="cantucci">
+          <span class="wrap grade proximo-in">
+            <span class="proximo-texto">
+              <span class="c-titulinho">Próximo projeto</span>
+              <span class="proximo-nome">Cantucci<svg class="proximo-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h18M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span>
+            </span>
+            <span class="proximo-img"><img src="img/cantucci/10-cardapio-parmegiana.jpg" style="object-position:50% 35%" width="1414" height="2000" loading="lazy" alt=""></span>
+          </span>
+        </a>
+      </footer>
+    </article>
+
+    <!-- ===================== CASE 05: CANTUCCI (img/cantucci/) ===================== -->
+    <article class="case" id="case-cantucci" data-case-id="cantucci" aria-labelledby="t-cantucci">
+      <header class="c-abertura">
+        <div class="wrap">
+          <div class="c-topo"><a class="marca" href="#topo" data-fechar>Arthur Tomin</a></div>
+          <div class="grade c-cabeca">
+            <p class="c-num" aria-hidden="true">05</p>
+            <h2 class="c-titulo" id="t-cantucci" tabindex="-1" data-titulo>Cantucci</h2>
+            <p class="c-frase">O ingrediente como protagonista, sem tirar o refinamento da casa.</p>
+            <dl class="ficha">
+              <div><dt>Cliente</dt><dd>Cantucci, Brasília</dd></div>
+              <div><dt>Ano</dt><dd>2026</dd></div>
+              <div><dt>Escopo</dt><dd>Identidade de ilustração, cardápio</dd></div>
+            </dl>
+          </div>
+        </div>
+        <!-- capa: a mesma imagem da miniatura, do índice e do "Próximo projeto" -->
+        <figure class="c-capa c-capa--retrato" style="--r:0.7070">
+          <div class="c-capa-img"><img src="img/cantucci/10-cardapio-parmegiana.jpg" width="1414" height="2000" loading="lazy" alt="Página da parmegiana do cardápio ilustrado do Cantucci"></div>
+        </figure>
+      </header>
+
+      <div class="c-corpo">
+        <div class="wrap c-fluxo">
+          <div class="grade c-paragrafo">
+            <div class="c-paragrafo-in">
+              <h3 class="sr-only" id="p-cantucci">Problema</h3>
+              <p class="c-texto" data-fade>O Cantucci é uma osteria italiana em Brasília com ambiente refinado. O cardápio precisava manter essa elegância e ao mesmo tempo mostrar o que cada seção tem de melhor.</p>
+            </div>
+          </div>
+          <h3 class="sr-only" id="r-cantucci">Resultado</h3>
+          <figure class="linha linha--cheia">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.7241"><div class="moldura" data-imagem><img src="img/cantucci/06-cardapios-visao-geral.jpg" width="2000" height="1160" loading="lazy" decoding="async" alt="Visão geral dos cardápios ilustrados do Cantucci"></div></div>
+            </div>
+            <figcaption class="legenda">Os cardápios ilustrados, lado a lado</figcaption>
+          </figure>
+          <figure class="linha linha--quatro">
+            <div class="linha-itens">
+              <div class="item" style="--r:0.7070"><div class="moldura" data-imagem><img src="img/cantucci/07-cardapio-antipasti.jpg" width="1414" height="2000" loading="lazy" decoding="async" alt="Cardápio de antipasti"></div></div>
+              <div class="item" style="--r:0.7070"><div class="moldura" data-imagem><img src="img/cantucci/08-cardapio-massas.jpg" width="1414" height="2000" loading="lazy" decoding="async" alt="Cardápio de massas artesanais"></div></div>
+              <div class="item" style="--r:0.7070"><div class="moldura" data-imagem><img src="img/cantucci/09-cardapio-carnes.jpg" width="1414" height="2000" loading="lazy" decoding="async" alt="Cardápio de carnes e peixes"></div></div>
+              <div class="item" style="--r:0.7070"><div class="moldura" data-imagem><img src="img/cantucci/11-cardapio-especiais.jpg" width="1414" height="2000" loading="lazy" decoding="async" alt="Cardápio de especiais do chef"></div></div>
+            </div>
+            <figcaption class="legenda">Antipasti, massas, carnes e especiais do chef, com uma cor por seção</figcaption>
+          </figure>
+          <div class="grade c-paragrafo">
+            <div class="c-paragrafo-in">
+              <h3 class="sr-only" id="d-cantucci">Decisão</h3>
+              <p class="c-texto" data-fade>Criei a identidade de ilustração do cardápio: cada seção ganha um desenho em traço fino dos ingredientes principais, aplicado com transparência no fundo da página. A ilustração não compete com o texto, e quem folheia entende pelo desenho o que vem naquela parte do menu. O traço conversa com o tom clássico da marca, sem cair no clichê da cantina italiana.</p>
+            </div>
+          </div>
+          <figure class="linha linha--dupla">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.4903"><div class="moldura" data-imagem><img src="img/cantucci/12-mockup-cardapio-mao.jpg" width="2000" height="1342" loading="lazy" decoding="async" alt="Cardápio na mão (simulação gerada com IA)"></div></div>
+              <div class="item" style="--r:1.2500"><div class="moldura" data-imagem><img src="img/cantucci/13-mockup-cardapio-mesa.jpg" width="2000" height="1600" loading="lazy" decoding="async" alt="Cardápio na mesa do restaurante (simulação gerada com IA)"></div></div>
+            </div>
+            <figcaption class="legenda">Simulações do cardápio em uso, geradas com IA</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <footer class="c-fim">
+        <div class="wrap grade creditos">
+          <h3 class="c-titulinho">Créditos</h3>
+          <dl class="creditos-lista">
+            <div><dt>Direção de arte e design</dt><dd>Monica Tomin Pimentel</dd></div>
+            <div><dt>Ilustração</dt><dd>Arthur de Tomin</dd></div>
+            <div class="sem-rotulo"><dt class="sr-only">Contexto</dt><dd>Estúdio Cori, 2026</dd></div>
+          </dl>
+        </div>
+        <a class="proximo" href="#case-arymax" data-case="arymax">
+          <span class="wrap grade proximo-in">
+            <span class="proximo-texto">
+              <span class="c-titulinho">Próximo projeto</span>
+              <span class="proximo-nome">Arymax<svg class="proximo-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h18M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span>
+            </span>
+            <span class="proximo-img"><img src="img/arymax/02-convite-2-mostarda.jpg" style="object-position:50% 0%" width="1027" height="1814" loading="lazy" alt=""></span>
+          </span>
+        </a>
+      </footer>
+    </article>
+
+    <!-- ===================== CASE 06: ARYMAX (img/arymax/) ===================== -->
+    <article class="case" id="case-arymax" data-case-id="arymax" aria-labelledby="t-arymax">
+      <header class="c-abertura">
+        <div class="wrap">
+          <div class="c-topo"><a class="marca" href="#topo" data-fechar>Arthur Tomin</a></div>
+          <div class="grade c-cabeca">
+            <p class="c-num" aria-hidden="true">06</p>
+            <h2 class="c-titulo" id="t-arymax" tabindex="-1" data-titulo>Arymax</h2>
+            <p class="c-frase">Cuidado é trabalho.</p>
+            <dl class="ficha">
+              <div><dt>Cliente</dt><dd>Fundação Arymax</dd></div>
+              <div><dt>Ano</dt><dd>2026</dd></div>
+              <div><dt>Escopo</dt><dd>Ilustração, infografia, peças de evento</dd></div>
+            </dl>
+          </div>
+        </div>
+        <!-- capa: a mesma imagem da miniatura, do índice e do "Próximo projeto" -->
+        <figure class="c-capa c-capa--retrato" style="--r:0.5662">
+          <div class="c-capa-img"><img src="img/arymax/02-convite-2-mostarda.jpg" width="1027" height="1814" loading="lazy" alt="Convite mostarda do evento Diálogos sobre a Economia do Cuidado no Brasil"></div>
+        </figure>
+      </header>
+
+      <div class="c-corpo">
+        <div class="wrap c-fluxo">
+          <div class="grade c-paragrafo">
+            <div class="c-paragrafo-in">
+              <h3 class="sr-only" id="p-arymax">Problema</h3>
+              <p class="c-texto" data-fade>A Fundação Arymax organizou o encontro "Diálogos sobre a Economia do Cuidado no Brasil" pra discutir quem cuida de crianças, idosos e pessoas com deficiência. Um em cada quatro brasileiros trabalha nesse setor, mas o imaginário ainda trata o cuidado como tarefa doméstica, e não como profissão.</p>
+            </div>
+          </div>
+          <h3 class="sr-only" id="r-arymax">Resultado</h3>
+          <figure class="linha linha--tripla">
+            <div class="linha-itens">
+              <div class="item" style="--r:0.5486"><div class="moldura" data-imagem><img src="img/arymax/01-convite-1-verde.jpg" width="1062" height="1936" loading="lazy" decoding="async" alt="Convite verde"></div></div>
+              <div class="item" style="--r:0.5662"><div class="moldura" data-imagem><img src="img/arymax/03-convite-3-laranja.jpg" width="1027" height="1814" loading="lazy" decoding="async" alt="Convite laranja"></div></div>
+              <div class="item" style="--r:0.4300"><div class="moldura" data-imagem><img src="img/arymax/04-save-the-date.jpg" width="841" height="1956" loading="lazy" decoding="async" alt="Save the date"></div></div>
+            </div>
+            <figcaption class="legenda">Convites verde e laranja e save the date</figcaption>
+          </figure>
+          <figure class="linha linha--destaque">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.5004"><div class="moldura" data-imagem><img src="img/arymax/05-mockup-resumo-executivo.jpg" width="2000" height="1333" loading="lazy" decoding="async" alt="Resumo executivo impresso (mockup)"></div><p class="legenda">Resumo executivo impresso (mockup)</p></div>
+              <div class="item" style="--r:0.7142"><div class="moldura" data-imagem><img src="img/arymax/06-cracha.jpg" width="787" height="1102" loading="lazy" decoding="async" alt="Crachá do evento"></div><p class="legenda">Crachá</p></div>
+            </div>
+          </figure>
+          <div class="grade c-paragrafo">
+            <div class="c-paragrafo-in">
+              <h3 class="sr-only" id="d-arymax">Decisão</h3>
+              <p class="c-texto" data-fade>As ilustrações mostram o cuidado como trabalho: pessoas diferentes, de idades e origens diferentes, em situações de acolhimento, numa paleta quente de mostarda, laranja e verde. Redesenhei e compus as ilustrações pra cada peça do evento, como o convite e o telão, e fiz os gráficos que traduzem os dados do estudo em informação visual.</p>
+            </div>
+          </div>
+          <figure class="linha linha--tripla">
+            <div class="linha-itens">
+              <div class="item" style="--r:0.7070"><div class="moldura" data-imagem><img src="img/arymax/07-relatorio-capa.jpg" width="1414" height="2000" loading="lazy" decoding="async" alt="Capa do relatório"></div></div>
+              <div class="item" style="--r:0.7070"><div class="moldura" data-imagem><img src="img/arymax/08-relatorio-capitulo.jpg" width="1414" height="2000" loading="lazy" decoding="async" alt="Abertura de capítulo do relatório"></div></div>
+              <div class="item" style="--r:0.7070"><div class="moldura" data-imagem><img src="img/arymax/09-relatorio-graficos.jpg" width="1414" height="2000" loading="lazy" decoding="async" alt="Página de gráficos do relatório"></div></div>
+            </div>
+            <figcaption class="legenda">Relatório: capa, abertura de capítulo e gráficos</figcaption>
+          </figure>
+          <figure class="linha linha--quatro">
+            <div class="linha-itens">
+              <div class="item" style="--r:0.7070"><div class="moldura" data-imagem><img src="img/arymax/10-resumo-executivo-capa.jpg" width="1414" height="2000" loading="lazy" decoding="async" alt="Capa do resumo executivo"></div><p class="legenda">Resumo executivo: capa</p></div>
+              <div class="item" style="--r:0.7070"><div class="moldura" data-imagem><img src="img/arymax/11-resumo-oportunidades.jpg" width="1414" height="2000" loading="lazy" decoding="async" alt="Página de oportunidades do resumo executivo"></div><p class="legenda">Resumo executivo: oportunidades</p></div>
+              <div class="item" style="--r:0.7070"><div class="moldura" data-imagem><img src="img/arymax/12-infografico-mercado.jpg" width="1414" height="2000" loading="lazy" decoding="async" alt="Infográfico do mercado de trabalho do cuidado"></div><p class="legenda">Infográfico: mercado de trabalho</p></div>
+              <div class="item" style="--r:0.7070"><div class="moldura" data-imagem><img src="img/arymax/13-infografico-segmentos.jpg" width="1414" height="2000" loading="lazy" decoding="async" alt="Infográfico do perfil por segmento"></div><p class="legenda">Infográfico: perfil por segmento</p></div>
+            </div>
+          </figure>
+          <figure class="linha linha--cheia">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.7778"><div class="moldura" data-imagem><img src="img/arymax/14-telao.jpg" width="2000" height="1125" loading="lazy" decoding="async" alt="Telão do evento Diálogos sobre a Economia do Cuidado no Brasil"></div></div>
+            </div>
+            <figcaption class="legenda">Telão do evento</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <footer class="c-fim">
+        <div class="wrap grade creditos">
+          <h3 class="c-titulinho">Créditos</h3>
+          <dl class="creditos-lista">
+            <div><dt>Direção de arte e design</dt><dd>Monica Tomin Pimentel</dd></div>
+            <div><dt>Ilustração e infografia</dt><dd>Arthur de Tomin</dd></div>
+            <div class="sem-rotulo"><dt class="sr-only">Contexto</dt><dd>Estúdio Cori, 2026</dd></div>
+          </dl>
+        </div>
+        <a class="proximo" href="#case-tres-marias" data-case="tres-marias">
+          <span class="wrap grade proximo-in">
+            <span class="proximo-texto">
+              <span class="c-titulinho">Próximo projeto</span>
+              <span class="proximo-nome">Luminária Três Marias<svg class="proximo-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h18M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span>
+            </span>
+            <span class="proximo-img"><img class="clareia" src="img/tres-marias/01-foto-acesa-1.jpg" width="2000" height="1125" loading="lazy" alt=""></span>
+          </span>
+        </a>
+      </footer>
+    </article>
+
+    <!-- ===================== CASE 07: LUMINÁRIA TRÊS MARIAS (img/tres-marias/) ===================== -->
+    <article class="case" id="case-tres-marias" data-case-id="tres-marias" aria-labelledby="t-tres-marias">
+      <header class="c-abertura">
+        <div class="wrap">
+          <div class="c-topo"><a class="marca" href="#topo" data-fechar>Arthur Tomin</a></div>
+          <div class="grade c-cabeca">
+            <p class="c-num" aria-hidden="true">07</p>
+            <h2 class="c-titulo" id="t-tres-marias" tabindex="-1" data-titulo>Luminária Três Marias</h2>
+            <p class="c-frase">Três lados, três pessoas, três luzes.</p>
+            <dl class="ficha">
+              <div><dt>Cliente</dt><dd>Projeto de faculdade</dd></div>
+              <div><dt>Ano</dt><dd>2025</dd></div>
+              <div><dt>Escopo</dt><dd>Design de produto</dd></div>
+            </dl>
+          </div>
+        </div>
+        <!-- capa: a mesma imagem da miniatura, do índice e do "Próximo projeto" -->
+        <figure class="c-capa" style="--r:1.7778">
+          <div class="c-capa-img"><img src="img/tres-marias/01-foto-acesa-1.jpg" width="2000" height="1125" loading="lazy" alt="Duas fotos da Luminária Três Marias acesa"></div>
+        </figure>
+      </header>
+
+      <div class="c-corpo">
+        <div class="wrap c-fluxo">
+          <div class="grade c-paragrafo">
+            <div class="c-paragrafo-in">
+              <h3 class="sr-only" id="p-tres-marias">Problema</h3>
+              <p class="c-texto" data-fade>O briefing pedia uma luminária com linguagem modernista, tendo Niemeyer e Le Corbusier como referência.</p>
+            </div>
+          </div>
+          <h3 class="sr-only" id="r-tres-marias">Resultado</h3>
+          <figure class="linha linha--cheia">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.7778"><div class="moldura" data-imagem><img src="img/tres-marias/01-foto-acesa-1.jpg" width="2000" height="1125" loading="lazy" decoding="async" alt="Duas fotos da Luminária Três Marias acesa"></div></div>
+            </div>
+            <figcaption class="legenda">A peça construída, acesa</figcaption>
+          </figure>
+          <figure class="linha linha--cheia">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.7778"><div class="moldura" data-imagem><img src="img/tres-marias/02-foto-acesa-2.jpg" width="2000" height="1125" loading="lazy" decoding="async" alt="Três fotos da luminária acesa"></div></div>
+            </div>
+            <figcaption class="legenda">A luminária acesa, de outros ângulos</figcaption>
+          </figure>
+          <div class="grade c-paragrafo">
+            <div class="c-paragrafo-in">
+              <h3 class="sr-only" id="d-tres-marias">Decisão</h3>
+              <p class="c-texto" data-fade>Partimos dos arcos das obras de Brasília e transformamos a curva em estrutura: três lados que sustentam três fontes de luz empilhadas. O nome vem da constelação das Três Marias, bem conhecida no céu brasileiro, e fecha a conta do projeto: três lados, três integrantes e três luzes.</p>
+            </div>
+          </div>
+          <figure class="linha linha--dupla">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.7778"><div class="moldura" data-imagem><img src="img/tres-marias/03-render-3d.jpg" width="2000" height="1125" loading="lazy" decoding="async" alt="Render 3D da luminária"></div><p class="legenda">Render 3D</p></div>
+              <div class="item" style="--r:1.7778"><div class="moldura" data-imagem><img src="img/tres-marias/04-proposta.jpg" width="2000" height="1125" loading="lazy" decoding="async" alt="Texto da proposta do projeto"></div><p class="legenda">Proposta do projeto</p></div>
+            </div>
+          </figure>
+          <figure class="linha linha--cheia">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.7778"><div class="moldura" data-imagem><img src="img/tres-marias/05-desenho-tecnico.jpg" width="2000" height="1125" loading="lazy" decoding="async" alt="Desenho técnico com vistas e cotas"></div></div>
+            </div>
+            <figcaption class="legenda">Desenho técnico</figcaption>
+          </figure>
+          <figure class="linha linha--cheia">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.7778"><div class="moldura" data-imagem><img src="img/tres-marias/06-conceito-modernismo.jpg" width="2000" height="1125" loading="lazy" decoding="async" alt="Conceito: brasilidade e modernismo"></div></div>
+            </div>
+            <figcaption class="legenda">Conceito: brasilidade e modernismo</figcaption>
+          </figure>
+          <figure class="linha linha--dupla">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.7778"><div class="moldura" data-imagem><img src="img/tres-marias/07-painel-semantico.jpg" width="2000" height="1125" loading="lazy" decoding="async" alt="Painel semântico"></div><p class="legenda">Painel semântico</p></div>
+              <div class="item" style="--r:1.7778"><div class="moldura" data-imagem><img src="img/tres-marias/08-referencias-niemeyer.jpg" width="2000" height="1125" loading="lazy" decoding="async" alt="Referências de obras de Niemeyer"></div><p class="legenda">Referências de Niemeyer</p></div>
+            </div>
+          </figure>
+          <figure class="linha linha--cheia">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.7778"><div class="moldura" data-imagem><img src="img/tres-marias/09-ficha-tecnica.jpg" width="2000" height="1125" loading="lazy" decoding="async" alt="Ficha técnica: dimensões, lâmpadas e materiais"></div></div>
+            </div>
+            <figcaption class="legenda">Ficha técnica: 1,70 m, MDF, papel vegetal e LED com controle de cor</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <footer class="c-fim">
+        <div class="wrap grade creditos">
+          <h3 class="c-titulinho">Créditos</h3>
+          <dl class="creditos-lista">
+            <div><dt>Design de produto</dt><dd>Arthur de Tomin, Ihan de Camargo e João Paulo Marques</dd></div>
+            <div><dt>Orientação</dt><dd>Prof. Célio Matta</dd></div>
+            <div class="sem-rotulo"><dt class="sr-only">Contexto</dt><dd>Projeto de faculdade, Mackenzie, 2025</dd></div>
+          </dl>
+        </div>
+        <a class="proximo" href="#case-luva" data-case="luva">
+          <span class="wrap grade proximo-in">
+            <span class="proximo-texto">
+              <span class="c-titulinho">Próximo projeto</span>
+              <span class="proximo-nome">Luva de MMA<svg class="proximo-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h18M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span>
+            </span>
+            <span class="proximo-img"><img src="img/luva/00-capa-par-de-luvas.jpg" width="1600" height="2000" loading="lazy" alt=""></span>
+          </span>
+        </a>
+      </footer>
+    </article>
+
+    <!-- ===================== CASE 08: LUVA DE MMA (img/luva/) ===================== -->
+    <article class="case" id="case-luva" data-case-id="luva" aria-labelledby="t-luva">
+      <header class="c-abertura">
+        <div class="wrap">
+          <div class="c-topo"><a class="marca" href="#topo" data-fechar>Arthur Tomin</a></div>
+          <div class="grade c-cabeca">
+            <p class="c-num" aria-hidden="true">08</p>
+            <h2 class="c-titulo" id="t-luva" tabindex="-1" data-titulo>Luva de MMA</h2>
+            <p class="c-frase">Tecnologia no esporte não precisa começar por material caro.</p>
+            <dl class="ficha">
+              <div><dt>Cliente</dt><dd>Iniciação Tecnológica</dd></div>
+              <div><dt>Ano</dt><dd>2025–2026</dd></div>
+              <div><dt>Escopo</dt><dd>Pesquisa, design de produto</dd></div>
+            </dl>
+          </div>
+        </div>
+        <!-- capa: a mesma imagem do card e do "Próximo projeto" -->
+        <figure class="c-capa c-capa--retrato" style="--r:0.8000">
+          <div class="c-capa-img"><img src="img/luva/00-capa-par-de-luvas.jpg" width="1600" height="2000" loading="lazy" alt="Par de luvas de MMA de meio dedo, o protótipo"></div>
+        </figure>
+      </header>
+
+      <div class="c-corpo">
+        <div class="wrap c-fluxo">
+          <div class="grade c-paragrafo">
+            <div class="c-paragrafo-in">
+              <h3 class="sr-only" id="p-luva">Problema</h3>
+              <p class="c-texto" data-fade>As tecnologias têxteis já mudaram o esporte de alto rendimento, mas quase não chegam a quem está começando. No MMA isso pesa: o equipamento é caro, e produzir uma peça fora da indústria esbarra em material especializado e em oficinas que recusam produção unitária.</p>
+            </div>
+          </div>
+          <h3 class="sr-only" id="r-luva">Resultado</h3>
+          <figure class="linha linha--cheia">
+            <div class="linha-itens">
+              <div class="item" style="--r:3.0220"><div class="moldura" data-imagem><img src="img/luva/03-desenho-tecnico.jpg" width="1511" height="500" loading="lazy" decoding="async" alt="Desenho técnico da luva em vistas dorsal, palmar e lateral"></div></div>
+            </div>
+            <figcaption class="legenda">Desenho técnico: vistas dorsal, palmar e lateral</figcaption>
+          </figure>
+          <div class="grade c-paragrafo">
+            <div class="c-paragrafo-in">
+              <h3 class="sr-only" id="d-luva">Decisão</h3>
+              <p class="c-texto" data-fade>A pesquisa começou ampla, em vestuário, calçados, futebol e atletismo, e foi afunilada pro MMA, com uma luva de meio dedo pra treino como prova de conceito. A partir de levantamento antropométrico, proto-personas e benchmarking, defini os requisitos da peça: dorso acolchoado, proteção localizada no polegar, palma livre pra pegada, tiras elásticas nos dedos e fechamento regulável no punho. Os materiais foram especificados pela função de cada camada, e não por marca, o que permite usar equivalentes comerciais e até retalhos disponíveis na oficina sem perder o que a peça precisa fazer.</p>
+            </div>
+          </div>
+          <figure class="linha linha--destaque">
+            <div class="linha-itens">
+              <div class="item" style="--r:1.5000"><div class="moldura" data-imagem><img src="img/luva/02-luva-em-uso.jpg" width="2400" height="1600" loading="lazy" decoding="async" alt="Luva de meio dedo em uso"></div><p class="legenda">Meio dedo, pra trocação e luta agarrada</p></div>
+              <div class="item" style="--r:0.8000"><div class="moldura" data-imagem><img src="img/luva/01-luvas-cruzadas.jpg" width="1600" height="2000" loading="lazy" decoding="async" alt="Protótipo da luva, par cruzado"></div><p class="legenda">Protótipo fabricado</p></div>
+            </div>
+          </figure>
+          <div class="grade c-paragrafo">
+            <div class="c-paragrafo-in">
+              <p class="c-texto" data-fade>O protótipo foi fabricado a partir do desenho técnico, e o próximo passo são os testes de uso com atletas, pra avaliar conforto, mobilidade, ajuste e proteção.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="c-fim">
+        <div class="wrap grade creditos">
+          <h3 class="c-titulinho">Créditos</h3>
+          <dl class="creditos-lista">
+            <div><dt>Pesquisa e design de produto</dt><dd>Arthur de Tomin</dd></div>
+            <div><dt>Orientação</dt><dd>Prof. Célio Matta</dd></div>
+            <div class="sem-rotulo"><dt class="sr-only">Contexto</dt><dd>Iniciação Tecnológica PIBITI/CNPq, Mackenzie, 2025–2026</dd></div>
+          </dl>
+        </div>
+        <a class="proximo" href="#case-easy-lift" data-case="easy-lift">
+          <span class="wrap grade proximo-in">
+            <span class="proximo-texto">
+              <span class="c-titulinho">Próximo projeto</span>
+              <span class="proximo-nome">Easy Lift<svg class="proximo-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h18M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span>
+            </span>
+            <span class="proximo-img"><img src="img/easy-lift-paginas/01-capa.jpg" width="1754" height="1242" loading="lazy" alt=""></span>
+          </span>
+        </a>
+      </footer>
+    </article>
+
+  </div>
+</div>
+
+<!-- =========================================================
+     BIBLIOTECAS (só motion, nenhuma tem visual)
+     ========================================================= -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/Flip.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
+
+<script>
+(function () {
+  'use strict';
+
+  var html = document.documentElement;
+  // Se a rede demorou demais, o plano B do <head> já desligou o JS: fica tudo estático.
+  if (!html.classList.contains('js')) return;
+  html.classList.add('pronto');
+
+  /* =========================================================
+     00. MOTION: as mesmas curvas e durações do :root
+     ========================================================= */
+  // cubic-bezier em JS, pra usar exatamente as curvas do briefing no GSAP e no Lenis
+  function bezier(x1, y1, x2, y2) {
+    var cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+    var cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+    function sx(t) { return ((ax * t + bx) * t + cx) * t; }
+    function sy(t) { return ((ay * t + by) * t + cy) * t; }
+    function dx(t) { return (3 * ax * t + 2 * bx) * t + cx; }
+    function tDe(x) {
+      var t = x, i, e, d;
+      for (i = 0; i < 8; i++) {
+        e = sx(t) - x;
+        if (Math.abs(e) < 1e-6) return t;
+        d = dx(t);
+        if (Math.abs(d) < 1e-6) break;
+        t = Math.min(1, Math.max(0, t - e / d));
+      }
+      var lo = 0, hi = 1;
+      t = x;
+      for (i = 0; i < 40; i++) {
+        e = sx(t);
+        if (Math.abs(e - x) < 1e-6) break;
+        if (x > e) lo = t; else hi = t;
+        t = (lo + hi) / 2;
+      }
+      return t;
+    }
+    return function (p) { return p <= 0 ? 0 : p >= 1 ? 1 : sy(tDe(p)); };
+  }
+
+  var EASE = {
+    saida: bezier(0.22, 1, 0.36, 1),   // saída
+    traco: bezier(0.65, 0, 0.35, 1),   // traço (filetes)
+    io: bezier(0.76, 0, 0.24, 1)       // entra e sai (folha, voo, clip das imagens)
+  };
+  var DUR = { curta: 0.22, media: 0.48, longa: 0.76 };
+
+  var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var temGSAP = !!(window.gsap && window.ScrollTrigger && window.SplitText);
+  var temFlip = temGSAP && !!window.Flip;
+  var animar = temGSAP && html.classList.contains('anima');
+
+  if (temGSAP) {
+    gsap.registerPlugin(ScrollTrigger, SplitText);
+    if (temFlip) gsap.registerPlugin(Flip);
+    ScrollTrigger.config({ ignoreMobileResize: true });
+  } else {
+    // CDN falhou: nada fica escondido esperando animação
+    html.classList.remove('anima');
+  }
+
+  var pagina = document.querySelector('.pagina');
+  var camada = document.getElementById('camada');
+  var veu = document.querySelector('.veu');
+  var aviso = document.getElementById('aviso');
+  var cases = {};
+  document.querySelectorAll('.case').forEach(function (a) { cases[a.getAttribute('data-case-id')] = a; });
+
+  var lenis = null;
+
+  // Estado dos cases
+  var atual = null, ocupado = false, gatilho = null, origemOculta = null, yHome = 0;
+  var splitsCase = [], ctxCase = null;
+
+  function limite(v, m) { return Math.max(-m, Math.min(m, v)); }
+  // Raio das imagens (14px no desktop, 10px no celular), lido do CSS na hora
+  function raio() { return parseFloat(getComputedStyle(html).getPropertyValue('--raio')) || 0; }
+
+  /* =========================================================
+     01. SCROLL SUAVE (Lenis leve) + ScrollTrigger
+     Um Lenis só: quando o case está aberto, ele é a própria página.
+     ========================================================= */
+  function configurarLenis() {
+    if (reduz || !temGSAP || !window.Lenis) return;
+    lenis = new Lenis({ lerp: 0.12 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  // Onde o elemento fica na página, sem contar o transform das folhas (que andam, encolhem e voltam)
+  function topoNaPagina(el) {
+    var y = 0;
+    while (el) { y += el.offsetTop; el = el.offsetParent; }
+    return y;
+  }
+
+  function irPara(alvo) {
+    if (!alvo.hasAttribute('tabindex')) alvo.setAttribute('tabindex', '-1');
+    alvo.focus({ preventScroll: true });
+    var y = topoNaPagina(alvo);
+    if (lenis) lenis.scrollTo(y, { duration: 1.2, easing: EASE.io });
+    else window.scrollTo({ top: y, behavior: reduz ? 'auto' : 'smooth' });
+  }
+
+  /* =========================================================
+     02. PEÇAS DE ANIMAÇÃO REUTILIZÁVEIS
+     ========================================================= */
+  function abrirMascaras(self) {
+    (self.masks || []).forEach(function (m) { m.style.overflow = 'visible'; });
+  }
+
+  // Títulos: SplitText por linha, com máscara. As linhas sobem de dentro da máscara.
+  function sobeTitulo(el, o) {
+    if (!el || !animar) return;
+    o = o || {};
+    function gatilhoScroll() {
+      return o.scroll === false ? null : { trigger: o.trigger || el, start: 'top 88%', once: true, scroller: o.scroller || window };
+    }
+    if (reduz) {
+      var r = { autoAlpha: 1, duration: DUR.curta, delay: o.delay || 0 };
+      var str = gatilhoScroll();
+      if (str) r.scrollTrigger = str;
+      return gsap.fromTo(el, { autoAlpha: 0 }, r);
+    }
+    var split = SplitText.create(el, {
+      type: 'lines',
+      mask: 'lines',
+      linesClass: 'ln',
+      aria: 'none',
+      autoSplit: true,
+      onSplit: function (self) {
+        gsap.set(el, { visibility: 'visible' });
+        if (el._subiu) { abrirMascaras(self); return; }
+        var v = {
+          yPercent: 120,
+          duration: o.dur || DUR.longa,
+          ease: EASE.saida,
+          stagger: o.stagger || 0.08,
+          delay: o.delay || 0,
+          onComplete: function () { el._subiu = true; abrirMascaras(self); }
+        };
+        var st = gatilhoScroll();
+        if (st) v.scrollTrigger = st;
+        return gsap.from(self.lines, v);
+      }
+    });
+    if (o.lista) o.lista.push(split);
+    return split;
+  }
+
+  // Parágrafos: só opacidade
+  function aparece(el, o) {
+    if (!el || !animar) return;
+    o = o || {};
+    var v = { autoAlpha: 1, duration: reduz ? DUR.curta : DUR.longa, ease: EASE.saida, delay: o.delay || 0 };
+    if (o.scroll !== false) v.scrollTrigger = { trigger: el, start: 'top 90%', once: true, scroller: o.scroller || window };
+    return gsap.fromTo(el, { autoAlpha: 0 }, v);
+  }
+
+  // Imagens: clip-path de baixo pra cima + escala 1.06 para 1 dentro da máscara
+  function revelaImagem(box, o) {
+    if (!box || !animar) return;
+    o = o || {};
+    var st = { trigger: box, start: 'top 88%', once: true, scroller: o.scroller || window };
+    if (reduz) return gsap.fromTo(box, { autoAlpha: 0 }, { autoAlpha: 1, duration: DUR.curta, scrollTrigger: st });
+    var midia = box.querySelector('img, video');
+    var tl = gsap.timeline({ scrollTrigger: st });
+    tl.fromTo(box, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: DUR.longa + DUR.curta, ease: EASE.io });
+    if (midia) tl.fromTo(midia, { scale: 1.06 }, { scale: 1, duration: DUR.longa + DUR.media, ease: EASE.saida }, 0);
+    return tl;
+  }
+
+  /* =========================================================
+     03. ENTRADA DA HOME (sem loader: abre direto com o título subindo)
+     ========================================================= */
+  function intro() {
+    if (!animar) return;
+    var alvos = document.querySelectorAll('[data-intro]');
+    gsap.set(alvos, { visibility: 'visible' });
+
+    if (reduz) {
+      gsap.fromTo(alvos, { autoAlpha: 0 }, { autoAlpha: 1, duration: DUR.curta, stagger: 0.04 });
+      return;
+    }
+
+    // A manchete tem a entrada mais forte do site
+    var manchete = document.querySelector('.manchete');
+    SplitText.create(manchete, {
+      type: 'lines',
+      mask: 'lines',
+      linesClass: 'ln',
+      aria: 'none',
+      autoSplit: true,
+      onSplit: function (self) {
+        if (manchete._subiu) { abrirMascaras(self); return; }
+        return gsap.from(self.lines, {
+          yPercent: 120,
+          duration: DUR.longa + DUR.curta,
+          ease: EASE.saida,
+          stagger: 0.1,
+          delay: 0.15,
+          onComplete: function () { manchete._subiu = true; abrirMascaras(self); }
+        });
+      }
+    });
+
+    var tl = gsap.timeline({ defaults: { ease: EASE.saida } });
+    tl.from('.barra .marca, .barra .nav li', { y: -14, autoAlpha: 0, duration: DUR.media, stagger: 0.05 }, 0.1)
+      .from('.hero-rotulo', { y: 14, autoAlpha: 0, duration: DUR.media }, 0.35)
+      .from('.hero-sub', { y: 14, autoAlpha: 0, duration: DUR.media }, 0.7)
+      .fromTo('.mini-moldura', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: DUR.longa + DUR.curta, ease: EASE.io, stagger: 0.1 }, 0.55)
+      .fromTo('.mini-zoom img', { scale: 1.06 }, { scale: 1, duration: DUR.longa + DUR.media, stagger: 0.1 }, 0.55)
+      .from('.hero-texto', { autoAlpha: 0, duration: DUR.longa }, 0.8)
+      .from('.mini-legenda', { autoAlpha: 0, duration: DUR.media, stagger: 0.1 }, 1.0);
+  }
+
+  /* =========================================================
+     04. HOME NO SCROLL
+     ========================================================= */
+  function revelarHome() {
+    if (!animar) return;
+    pagina.querySelectorAll('[data-titulo]').forEach(function (el) { sobeTitulo(el); });
+    pagina.querySelectorAll('[data-fade]').forEach(function (el) { aparece(el); });
+    pagina.querySelectorAll('[data-imagem]').forEach(function (el) { revelaImagem(el); });
+
+    // Trabalho: a janela abre do centro do card até a moldura inteira, a imagem assenta (1,25 para 1)
+    // e depois o nome sobe da máscara. Na grade de 2 colunas, a da direita entra 0,12s depois.
+    pagina.querySelectorAll('.card').forEach(function (card, i) {
+      var img = card.querySelector('.card-img'), foto = card.querySelector('.card-zoom img');
+      var miudos = card.querySelectorAll('.card-logo, .card-setor, .card-seta');
+      var coluna = (window.innerWidth > 767 && i % 2) ? 0.12 : 0;
+      function st() { return { trigger: card, start: 'top 85%', once: true }; }
+      sobeTitulo(card.querySelector('.card-nome'), { trigger: card, delay: reduz ? 0 : coluna + 0.45 });
+      if (reduz) {
+        gsap.fromTo([img].concat([].slice.call(miudos)), { autoAlpha: 0 }, { autoAlpha: 1, duration: DUR.curta, scrollTrigger: st() });
+        return;
+      }
+      var tl = gsap.timeline({ scrollTrigger: st() });
+      var R = raio();
+      tl.fromTo(img, { clipPath: 'inset(35% 35% 35% 35% round ' + R + 'px)' }, { clipPath: 'inset(0% 0% 0% 0% round ' + R + 'px)', duration: DUR.longa + DUR.curta, ease: EASE.io, clearProps: 'clipPath' }, coluna)
+        .fromTo(foto, { scale: 1.25 }, { scale: 1, duration: DUR.longa + DUR.curta, ease: EASE.io }, coluna)
+        .fromTo(miudos, { autoAlpha: 0 }, { autoAlpha: 1, duration: DUR.media, ease: EASE.saida, stagger: 0.06 }, coluna + 0.55);
+    });
+
+    // Etiquetas do título do Trabalho: entram depois do título, com um pequeno balanço
+    var etqs = pagina.querySelectorAll('.etiqueta');
+    if (etqs.length) {
+      var stE = { trigger: '.cabeca-trabalho', start: 'top 80%', once: true };
+      if (reduz) {
+        gsap.fromTo(etqs, { autoAlpha: 0 }, { autoAlpha: 1, duration: DUR.curta, delay: 0.3, scrollTrigger: stE });
+      } else {
+        gsap.fromTo(etqs, { autoAlpha: 0, scale: 0.3, rotation: '-=16' }, {
+          autoAlpha: 1, scale: 1, rotation: '+=16', duration: 1.1, ease: 'elastic.out(1, 0.55)', stagger: 0.14, delay: 0.75, scrollTrigger: stE
+        });
+      }
+    }
+
+    // Sobre: começo, meio e fim, um depois do outro
+    pagina.querySelectorAll('.etapa').forEach(function (et, i) {
+      function st() { return { trigger: et, start: 'top 88%', once: true }; }
+      var miolo = et.querySelectorAll('.etapa-num, .etapa-titulo, .etapa-texto');
+      if (!reduz) gsap.from(et.querySelector('.etapa-filete'), { scaleX: 0, duration: DUR.longa + DUR.curta, ease: EASE.traco, delay: i * 0.1, scrollTrigger: st() });
+      gsap.fromTo(miolo, { autoAlpha: 0 }, { autoAlpha: 1, duration: reduz ? DUR.curta : DUR.longa, ease: EASE.saida, stagger: 0.06, delay: 0.15 + i * 0.1, scrollTrigger: st() });
+    });
+  }
+
+  /* =========================================================
+     06. BOTÃO MAGNÉTICO (bem sutil, no máximo 10px)
+     ========================================================= */
+  function montarMagnetico(mm) {
+    if (reduz) return;
+    mm.add('(hover: hover) and (pointer: fine)', function () {
+      var ligados = [];
+      document.querySelectorAll('[data-magnetico]').forEach(function (b) {
+        var xTo = gsap.quickTo(b, 'x', { duration: 0.45, ease: EASE.saida });
+        var yTo = gsap.quickTo(b, 'y', { duration: 0.45, ease: EASE.saida });
+        function mover(e) {
+          var r = b.getBoundingClientRect();
+          xTo(limite((e.clientX - (r.left + r.width / 2)) * 0.3, 10));
+          yTo(limite((e.clientY - (r.top + r.height / 2)) * 0.4, 10));
+        }
+        function sair() { xTo(0); yTo(0); }
+        b.addEventListener('mousemove', mover);
+        b.addEventListener('mouseleave', sair);
+        ligados.push([b, mover, sair]);
+      });
+      return function () {
+        ligados.forEach(function (l) {
+          l[0].removeEventListener('mousemove', l[1]);
+          l[0].removeEventListener('mouseleave', l[2]);
+          gsap.set(l[0], { x: 0, y: 0 });
+        });
+      };
+    });
+  }
+
+  /* =========================================================
+     06b. MOLHO (referência: two26.studio). Nada disso roda com movimento reduzido.
+     ========================================================= */
+
+  // Faixa: anda sozinha, acelera com a velocidade da rolagem e vira de lado quando a pessoa sobe.
+  // Quando a rolagem para, a velocidade volta suave pro normal (a direção fica a última usada).
+  function faixaViva() {
+    var trilho = document.querySelector('.faixa-trilho');
+    if (!trilho || !animar || reduz) return;
+    trilho.style.animation = 'none';
+    var BASE = 60;              // segundos pra andar uma cópia inteira, igual à versão em CSS
+    var faixa = trilho.parentElement;
+    var meio = 0, pos = 0, vel = 1, dir = 1, yAntes = window.scrollY;
+    function medir() { meio = trilho.scrollWidth / 2; }
+    medir();
+    window.addEventListener('resize', medir);
+    gsap.ticker.add(function (t, dt) {
+      var y = window.scrollY, dy = y - yAntes;
+      yAntes = y;
+      if (atual || !meio) return;
+      var r = faixa.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;   // fora da tela: não gasta nada
+      if (Math.abs(dy) > window.innerHeight) dy = 0;   // pulo (menu, voltar do case) não conta como rolagem
+      var v = dy / Math.max(dt, 1) * 16.67;            // px por quadro a 60 fps
+      if (Math.abs(v) > 0.5) dir = v > 0 ? 1 : -1;
+      var alvo = 1 + Math.min(Math.abs(v) * 0.35, 9);
+      vel += (alvo - vel) * (alvo > vel ? 0.2 : 0.04);
+      pos = gsap.utils.wrap(-meio, 0, pos - dir * vel * (meio / BASE) * (dt / 1000));
+      trilho.style.transform = 'translate3d(' + pos.toFixed(2) + 'px,0,0)';
+    });
+  }
+
+  // Esteira do hero: a lista é duplicada e anda pra esquerda sem emenda (mesma lógica da faixa).
+  // Acelera um pouco com a rolagem e, com o mouse em cima de um quadro, desacelera até quase parar.
+  // Sem animação (ou com movimento reduzido) ela fica parada e rola com o dedo ou o trackpad.
+  function montarEsteira() {
+    var est = document.querySelector('.esteira');
+    if (!est || !animar || reduz) return;
+    var trilho = est.querySelector('.esteira-trilho');
+    [].slice.call(trilho.children).forEach(function (li) {
+      var c = li.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true');
+      c.querySelectorAll('a').forEach(function (x) { x.tabIndex = -1; });
+      c.querySelectorAll('img').forEach(function (im) { im.removeAttribute('fetchpriority'); });
+      trilho.appendChild(c);
+    });
+    est.classList.add('viva');
+    est.scrollLeft = 0;
+    var BASE = 70;             // segundos pra passar a lista inteira (devagar)
+    var meio = 0, pos = 0, vel = 1, mao = 1, yAntes = window.scrollY;
+    function medir() { meio = trilho.scrollWidth / 2; }
+    medir();
+    window.addEventListener('resize', medir);
+    trilho.addEventListener('mouseover', function (e) { if (e.target.closest('.mini')) mao = 0.04; });
+    trilho.addEventListener('mouseout', function (e) {
+      if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest('.esteira .mini')) mao = 1;
+    });
+    gsap.ticker.add(function (t, dt) {
+      var y = window.scrollY, dy = y - yAntes;
+      yAntes = y;
+      if (atual || !meio) return;
+      var r = est.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;   // fora da tela: não gasta nada
+      if (Math.abs(dy) > window.innerHeight) dy = 0;
+      var v = Math.abs(dy) / Math.max(dt, 1) * 16.67;          // px por quadro a 60 fps
+      var alvo = (1 + Math.min(v * 0.12, 2.5)) * mao;
+      vel += (alvo - vel) * (alvo > vel ? 0.12 : 0.05);
+      pos = gsap.utils.wrap(-meio, 0, pos - vel * (meio / BASE) * (dt / 1000));
+      trilho.style.transform = 'translate3d(' + pos.toFixed(2) + 'px,0,0)';
+    });
+  }
+
+  // Giro: cada quadro passa pela capa e pelas imagens do data-giro, com o corte de máscara de baixo pra cima.
+  // Na esteira troca sozinho a cada 2,5 s (defasado); nos cards, só no hover, a cada 1,2 s.
+  var giros = [];
+  function mostrarNoGiro(g, n) {
+    var im = g.imgs[n];
+    g.idx = n;
+    gsap.set(im, { zIndex: ++g.z });
+    gsap.fromTo(im, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: DUR.longa + DUR.curta, ease: EASE.io, overwrite: 'auto' });
+    gsap.fromTo(im, { scale: 1.06 }, { scale: 1, duration: DUR.longa + DUR.media, ease: EASE.saida, overwrite: 'auto' });
+  }
+  function depoisDoLoad(fn) {
+    if (document.readyState === 'complete') setTimeout(fn, 300);
+    else window.addEventListener('load', function () { setTimeout(fn, 300); }, { once: true });
+  }
+  function criarGiro(a, zoom, classe) {
+    var g = { a: a, imgs: [zoom.querySelector('img')], idx: 0, z: 1, chamada: null };
+    a.getAttribute('data-giro').split(',').forEach(function (src) {
+      src = src.trim();
+      if (!src) return;
+      var im = new Image();
+      im.alt = '';
+      im.className = classe;
+      im.decoding = 'async';
+      // baixa só depois que a página terminou de carregar (as mesmas fotos servem pra esteira e pros cards)
+      depoisDoLoad(function () { im.src = src; });
+      zoom.appendChild(im);
+      g.imgs.push(im);
+    });
+    giros.push(g);
+    return g;
+  }
+  function proximoDoGiro(g) {
+    if (atual || ocupado) return;
+    var n = (g.idx + 1) % g.imgs.length, tent = 0;
+    // pula imagem que ainda não carregou
+    while (tent < g.imgs.length && !(g.imgs[n].complete && g.imgs[n].naturalWidth)) { n = (n + 1) % g.imgs.length; tent++; }
+    if (n !== g.idx) mostrarNoGiro(g, n);
+  }
+  function montarGiro() {
+    if (!animar || reduz) return;
+    var minis = document.querySelectorAll('.esteira .mini[data-giro]');
+    if (!minis.length) return;
+    var PASSO = 2.5;
+    minis.forEach(function (a, i) {
+      var g = criarGiro(a, a.querySelector('.mini-zoom'), 'mini-giro');
+      function passo() {
+        proximoDoGiro(g);
+        g.chamada = gsap.delayedCall(PASSO, passo);
+      }
+      g.chamada = gsap.delayedCall(PASSO + i * (PASSO / minis.length), passo);
+    });
+    ScrollTrigger.create({
+      trigger: '.hero', start: 'top bottom', end: 'bottom top',
+      onToggle: function (self) { giros.forEach(function (g) { if (g.chamada && !g.hover) g.chamada.paused(!self.isActive); }); }
+    });
+  }
+  // Cards: com o mouse em cima, a imagem passa pelas fotos do data-giro; ao sair, a capa volta
+  function montarGiroCards(mm) {
+    if (reduz || !animar) return;
+    mm.add('(hover: hover) and (pointer: fine)', function () {
+      var ligados = [];
+      document.querySelectorAll('.card-link[data-giro]').forEach(function (a) {
+        var g = criarGiro(a, a.querySelector('.card-zoom'), 'card-giro');
+        g.hover = true;
+        function passo() {
+          proximoDoGiro(g);
+          g.chamada = gsap.delayedCall(1.2, passo);
+        }
+        function entra() {
+          if (g.chamada) g.chamada.kill();
+          g.chamada = gsap.delayedCall(0.2, passo);
+        }
+        function sai() {
+          if (g.chamada) { g.chamada.kill(); g.chamada = null; }
+          if (g.idx !== 0 && !atual && !ocupado) mostrarNoGiro(g, 0);
+        }
+        a.addEventListener('mouseenter', entra);
+        a.addEventListener('mouseleave', sai);
+        ligados.push([a, g, entra, sai]);
+      });
+      return function () {
+        ligados.forEach(function (l) {
+          var g = l[1];
+          l[0].removeEventListener('mouseenter', l[2]);
+          l[0].removeEventListener('mouseleave', l[3]);
+          if (g.chamada) g.chamada.kill();
+          g.imgs.forEach(function (im) { gsap.killTweensOf(im); });
+          gsap.set(g.imgs[0], { clearProps: 'zIndex,clipPath,scale' });
+          g.imgs.slice(1).forEach(function (im) { im.remove(); });
+          giros.splice(giros.indexOf(g), 1);
+        });
+      };
+    });
+  }
+  // No clique, o quadro volta pra capa na hora: o voo sempre sai da capa
+  function voltarCapa(a) {
+    var g = giros.filter(function (x) { return x.a === a; })[0];
+    if (!g) return;
+    g.imgs.forEach(function (im) { gsap.killTweensOf(im); });
+    g.idx = 0;
+    gsap.set(g.imgs[0], { zIndex: ++g.z, clipPath: 'inset(0% 0% 0% 0%)', scale: 1 });
+    if (g.hover) { if (g.chamada) { g.chamada.kill(); g.chamada = null; } }
+    else if (g.chamada) g.chamada.restart(true);
+  }
+
+  // Títulos de seção da home: crescem (0,92 para 1) e sobem enquanto entram, presos à rolagem
+  function titulosNaRolagem() {
+    if (!animar || reduz) return;
+    ['.cabeca-trabalho', '#t-sobre', '#t-contato'].forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (!el) return;
+      gsap.fromTo(el, { scale: 0.92, y: 56 }, {
+        scale: 1, y: 0, ease: 'none', transformOrigin: '0% 100%',
+        scrollTrigger: { trigger: el, start: 'top bottom', end: 'top 60%', scrub: true }
+      });
+    });
+  }
+
+  // "Fora do branding": a capa do projeto segue o mouse (só com mouse de verdade)
+  var esconderCursorCapa = function () {};
+  function montarCursorCapa(mm) {
+    if (reduz || !temGSAP) return;
+    mm.add('(hover: hover) and (pointer: fine)', function () {
+      var alvos = document.querySelectorAll('.cards--produto .card-texto');
+      if (!alvos.length) return;
+      var box = document.createElement('div');
+      box.className = 'cursor-capa';
+      box.setAttribute('aria-hidden', 'true');
+      var im = new Image();
+      im.alt = '';
+      box.appendChild(im);
+      document.body.appendChild(box);
+      // fica à direita do cursor, centrada na altura, pra não cobrir o nome
+      var AFASTA = 28;
+      gsap.set(box, { yPercent: -50, scale: 0.85, transformOrigin: '0% 50%' });
+      var xTo = gsap.quickTo(box, 'x', { duration: 0.6, ease: EASE.saida });
+      var yTo = gsap.quickTo(box, 'y', { duration: 0.6, ease: EASE.saida });
+      var dentro = false;
+      function mover(e) { if (dentro) { xTo(e.clientX + AFASTA); yTo(e.clientY); } }
+      function entra(e) {
+        var foto = e.currentTarget.closest('.card-link').querySelector('.card-zoom img');
+        im.src = srcDe(foto);
+        im.style.objectPosition = getComputedStyle(foto).objectPosition;
+        im.className = foto.classList.contains('foco-esq') ? 'foco-esq' : '';   // mesmo recorte do card (sem a borda branca)
+        if (!dentro) { xTo(e.clientX + AFASTA, e.clientX + AFASTA); yTo(e.clientY, e.clientY); }
+        dentro = true;
+        gsap.to(box, { autoAlpha: 1, scale: 1, duration: DUR.media, ease: EASE.saida, overwrite: 'auto' });
+      }
+      function sai() {
+        dentro = false;
+        gsap.to(box, { autoAlpha: 0, scale: 0.85, duration: DUR.curta, ease: EASE.saida, overwrite: 'auto' });
+      }
+      esconderCursorCapa = function () { dentro = false; gsap.set(box, { autoAlpha: 0, scale: 0.85 }); };
+      window.addEventListener('mousemove', mover);
+      alvos.forEach(function (t) { t.addEventListener('mouseenter', entra); t.addEventListener('mouseleave', sai); });
+      return function () {
+        window.removeEventListener('mousemove', mover);
+        alvos.forEach(function (t) { t.removeEventListener('mouseenter', entra); t.removeEventListener('mouseleave', sai); });
+        box.remove();
+        esconderCursorCapa = function () {};
+      };
+    });
+  }
+
+  // Folhas da home: quando a próxima chega, ela sobe por cima e a de trás fica no lugar (ou anda pela metade,
+  // no celular), encolhe pra 0,94 e escurece com o véu. Tudo preso à rolagem. Em vez de pin (position: fixed),
+  // a folha de trás anda pra baixo na mesma medida da rolagem: assim nada muda de lugar no DOM, o voo e a
+  // cortina continuam medindo certo, e o .pagina pode encolher quando um case abre.
+  function montarFolhas(mm) {
+    if (!animar || reduz) return;
+    var folhas = [].slice.call(pagina.querySelectorAll('.folha'));
+    if (folhas.length < 2) return;
+    folhas.forEach(function (f, i) { f.style.zIndex = i + 1; });
+    mm.add({ cel: '(max-width: 767px)', desk: '(min-width: 768px)' }, function (ctx) {
+      var segura = ctx.conditions.cel ? 0.5 : 1;
+      var veus = [];
+      folhas.slice(0, -1).forEach(function (f) {
+        var veu = document.createElement('div');
+        veu.className = 'folha-veu';
+        veu.setAttribute('aria-hidden', 'true');
+        f.appendChild(veu);
+        veus.push(veu);
+        // folha mais baixa que a tela: começa quando o topo dela chega no topo da tela
+        function cobre() { return Math.min(f.offsetHeight, window.innerHeight); }
+        gsap.timeline({
+          scrollTrigger: {
+            trigger: f,
+            start: function () { return f.offsetHeight < window.innerHeight ? 'top top' : 'bottom bottom'; },
+            end: function () { return '+=' + cobre(); },
+            scrub: true,
+            invalidateOnRefresh: true
+          }
+        })
+          .fromTo(f, { y: 0, scale: 1 }, {
+            y: function () { return cobre() * segura; },
+            scale: 0.94,
+            transformOrigin: function () { return '50% ' + (f.offsetHeight - cobre() / 2) + 'px'; },
+            ease: 'none'
+          }, 0)
+          .fromTo(veu, { opacity: 0 }, { opacity: 0.35, ease: 'none' }, 0);
+      });
+      return function () { veus.forEach(function (v) { v.remove(); }); };
+    });
+  }
+
+  // Menu: a cortina azul sobe, a página pula pra seção por trás e a cortina sai por cima (760 ms no total)
+  var cortina = null, cortinaAndando = false;
+  function irComCortina(alvo) {
+    if (cortinaAndando) return;
+    if (!cortina) {
+      cortina = document.createElement('div');
+      cortina.className = 'cortina';
+      cortina.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(cortina);
+    }
+    cortinaAndando = true;
+    var meia = DUR.longa / 2;
+    gsap.timeline({ onComplete: function () { gsap.set(cortina, { visibility: 'hidden' }); cortinaAndando = false; } })
+      .fromTo(cortina, { visibility: 'visible', yPercent: 100 }, { yPercent: 0, duration: meia, ease: EASE.io })
+      .add(function () {
+        if (!alvo.hasAttribute('tabindex')) alvo.setAttribute('tabindex', '-1');
+        alvo.focus({ preventScroll: true });
+        var y = topoNaPagina(alvo);
+        if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
+        else window.scrollTo(0, y);
+        ScrollTrigger.update();
+      })
+      .to(cortina, { yPercent: -100, duration: meia, ease: EASE.io });
+  }
+
+  /* =========================================================
+     07. CASES: a folha que sobe e o momento assinatura
+     ========================================================= */
+  function idDoHash() {
+    var m = location.hash.match(/^#case-([\w-]+)$/);
+    return m && cases[m[1]] ? m[1] : null;
+  }
+  function capaDe(art) { return art.querySelector('.c-capa'); }
+  function imgCapa(art) { return art.querySelector('.c-capa img'); }
+  function srcDe(img) { return img ? (img.currentSrc || img.getAttribute('src') || img.getAttribute('data-src') || '') : ''; }
+  function caixa(r) { return { left: r.left, top: r.top, width: r.width, height: r.height }; }
+  function posicionar(el, r) {
+    el.style.left = r.left + 'px';
+    el.style.top = r.top + 'px';
+    el.style.width = r.width + 'px';
+    el.style.height = r.height + 'px';
+  }
+
+  // Carrega a capa antes do clique (hover ou foco no link)
+  function preCarregar(id) {
+    var img = cases[id] && imgCapa(cases[id]);
+    if (!img || img._pre) return;
+    img._pre = true;
+    var i = new Image();
+    i.decoding = 'async';
+    i.src = img.getAttribute('src');
+  }
+
+  function esperarImagem(img, cb) {
+    var feito = false;
+    function vai() { if (feito) return; feito = true; cb(); }
+    if (!img || (img.complete && img.naturalWidth)) { vai(); return; }
+    img.addEventListener('load', vai, { once: true });
+    img.addEventListener('error', vai, { once: true });
+    setTimeout(vai, 2500);
+  }
+
+  function prepararCamada() {
+    Object.keys(cases).forEach(function (k) {
+      cases[k].hidden = true;
+      cases[k].setAttribute('tabindex', '-1'); // o foco vai pro case inteiro quando ele abre
+    });
+    camada.setAttribute('aria-hidden', 'true');
+    camada.inert = true;
+  }
+
+  function mostrarArtigo(id) {
+    Object.keys(cases).forEach(function (k) { cases[k].hidden = k !== id; });
+    var img = imgCapa(cases[id]);
+    if (img) img.loading = 'eager';
+    camada.scrollTop = 0;
+  }
+
+  function estadoAberto(sim, id) {
+    html.classList.toggle('case-aberto', sim);
+    pagina.inert = sim;
+    camada.inert = !sim;
+    if (sim) {
+      camada.removeAttribute('aria-hidden');
+      camada.setAttribute('role', 'dialog');
+      camada.setAttribute('aria-modal', 'true');
+      camada.setAttribute('aria-labelledby', 't-' + id);
+    } else {
+      camada.setAttribute('aria-hidden', 'true');
+      camada.removeAttribute('role');
+      camada.removeAttribute('aria-modal');
+      camada.removeAttribute('aria-labelledby');
+    }
+  }
+
+  // Durante as transições a roda do mouse fica parada (o Lenis parado bloqueia)
+  function travarScroll(sim) {
+    if (!lenis) return;
+    if (sim) lenis.stop(); else lenis.start();
+  }
+
+  // Gatilhos de scroll que moram dentro de um pedaço da página
+  function gatilhosDe(raiz) {
+    if (!temGSAP) return [];
+    return ScrollTrigger.getAll().filter(function (st) { return st.trigger && raiz.contains(st.trigger); });
+  }
+
+  // Abertura do case: título e ficha (não dependem do scroll)
+  function montarAbertura(art, atraso) {
+    if (!animar) return;
+    ctxCase = gsap.context(function () {
+      var titulo = art.querySelector('.c-titulo');
+      sobeTitulo(titulo, { scroll: false, delay: atraso, lista: splitsCase });
+      var miudos = art.querySelectorAll('.c-topo, .c-num, .c-frase, .ficha > div');
+      gsap.fromTo(miudos, { autoAlpha: 0 }, { autoAlpha: 1, duration: reduz ? DUR.curta : DUR.media, ease: EASE.saida, stagger: reduz ? 0 : 0.05, delay: atraso + (reduz ? 0 : 0.25) });
+    }, art);
+  }
+
+  // O resto do case, no scroll da página (só depois que o case vira a página)
+  function montarScroll(art) {
+    if (!animar || !ctxCase) return;
+    ctxCase.add(function () {
+      var titulo = art.querySelector('.c-titulo');
+      art.querySelectorAll('[data-titulo]').forEach(function (el) { if (el !== titulo) sobeTitulo(el, { lista: splitsCase }); });
+      art.querySelectorAll('[data-fade]').forEach(function (el) { aparece(el); });
+      art.querySelectorAll('[data-imagem]').forEach(function (el) { revelaImagem(el); });
+
+      // Parallax: só na imagem de abertura. No scroll 0 ela está parada (é onde o voo pousa).
+      if (!reduz) {
+        var capa = capaDe(art);
+        gsap.fromTo(capa.querySelector('.c-capa-img'), { yPercent: 0, scale: 1 }, {
+          yPercent: 14,
+          scale: 1.14,
+          transformOrigin: '50% 100%',
+          ease: 'none',
+          scrollTrigger: { trigger: capa, start: 0, end: 'bottom top', scrub: true }
+        });
+
+        // Parallax nas galerias: a imagem anda dentro da moldura (8% da altura no total).
+        // Fora: posts, pequenas, ilustrações, o feed do D'Avila (print de tela, não pode cortar), carrosséis e vídeos. A imagem fica 8% mais alta pra não abrir borda.
+        art.querySelectorAll('.c-fluxo .moldura').forEach(function (m) {
+          if (m.closest('.linha--posts, .linha--pequenas, .linha--ilustras, .linha--feed, .carrossel, .videos')) return;
+          var img = m.querySelector('img');
+          if (!img) return;
+          gsap.set(img, { top: '-4%', height: '108%' });
+          gsap.fromTo(img, { yPercent: -3.7 }, {
+            yPercent: 3.7, ease: 'none',
+            scrollTrigger: { trigger: m, start: 'top bottom', end: 'bottom top', scrub: true }
+          });
+        });
+      }
+    });
+  }
+
+  function desmontarCase() {
+    splitsCase.forEach(function (s) { s.revert(); });
+    splitsCase = [];
+    if (ctxCase) { ctxCase.revert(); ctxCase = null; }
+    Object.keys(cases).forEach(function (k) {
+      cases[k].querySelectorAll('[data-titulo]').forEach(function (el) { el._subiu = false; });
+    });
+  }
+
+  // Fim da abertura: a folha, que estava por cima, vira a própria página.
+  // Assim o case usa a barra de rolagem normal do navegador. Nada muda na tela.
+  var homeDesligados = [];
+  function paraFluxo(art) {
+    homeDesligados = gatilhosDe(pagina);
+    homeDesligados.forEach(function (st) { st.disable(false); });
+    html.classList.add('case-fluxo');
+    camada.classList.add('aberta', 'fluxo');
+    if (temGSAP) {
+      gsap.set(camada, { clearProps: 'transform,visibility,opacity' });
+      gsap.set(veu, { autoAlpha: 0 });
+    }
+    window.scrollTo(0, 0);
+    if (lenis) lenis.resize();
+    travarScroll(false);
+    montarScroll(art);
+  }
+
+  // Começo do fechamento: a home volta pro lugar dela e o case vira folha por cima de novo
+  function paraCamada(comRecuo) {
+    var y = window.scrollY;
+    travarScroll(true);
+    gatilhosDe(camada).forEach(function (st) { st.disable(false); });
+    html.classList.remove('case-fluxo');
+    camada.classList.remove('fluxo');
+    camada.scrollTop = y;
+    window.scrollTo(0, yHome);
+    if (lenis) lenis.resize();
+    if (comRecuo) gsap.set(pagina, { scale: 0.94, transformOrigin: '50% ' + (yHome + window.innerHeight / 2) + 'px' });
+    gsap.set(veu, { autoAlpha: 1 });
+  }
+
+  // O voo: cópia da imagem que viaja da miniatura até a abertura do case
+  function criarVoo(rect, srcPequena, srcGrande) {
+    var el = document.createElement('div');
+    el.className = 'voo';
+    el.setAttribute('aria-hidden', 'true');
+    var dentro = document.createElement('div');
+    dentro.className = 'voo-in';
+    var a = new Image();
+    a.alt = '';
+    a.src = srcPequena;
+    dentro.appendChild(a);
+    if (srcGrande && srcGrande !== srcPequena) {
+      // a versão grande entra por cima assim que carregar
+      var b = new Image();
+      b.alt = '';
+      b.className = 'voo-hd';
+      b.decoding = 'async';
+      b.onload = function () { b.classList.add('ok'); };
+      b.src = srcGrande;
+      dentro.appendChild(b);
+      if (b.complete && b.naturalWidth) b.classList.add('ok');
+    }
+    el.appendChild(dentro);
+    posicionar(el, rect);
+    document.body.appendChild(el);
+    return { el: el, dentro: dentro };
+  }
+
+  // Põe o voo no tamanho final e usa o Flip.fit pra ele parecer estar na origem.
+  // Depois anima só transform até o lugar certo. O miolo recebe a escala inversa
+  // a cada quadro, então a imagem cresce sem esticar.
+  // Que ponto da imagem está no centro da moldura de origem (0 a 1). Leva em conta o object-position,
+  // pra que o voo comece mostrando o mesmo recorte (ex.: só a foto da esquerda da Três Marias).
+  function focoDe(img, r) {
+    if (!img || !img.naturalWidth || !r.width || !r.height) return null;
+    var razao = img.naturalWidth / img.naturalHeight;
+    // a caixa da imagem pode ser maior que a moldura (zoom do recorte); medimos nela
+    var w = img.offsetWidth || r.width, h = img.offsetHeight || r.height;
+    var pos = (getComputedStyle(img).objectPosition || '50% 50%').split(' ');
+    function frac(v) {
+      if (v === 'left' || v === 'top') return 0;
+      if (v === 'right' || v === 'bottom') return 1;
+      if (/%$/.test(v)) return parseFloat(v) / 100;
+      return 0.5;
+    }
+    var cs = getComputedStyle(img), nw = img.naturalWidth, nh = img.naturalHeight;
+    // escala em que a imagem aparece (cover ou contain) comparada à de um cover na moldura
+    var usada = cs.objectFit === 'contain' ? Math.min(w / nw, h / nh) : Math.max(w / nw, h / nh);
+    var dw = nw * usada, dh = nh * usada;
+    var brilho = /brightness(([d.]+))/.exec(cs.filter || '');
+    return {
+      razao: razao,
+      zoom: usada / Math.max(r.width / nw, r.height / nh),
+      brilho: brilho ? parseFloat(brilho[1]) : 1,
+      fx: (frac(pos[0]) * (dw - w) + w / 2) / dw,
+      fy: (frac(pos[1] || '50%') * (dh - h) + h / 2) / dh
+    };
+  }
+
+  function lancarVoo(voo, de, para, dur) {
+    posicionar(voo.el, para);
+    gsap.set(voo.el, { x: 0, y: 0, scaleX: 1, scaleY: 1 });
+    if (temFlip) {
+      var marca = document.createElement('div');
+      marca.className = 'voo-marca';
+      posicionar(marca, de);
+      document.body.appendChild(marca);
+      Flip.fit(voo.el, marca, { scale: true });
+      marca.remove();
+    } else {
+      gsap.set(voo.el, {
+        x: (de.left + de.width / 2) - (para.left + para.width / 2),
+        y: (de.top + de.height / 2) - (para.top + para.height / 2),
+        scaleX: de.width / para.width,
+        scaleY: de.height / para.height
+      });
+    }
+    // deslocamento do ponto de foco em relação ao centro da capa (zero quando o recorte é central)
+    var dx0 = 0, dy0 = 0, f = voo.foco;
+    if (f) {
+      dx0 = (f.fx - 0.5) * Math.max(para.width, para.height * f.razao);
+      dy0 = (f.fy - 0.5) * Math.max(para.height, para.width / f.razao);
+    }
+    var z0 = f ? f.zoom : 1, b0 = f ? f.brilho : 1, R = raio();
+    function contra(p) {
+      var sx = gsap.getProperty(voo.el, 'scaleX'), sy = gsap.getProperty(voo.el, 'scaleY');
+      voo.el.style.borderRadius = (R / sx).toFixed(2) + 'px / ' + (R / sy).toFixed(2) + 'px';
+      var m = Math.max(sx, sy) * (1 + (z0 - 1) * (1 - p)); // o zoom do recorte some ao longo do voo
+      gsap.set(voo.dentro, { scaleX: m / sx, scaleY: m / sy, x: -dx0 * (m / sx) * (1 - p), y: -dy0 * (m / sy) * (1 - p) });
+      if (b0 !== 1) voo.dentro.style.filter = 'brightness(' + (1 + (b0 - 1) * (1 - p)) + ')'; // o brilho do card some até a capa
+    }
+    contra(0);
+    return gsap.to(voo.el, { x: 0, y: 0, scaleX: 1, scaleY: 1, duration: dur, ease: EASE.io, onUpdate: function () { contra(this.progress()); } });
+  }
+
+  // Quando o voo pousa, a capa de verdade (já decodificada) aparece no lugar dele
+  function pousar(voo, capa, pronto) {
+    if (!voo) { pronto(); return; }
+    var img = capa.querySelector('img');
+    esperarImagem(img, function () {
+      var feito = false;
+      function troca() {
+        if (feito) return;
+        feito = true;
+        gsap.set(capa, { autoAlpha: 1 });
+        voo.el.remove();
+        pronto();
+      }
+      if (img && img.decode) img.decode().then(troca, troca);
+      setTimeout(troca, 400);
+    });
+  }
+
+  function abrirCase(id, origem, opcoes) {
+    opcoes = opcoes || {};
+    if (!cases[id] || ocupado || id === atual) return;
+    if (atual) { trocarCase(id, origem); return; }
+
+    ocupado = true;
+    atual = id;
+    gatilho = opcoes.gatilho || null;
+    var art = cases[id];
+
+    // Mede a origem ANTES de mexer em qualquer coisa
+    var rOrigem = origem ? caixa(origem.getBoundingClientRect()) : null;
+    var origemImg = origem ? (origem.querySelector('img')) : null;
+
+    yHome = window.scrollY;
+    travarScroll(true);
+    mostrarArtigo(id);
+    estadoAberto(true, id);
+    if (opcoes.push !== false) {
+      try {
+        // "manual" logo antes de empilhar: no Voltar, o Chrome não aplica uma rolagem antiga na home
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        history.pushState({ case: id }, '', '#case-' + id);
+      } catch (e) {}
+    }
+
+    function pronto() {
+      paraFluxo(art);
+      ocupado = false;
+      art.focus({ preventScroll: true });
+    }
+
+    // Sem GSAP: abre direto
+    if (!temGSAP) { pronto(); return; }
+
+    var capa = capaDe(art);
+    gsap.set(capa, { autoAlpha: 1 });
+
+    // Link direto (#case-...): já abre como página
+    if (opcoes.instantaneo) {
+      montarAbertura(art, 0.15);
+      pronto();
+      return;
+    }
+
+    // Movimento reduzido: só um fade curto
+    if (reduz) {
+      montarAbertura(art, 0);
+      gsap.set(veu, { autoAlpha: 1 });
+      gsap.fromTo(camada, { visibility: 'visible', autoAlpha: 0 }, { autoAlpha: 1, duration: DUR.curta, onComplete: pronto });
+      return;
+    }
+
+    var FOLHA = 1.05;
+    gsap.set(camada, { visibility: 'visible', yPercent: 100 });
+    montarAbertura(art, 0.5);
+
+    // MOMENTO ASSINATURA: a imagem sai da home e vira a abertura do case
+    var voo = null, rAlvo = null;
+    if (rOrigem && rOrigem.width > 0 && origemImg) {
+      gsap.set(camada, { yPercent: 0 });
+      rAlvo = caixa(capa.getBoundingClientRect());
+      gsap.set(camada, { yPercent: 100 });
+      voo = criarVoo(rOrigem, srcDe(origemImg), imgCapa(art).getAttribute('src'));
+      voo.foco = focoDe(origemImg, rOrigem);
+      gsap.set(capa, { autoAlpha: 0 });
+      // o projeto "sai" da home: a imagem de origem fica vazia enquanto o case está aberto
+      origemOculta = origem;
+      gsap.set(origem, { autoAlpha: 0 });
+    }
+
+    // A home recua um pouco atrás, a folha off-white sobe
+    gsap.set(pagina, { transformOrigin: '50% ' + (window.scrollY + window.innerHeight / 2) + 'px' });
+    var tl = gsap.timeline({ onComplete: function () { pousar(voo, capa, pronto); } });
+    tl.to(pagina, { scale: 0.94, duration: FOLHA, ease: EASE.io }, 0)
+      .to(veu, { autoAlpha: 1, duration: FOLHA, ease: EASE.io }, 0)
+      .to(camada, { yPercent: 0, duration: FOLHA, ease: EASE.io }, 0);
+    if (voo) tl.add(lancarVoo(voo, rOrigem, rAlvo, FOLHA), 0);
+  }
+
+  // "Próximo projeto": o case atual some e a imagem do próximo voa até a abertura dele
+  function trocarCase(id, origem) {
+    if (ocupado || !cases[id] || id === atual) return;
+    ocupado = true;
+    var velho = cases[atual], novo = cases[id];
+    try { history.replaceState({ case: id }, '', '#case-' + id); } catch (e) {}
+    travarScroll(true);
+
+    var rOrigem = origem ? caixa(origem.getBoundingClientRect()) : null;
+    var origemImg = origem ? origem.querySelector('img') : null;
+
+    function trocar() {
+      desmontarCase();
+      atual = id;
+      camada.setAttribute('aria-labelledby', 't-' + id);
+      mostrarArtigo(id);
+      window.scrollTo(0, 0);
+      if (lenis) lenis.resize();
+    }
+    function fim() {
+      ocupado = false;
+      travarScroll(false);
+      novo.focus({ preventScroll: true });
+    }
+
+    if (!temGSAP) { trocar(); fim(); return; }
+
+    var capa = capaDe(novo);
+
+    if (reduz) {
+      gsap.to(velho, { autoAlpha: 0, duration: DUR.curta, onComplete: function () {
+        gsap.set(velho, { clearProps: 'opacity,visibility' });
+        trocar();
+        gsap.set(capa, { autoAlpha: 1 });
+        montarAbertura(novo, 0);
+        montarScroll(novo);
+        gsap.fromTo(novo, { autoAlpha: 0 }, { autoAlpha: 1, duration: DUR.curta, clearProps: 'opacity,visibility', onComplete: fim });
+      } });
+      return;
+    }
+
+    var voo = (rOrigem && rOrigem.width > 0 && origemImg) ? criarVoo(rOrigem, srcDe(origemImg), imgCapa(novo).getAttribute('src')) : null;
+    if (voo) voo.foco = focoDe(origemImg, rOrigem);
+
+    gsap.to(velho, { autoAlpha: 0, duration: DUR.media, ease: EASE.saida, onComplete: function () {
+      gsap.set(velho, { clearProps: 'opacity,visibility' });
+      trocar();
+      montarAbertura(novo, 0.35);
+      montarScroll(novo);
+      if (voo) {
+        var rAlvo = caixa(capa.getBoundingClientRect());
+        gsap.set(capa, { autoAlpha: 0 });
+        lancarVoo(voo, rOrigem, rAlvo, 0.95).eventCallback('onComplete', function () { pousar(voo, capa, fim); });
+      } else {
+        gsap.fromTo(capa, { autoAlpha: 0 }, { autoAlpha: 1, duration: DUR.longa, ease: EASE.saida, onComplete: fim });
+      }
+    } });
+  }
+
+  function fecharCase() {
+    if (!atual || ocupado) return;
+    ocupado = true;
+    var art = cases[atual];
+    var volta = origemOculta;
+    origemOculta = null;
+
+    function fim() {
+      art.hidden = true;
+      html.classList.remove('case-fluxo');
+      camada.classList.remove('aberta', 'fluxo');
+      desmontarCase();
+      estadoAberto(false);
+      atual = null;
+      ocupado = false;
+      if (temGSAP) {
+        gsap.set([camada, veu], { clearProps: 'all' });
+        gsap.set(pagina, { clearProps: 'transform,transformOrigin' });
+        homeDesligados.forEach(function (st) { st.enable(false, false); });
+        homeDesligados = [];
+        ScrollTrigger.refresh();
+      }
+      // garantia: a home volta exatamente onde estava quando o case abriu
+      if (window.scrollY !== yHome) window.scrollTo(0, yHome);
+      travarScroll(false);
+      if (gatilho && document.contains(gatilho)) gatilho.focus({ preventScroll: true });
+      gatilho = null;
+    }
+
+    if (!temGSAP) { fim(); return; }
+
+    paraCamada(!reduz);
+
+    if (reduz) {
+      if (volta) gsap.set(volta, { autoAlpha: 1 });
+      gsap.to(veu, { autoAlpha: 0, duration: DUR.curta });
+      gsap.to(camada, { autoAlpha: 0, duration: DUR.curta, onComplete: fim });
+      return;
+    }
+
+    var D = 0.9;
+    var tl = gsap.timeline({ onComplete: fim });
+    tl.to(camada, { yPercent: 100, duration: D, ease: EASE.io }, 0)
+      .to(pagina, { scale: 1, duration: D, ease: EASE.io }, 0)
+      .to(veu, { autoAlpha: 0, duration: D, ease: EASE.io }, 0);
+    if (volta) tl.to(volta, { autoAlpha: 1, duration: DUR.media, ease: EASE.saida }, D * 0.55);
+  }
+
+  // Fechar pelo botão, pelo Esc ou pelo nome: volta no histórico se o case foi aberto por clique
+  function pedirFechar() {
+    if (!atual || ocupado) return;
+    if (history.state && history.state.case) {
+      history.back();
+    } else {
+      fecharCase();
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    }
+  }
+
+  // De onde a imagem sai: miniatura do hero, card do trabalho ou "próximo projeto"
+  function origemDe(a) {
+    return a.querySelector('.mini-moldura, .card-img, .proximo-img');
+  }
+
+  /* =========================================================
+     08. CLIQUES, TECLADO E HISTÓRICO
+     ========================================================= */
+  function ligarEventos() {
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (e.target.closest('.fechar')) { e.preventDefault(); pedirFechar(); return; }
+      var a = e.target.closest('a');
+      if (!a) return;
+      var caseId = a.getAttribute('data-case');
+      if (caseId) {
+        e.preventDefault();
+        voltarCapa(a);
+        esconderCursorCapa();
+        abrirCase(caseId, origemDe(a), { gatilho: a });
+        return;
+      }
+      if (a.hasAttribute('data-fechar')) { e.preventDefault(); pedirFechar(); return; }
+      var href = a.getAttribute('href') || '';
+      if (href.length > 1 && href.charAt(0) === '#' && !atual) {
+        var alvo = document.getElementById(href.slice(1));
+        if (alvo) {
+          e.preventDefault();
+          if (a.closest('.nav') && animar && !reduz) irComCortina(alvo);
+          else irPara(alvo);
+        }
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && atual) pedirFechar();
+      if (e.key === 'Tab') html.classList.add('teclado');   // contorno de foco só pra quem navega no teclado
+    });
+    document.addEventListener('pointerdown', function () { html.classList.remove('teclado'); }, true);
+
+    function pre(e) {
+      var a = e.target.closest && e.target.closest('[data-case]');
+      if (a) preCarregar(a.getAttribute('data-case'));
+    }
+    document.addEventListener('pointerover', pre);
+    document.addEventListener('focusin', pre);
+
+    window.addEventListener('popstate', function sincronizar() {
+      if (ocupado) { setTimeout(sincronizar, 200); return; }
+      var id = idDoHash();
+      if (id && id !== atual) {
+        if (atual) trocarCase(id, null);
+        else abrirCase(id, null, { push: false });
+      } else if (!id && atual) {
+        fecharCase();
+      }
+    });
+
+    window.addEventListener('load', function () {
+      if (temGSAP && !atual) ScrollTrigger.refresh();
+      // depois que tudo carregou, já deixa as capas do hero prontas pro voo
+      setTimeout(function () {
+        document.querySelectorAll('.mini[data-case]').forEach(function (a) { preCarregar(a.getAttribute('data-case')); });
+      }, 1200);
+    });
+  }
+
+  /* =========================================================
+     08b. CARROSSÉIS (case da Casablanca)
+     A fileira rola pro lado com snap. Com mouse, dá pra arrastar; ao soltar, para no slide mais perto.
+     ========================================================= */
+  function ligarCarrosseis() {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    document.querySelectorAll('.carrossel').forEach(function (c) {
+      c.classList.add('arrastavel');
+      var x0 = 0, s0 = 0, ativo = false, movido = false, ultX = 0, ultT = 0, vel = 0, volta = null;
+      c.addEventListener('pointerdown', function (e) {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        ativo = true; movido = false;
+        x0 = ultX = e.clientX; ultT = e.timeStamp; vel = 0;
+        s0 = c.scrollLeft;
+        clearTimeout(volta);
+        c.setPointerCapture(e.pointerId);
+      });
+      c.addEventListener('pointermove', function (e) {
+        if (!ativo) return;
+        var dx = e.clientX - x0;
+        if (!movido && Math.abs(dx) > 4) { movido = true; c.classList.add('arrastando'); }
+        if (!movido) return;
+        c.scrollLeft = s0 - dx;
+        var dt = e.timeStamp - ultT;
+        if (dt > 0) vel = (e.clientX - ultX) / dt;
+        ultX = e.clientX; ultT = e.timeStamp;
+      });
+      function solta() {
+        if (!ativo) return;
+        ativo = false;
+        if (!movido) return;
+        var slides = c.querySelectorAll('.slide');
+        var passo = slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : c.clientWidth;
+        var i = Math.round((c.scrollLeft - vel * 180) / passo);   // um empurrão na direção do arrasto
+        var x = Math.max(0, Math.min(c.scrollWidth - c.clientWidth, i * passo));
+        c.scrollTo({ left: x, behavior: reduz ? 'auto' : 'smooth' });
+        volta = setTimeout(function () { c.classList.remove('arrastando'); }, reduz ? 0 : 500);
+      }
+      c.addEventListener('pointerup', solta);
+      c.addEventListener('pointercancel', solta);
+      // um arrasto não vira clique
+      c.addEventListener('click', function (e) { if (movido) { e.preventDefault(); e.stopPropagation(); } }, true);
+    });
+  }
+
+  /* =========================================================
+     09. VÍDEOS: tocam só quando aparecem na tela
+     ========================================================= */
+  function ligarVideos() {
+    var videos = document.querySelectorAll('video[data-auto]');
+    if (reduz) { videos.forEach(function (v) { v.controls = true; }); return; }
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (en) {
+        var v = en.target;
+        if (en.isIntersecting) {
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        } else {
+          v.pause();
+        }
+      });
+    }, { threshold: 0.25 });
+    videos.forEach(function (v) { io.observe(v); });
+  }
+
+  /* =========================================================
+     09b. VÍDEOS COM SOM (case da Casablanca)
+     Tocam mudos em loop quando entram na tela e pausam quando saem.
+     O botão liga o som; só um vídeo fica com som por vez.
+     Com movimento reduzido: nada toca sozinho; aparece um botão de play no poster.
+     ========================================================= */
+  function ligarVideosComSom() {
+    var itens = [].slice.call(document.querySelectorAll('[data-video]'));
+    if (!itens.length) return;
+    var dados = itens.map(function (li) {
+      var v = li.querySelector('video');
+      v.controls = false;
+      v.muted = true;
+      var d = { v: v, som: li.querySelector('.video-som'), play: li.querySelector('.video-play') };
+      d.som.hidden = false;
+      if (reduz) d.play.hidden = false;
+      return d;
+    });
+    function rotulo(d) {
+      var ligado = !d.v.muted;
+      d.som.setAttribute('aria-pressed', ligado ? 'true' : 'false');
+      d.som.classList.toggle('ligado', ligado);
+      d.som.querySelector('span').textContent = ligado ? 'Desligar som' : 'Ligar som';
+    }
+    function silenciarOutros(atual) {
+      dados.forEach(function (d) { if (d !== atual && !d.v.muted) { d.v.muted = true; rotulo(d); } });
+    }
+    function tocar(d) {
+      var p = d.v.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+    dados.forEach(function (d) {
+      d.som.addEventListener('click', function () {
+        if (d.v.muted) { silenciarOutros(d); d.v.muted = false; tocar(d); }
+        else { d.v.muted = true; }
+        rotulo(d);
+      });
+      d.play.addEventListener('click', function () { silenciarOutros(d); d.v.muted = false; rotulo(d); tocar(d); });
+      d.v.addEventListener('play', function () { d.play.hidden = true; });
+      d.v.addEventListener('pause', function () { if (reduz) d.play.hidden = false; });
+      rotulo(d);
+    });
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (en) {
+        var d = dados.filter(function (x) { return x.v === en.target; })[0];
+        if (en.isIntersecting) { if (!reduz) tocar(d); }
+        else if (!d.v.paused) { d.v.pause(); }
+      });
+    }, { threshold: 0.35 });
+    dados.forEach(function (d) { io.observe(d.v); });
+  }
+
+  /* =========================================================
+     10. COPIAR E-MAIL E ANO NO RODAPÉ
+     ========================================================= */
+  function ligarCopiar() {
+    var b = document.querySelector('.copiar');
+    if (!b) return;
+    var email = b.getAttribute('data-email');
+    b.hidden = false;
+    b.addEventListener('click', function () {
+      function ok() {
+        b.textContent = 'Copiado';
+        aviso.textContent = 'E-mail copiado';
+        setTimeout(function () { b.textContent = 'Copiar e-mail'; aviso.textContent = ''; }, 2200);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(ok, function () { location.href = 'mailto:' + email; });
+      } else {
+        location.href = 'mailto:' + email;
+      }
+    });
+  }
+
+  function anoAtual() {
+    document.querySelectorAll('[data-ano]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+  }
+
+  /* =========================================================
+     11. INÍCIO
+     ========================================================= */
+  // Espera a Stack Sans (máx. 1,2 s) pra quebrar as linhas com a fonte certa
+  function esperarFontes(cb) {
+    var feito = false;
+    function vai() { if (!feito) { feito = true; cb(); } }
+    if (document.fonts && document.fonts.load) {
+      Promise.all([
+        document.fonts.load('700 1em "Stack Sans Headline"'),
+        document.fonts.load('400 1em "Stack Sans Text"')
+      ]).then(vai, vai);
+      setTimeout(vai, 1200);
+    } else {
+      vai();
+    }
+  }
+
+  function falhou(err) {
+    html.classList.remove('anima');
+    if (window.console && console.error) console.error(err);
+  }
+
+  function iniciar() {
+    // O navegador não tenta "devolver" posições antigas de rolagem no Voltar (briga com o Lenis)
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    prepararCamada();
+    configurarLenis();
+    if (temGSAP) {
+      var mm = gsap.matchMedia();
+      montarMagnetico(mm);
+      montarCursorCapa(mm);
+      montarGiroCards(mm);
+      montarFolhas(mm);
+    }
+    ligarCarrosseis();
+    ligarEventos();
+    ligarVideos();
+    ligarVideosComSom();
+    ligarCopiar();
+    anoAtual();
+
+    var inicial = idDoHash();
+    esperarFontes(function () {
+      try {
+        montarEsteira();
+        intro();
+        revelarHome();
+        titulosNaRolagem();
+        faixaViva();
+        montarGiro();
+        if (inicial) abrirCase(inicial, null, { push: false, instantaneo: true });
+        if (temGSAP) ScrollTrigger.refresh();
+      } catch (err) { falhou(err); }
+    });
+  }
+
+  try { iniciar(); } catch (err) { falhou(err); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+excluidos/
+prints/
+referencias/
+img/LEIA.md
+
+# arquivos de sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# anotações de trabalho e a assinatura antiga (não fazem parte do site)
+CLAUDE.md
+00-COMO-USAR.md
+01-prompt-diretor-de-arte.md
+02-prompt-construtor.md
+03-prompt-polimento-e-conserto.md
+04-BRIEFING.md
+image.png
+
+# brand book completo da Easy Lift (o site não usa; fica só no computador)
+img/easy-lift-brandbook/EasyLift_BrandBook_pagina-dupla.pdf
