@@ -167,7 +167,15 @@ html:not(.js) .card-link:focus-visible .card-texto::before,
    04. BARRA DO TOPO
    ========================================================= */
 .pagina{position:relative;z-index:1}
-.barra{position:absolute;top:0;left:0;right:0;z-index:5;padding-top:clamp(16px, 3.2vh, 32px)}
+.barra{position:absolute;top:0;left:0;right:0;z-index:30;padding-top:clamp(16px, 3.2vh, 32px)}
+/* Barra que volta na subida (JS: montarBarra). No topo: transparente sobre o hero, rola junto.
+   Passou da altura dela: fica fixa, escondida acima da tela. Rolando pra cima, desce com o fundo azul;
+   rolando pra baixo, sobe de novo. Ao chegar no topo, volta a ser a barra transparente (sobre o hero azul
+   a troca não aparece). Com movimento reduzido a transição vira instantânea (regra geral lá embaixo). */
+.barra.fixa{position:fixed;background:var(--azul);padding-bottom:clamp(16px, 3.2vh, 32px);transform:translateY(-100%);transition:transform .35s var(--ease-saida)}
+.barra.fixa.visivel,
+.teclado .barra.fixa:focus-within{transform:none}
+.barra.sem-transicao{transition:none}
 .barra .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .marca{font:700 22px/1 var(--f-titulo);text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap}
 .nav ul{display:flex;align-items:center;gap:clamp(18px, 2.4vw, 32px)}
@@ -650,11 +658,11 @@ html.case-fluxo .pagina{display:none}
       <div class="wrap">
         <div class="hero-meio">
           <div class="hero-topo">
-            <p class="rotulo hero-rotulo" data-intro data-altura-idioma data-i18n="hero.rotulo.1">Designer em formação · São Paulo</p>
-            <p class="hero-texto" data-intro data-altura-idioma data-i18n="head.description">Estudante de Design no Mackenzie e designer no Estúdio Cori. Faço marca, embalagem e ilustração.</p>
+            <p class="rotulo hero-rotulo" data-intro data-i18n="hero.rotulo.1">Designer em formação · São Paulo</p>
+            <p class="hero-texto" data-intro data-i18n="head.description">Estudante de Design no Mackenzie e designer no Estúdio Cori. Faço marca, embalagem e ilustração.</p>
           </div>
           <h1 class="manchete" id="manchete" data-intro data-i18n="hero.manchete.1">Oi,<br>eu sou o Arthur.</h1>
-          <p class="hero-sub" data-intro data-altura-idioma data-i18n="hero.hero-sub.1">Branding, embalagem e ilustração.</p>
+          <p class="hero-sub" data-intro data-i18n="hero.hero-sub.1">Branding, embalagem e ilustração.</p>
         </div>
 
         <div class="hero-pe">
@@ -1930,7 +1938,7 @@ html.case-fluxo .pagina{display:none}
   'use strict';
   var EN = {
    "head.title": "Arthur de Tomin · Portfolio",
-   "head.description": "I study Design at Mackenzie and I'm a designer at Estúdio Cori. I work on brands, packaging and illustration.",
+   "head.description": "I study Design at Mackenzie and work at Estúdio Cori on brands, packaging and illustration.",
    "geral.pular.1": "Skip to the work",
    "barra.aria.1": "Main",
    "barra.link.1": "Work",
@@ -2308,7 +2316,6 @@ html.case-fluxo .pagina{display:none}
     lang: inicial(),
     destino: null,   // durante a reanimação: o idioma que está entrando
     marcar: marcar,
-    texto: function (k, lang) { return lang === 'en' ? EN[k] : PT['html:' + k]; },   // texto de um data-i18n numa língua
     transicao: null, // o JS principal põe aqui a reanimação; sem ela (sem GSAP), a troca é na hora
     antes: [],    // o JS principal desfaz o SplitText aqui
     depois: [],   // e divide de novo aqui
@@ -2416,6 +2423,7 @@ html.case-fluxo .pagina{display:none}
 
   // Estado dos cases
   var atual = null, ocupado = false, gatilho = null, origemOculta = null, yHome = 0;
+  var atualizarBarra = function () {};   // montarBarra troca por a de verdade
   var splitsCase = [], ctxCase = null;
 
   // Textos que o JS escreve: passam pelo dicionário do idioma (script I18N, logo acima)
@@ -3238,6 +3246,7 @@ html.case-fluxo .pagina{display:none}
     if (atual) { trocarCase(id, origem); return; }
 
     ocupado = true;
+    atualizarBarra();
     atual = id;
     gatilho = opcoes.gatilho || null;
     var art = cases[id];
@@ -3316,6 +3325,7 @@ html.case-fluxo .pagina{display:none}
   function trocarCase(id, origem) {
     if (ocupado || !cases[id] || id === atual) return;
     ocupado = true;
+    atualizarBarra();
     var velho = cases[atual], novo = cases[id];
     try { history.replaceState({ case: id }, '', '#case-' + id); } catch (e) {}
     travarScroll(true);
@@ -3374,6 +3384,7 @@ html.case-fluxo .pagina{display:none}
   function fecharCase() {
     if (!atual || ocupado) return;
     ocupado = true;
+    atualizarBarra();
     var art = cases[atual];
     var volta = origemOculta;
     origemOculta = null;
@@ -3797,41 +3808,70 @@ html.case-fluxo .pagina{display:none}
     }, 0.35);
   }
 
-  // Textos do hero que mudam de número de linhas entre as línguas (ex.: o texto da direita tem 2 linhas
-  // em português e 3 em inglês no desktop) reservam a altura da versão mais alta. Assim a troca de idioma
-  // no topo não empurra a manchete nem a esteira de imagens.
-  function reservarAlturaIdioma() {
-    if (!window.I18N || !I18N.texto) return;
-    var els = [].slice.call(document.querySelectorAll('[data-altura-idioma]'));
-    if (!els.length) return;
-    // mede no próprio lugar: põe os textos de uma língua, lê as alturas, põe os da outra, lê de novo e devolve
-    // (tudo no mesmo passo de JS, sem a tela pintar no meio)
-    function medir() {
-      var orig = els.map(function (el) { return el.innerHTML; });
-      els.forEach(function (el) { el.style.minHeight = ''; });
-      var maior = els.map(function (el) { return el.offsetHeight; });
-      ['pt', 'en'].forEach(function (l) {
-        els.forEach(function (el) { var t = I18N.texto(el.getAttribute('data-i18n'), l); if (t != null) el.innerHTML = t; });
-        els.forEach(function (el, i) { maior[i] = Math.max(maior[i], el.offsetHeight); });
-      });
-      els.forEach(function (el, i) { el.innerHTML = orig[i]; });
-      els.forEach(function (el, i) { if (maior[i] > el.offsetHeight + 0.5) el.style.minHeight = maior[i] + 'px'; });
+  // Barra que volta na subida (ver o CSS de .barra.fixa)
+  function montarBarra() {
+    var barra = document.querySelector('.barra');
+    if (!barra) return;
+    var fixa = false, visivel = false, yAntes = window.scrollY, soma = 0;
+    // só conta a rolagem feita pela pessoa (roda, toque, teclado, barra de rolagem). O que o próprio site rola
+    // (volta do case, âncora da troca de idioma, menu) não mostra nem esconde a barra.
+    // (Esc ou clique no Fechar não contam: logo depois deles o próprio site ajusta a rolagem.)
+    var mexeu = -1e9, arrastando = false;
+    var TECLAS = ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '];
+    function marcar() { mexeu = Date.now(); }
+    window.addEventListener('wheel', marcar, { passive: true, capture: true });
+    window.addEventListener('touchstart', marcar, { passive: true, capture: true });
+    window.addEventListener('touchmove', marcar, { passive: true, capture: true });
+    window.addEventListener('keydown', function (e) { if (TECLAS.indexOf(e.key) >= 0) marcar(); }, true);
+    // clique na barra de rolagem do navegador (o alvo é o próprio html)
+    window.addEventListener('pointerdown', function (e) { if (e.target === document.documentElement) { arrastando = true; marcar(); } }, true);
+    window.addEventListener('pointerup', function () { arrastando = false; }, true);
+    // muda de estado sem animar (quando a barra já está fora da tela, ou no topo, onde a troca não aparece)
+    function semTransicao(fn) {
+      barra.classList.add('sem-transicao');
+      fn();
+      void barra.offsetHeight;
+      barra.classList.remove('sem-transicao');
     }
-    medir();
-    // e de novo quando as fontes terminam de chegar (se a Stack Sans demorar mais que a espera do início,
-    // a primeira medida sai com a fonte reserva)
-    if (document.fonts) {
-      if (document.fonts.ready) document.fonts.ready.then(medir);
-      if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', medir);
+    function mostrar(sim) {
+      if (visivel === sim) return;
+      visivel = sim;
+      barra.classList.toggle('visivel', sim);
     }
-    // só quando a largura muda de verdade (a troca de idioma também dispara "resize", e aí não pode medir de novo)
-    var largura = window.innerWidth, espera = null;
-    window.addEventListener('resize', function () {
-      if (window.innerWidth === largura) return;
-      largura = window.innerWidth;
-      clearTimeout(espera);
-      espera = setTimeout(medir, 150);
-    });
+    function atualizar() {
+      var y = window.scrollY, dy = y - yAntes;
+      yAntes = y;
+      // case abrindo, aberto ou fechando: a barra da home não aparece (o case tem o switch e o Fechar)
+      if (atual || ocupado) {
+        if (visivel) semTransicao(function () { mostrar(false); });
+        soma = 0;
+        return;
+      }
+      // troca de idioma: a âncora da rolagem mexe no scroll, e isso não é a pessoa rolando
+      if (window.I18N && I18N.destino) { soma = 0; return; }
+      if (!fixa) {
+        if (y > barra.offsetHeight) {
+          semTransicao(function () { fixa = true; barra.classList.add('fixa'); mostrar(false); });
+          soma = 0;
+        }
+        return;
+      }
+      if (y < 1) {
+        semTransicao(function () { fixa = false; barra.classList.remove('fixa'); mostrar(false); });
+        soma = 0;
+        return;
+      }
+      if (arrastando) marcar();
+      if (Date.now() - mexeu > 1200 || Math.abs(dy) > window.innerHeight * 0.5) { soma = 0; return; }   // rolagem do site ou pulo: não conta
+      if (!dy) return;
+      if ((dy > 0) !== (soma > 0)) soma = 0;
+      soma += dy;
+      if (soma <= -8) mostrar(true);
+      else if (soma >= 8) mostrar(false);
+    }
+    window.addEventListener('scroll', atualizar, { passive: true });
+    atualizarBarra = atualizar;   // os cases chamam ao começar a abrir ou fechar
+    atualizar();
   }
 
   function anoAtual() {
@@ -3879,12 +3919,12 @@ html.case-fluxo .pagina{display:none}
     ligarVideosComSom();
     ligarCopiar();
     ligarIdioma();
+    montarBarra();
     anoAtual();
 
     var inicial = idDoHash();
     esperarFontes(function () {
       try {
-        reservarAlturaIdioma();
         montarEsteira();
         intro();
         revelarHome();
