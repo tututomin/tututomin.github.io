@@ -172,9 +172,19 @@ html:not(.js) .card-link:focus-visible .card-texto::before,
 .marca{font:700 22px/1 var(--f-titulo);text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap}
 .nav ul{display:flex;align-items:center;gap:clamp(18px, 2.4vw, 32px)}
 .nav .link{font-size:16px;font-weight:500}
-/* Botão de idioma: pílula de contorno, mostra o idioma pra onde a pessoa vai (EN no português, PT no inglês) */
-.idioma{display:inline-flex;align-items:center;justify-content:center;min-width:3.4em;padding:.62em .9em;border:1.5px solid var(--offwhite);border-radius:999px;background:transparent;color:var(--offwhite);font:700 14px/1 var(--f-texto);letter-spacing:.04em;cursor:pointer;transition:background-color .25s, color .25s}
-@media (hover:hover){.idioma:hover{background:var(--offwhite);color:var(--azul)}}
+/* Switch de idioma: trilho em pílula com PT e EN; a bola off-white fica atrás da sigla ativa e desliza na troca.
+   aria-checked="true" = inglês. Na troca, as cores das siglas viram no meio do caminho da bola (classe .trocando, posta pelo JS). */
+.idioma{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;height:40px;padding:3px;border:1.5px solid var(--offwhite);border-radius:999px;background:transparent;font:700 13px/1 var(--f-texto);letter-spacing:.04em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.idioma-bola{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:var(--offwhite);transition:transform .45s var(--ease-saida)}
+.idioma[aria-checked="true"] .idioma-bola{transform:translateX(100%)}
+.idioma-sigla{position:relative;display:flex;align-items:center;justify-content:center;padding:0 .78em 0 .82em;color:var(--off-72);transition:color .2s}
+.idioma[aria-checked="false"] .idioma-pt,
+.idioma[aria-checked="true"] .idioma-en{color:var(--azul)}
+.idioma.trocando .idioma-sigla{transition:color .1s linear .17s}
+@media (hover:hover){
+  .idioma[aria-checked="false"]:hover .idioma-en,
+  .idioma[aria-checked="true"]:hover .idioma-pt{color:var(--offwhite)}
+}
 
 /* =========================================================
    05. HERO (modelo B: bloco de cor)
@@ -349,7 +359,10 @@ html.case-fluxo .pagina{display:none}
 .camada-barra{display:none}
 .js .camada-barra{display:block;position:sticky;top:0;z-index:3;height:0}
 /* O filete off-white faz o botão continuar visível quando passa pelos blocos azuis */
-.fechar{position:absolute;top:clamp(16px, 3.2vh, 32px);right:var(--margem);display:inline-flex;align-items:center;gap:10px;background:var(--azul);color:var(--offwhite);border:1.5px solid var(--offwhite);border-radius:999px;padding:12px 15px;font:700 15px/1 var(--f-texto)}
+.camada-acoes{position:absolute;top:clamp(16px, 3.2vh, 32px);right:var(--margem);display:flex;align-items:center;gap:10px}
+/* no case o switch ganha o fundo azul do Fechar, pra continuar visível sobre o off-white */
+.camada .idioma{background:var(--azul)}
+.fechar{display:inline-flex;align-items:center;gap:10px;background:var(--azul);color:var(--offwhite);border:1.5px solid var(--offwhite);border-radius:999px;padding:12px 15px;font:700 15px/1 var(--f-texto)}
 .fechar svg{width:12px;height:12px;transition:transform var(--t-media) var(--ease-saida)}
 @media (hover:hover){
   .fechar:hover svg{transform:rotate(90deg)}
@@ -525,6 +538,11 @@ html.case-fluxo .pagina{display:none}
 /* =========================================================
    14. CELULAR (até 767): 1 coluna, pensada, não só empilhada
    ========================================================= */
+/* celular estreito (menos de 375px): um ponto a menos pra barra caber (vem antes do bloco de 767px, por isso o "html" na frente) */
+@media (max-width:374px){
+  html .marca{font-size:14px}
+  html .barra .botao{font-size:14px;padding:.9em .8em}
+}
 @media (max-width:767px){
   :root{--raio:10px;--g-img:10px;--raio-folha:18px;--quadro-h:56vh}
   /* Manchete em três linhas ("OI," / "EU SOU O" / "ARTHUR."): "EU SOU O" mede 4,1em, então 24,1cqi quase enche
@@ -536,8 +554,13 @@ html.case-fluxo .pagina{display:none}
 
   /* Topo: fica o nome e o botão */
   .nav .nav-sec{display:none}
-  .marca{font-size:17px}
+  /* barra no celular: marca, switch e "Bora conversar" na mesma linha, todos com uns 40px de altura */
+  .marca{font-size:15px}
   .botao{padding:.7em .95em}
+  .barra .wrap,
+  .nav ul{gap:8px}
+  .barra .botao{font-size:15px;padding:.8em .8em}
+  .idioma-sigla{padding:0 .5em 0 .54em}
 
 
   /* Título: etiquetas menores, encostadas na borda das linhas, pra palavra continuar legível */
@@ -611,7 +634,7 @@ html.case-fluxo .pagina{display:none}
         <ul>
           <li class="nav-sec"><a class="link" href="#trabalho" data-i18n="barra.link.1">Trabalho</a></li>
           <li class="nav-sec"><a class="link" href="#sobre" data-i18n="barra.link.2">Sobre</a></li>
-          <li><button class="idioma" type="button" aria-label="Ver o site em inglês">EN</button></li>
+          <li><button class="idioma" type="button" role="switch" aria-checked="false" aria-label="Inglês"><span class="idioma-bola" aria-hidden="true"></span><span class="idioma-sigla idioma-pt" aria-hidden="true">PT</span><span class="idioma-sigla idioma-en" aria-hidden="true">EN</span></button></li>
           <li><a class="botao" href="#contato" data-magnetico data-i18n="barra.botao.1">Bora conversar</a></li>
         </ul>
       </nav>
@@ -627,11 +650,11 @@ html.case-fluxo .pagina{display:none}
       <div class="wrap">
         <div class="hero-meio">
           <div class="hero-topo">
-            <p class="rotulo hero-rotulo" data-intro data-i18n="hero.rotulo.1">Designer em formação · São Paulo</p>
-            <p class="hero-texto" data-intro data-i18n="head.description">Estudante de Design no Mackenzie e designer no Estúdio Cori. Faço marca, embalagem e ilustração.</p>
+            <p class="rotulo hero-rotulo" data-intro data-altura-idioma data-i18n="hero.rotulo.1">Designer em formação · São Paulo</p>
+            <p class="hero-texto" data-intro data-altura-idioma data-i18n="head.description">Estudante de Design no Mackenzie e designer no Estúdio Cori. Faço marca, embalagem e ilustração.</p>
           </div>
           <h1 class="manchete" id="manchete" data-intro data-i18n="hero.manchete.1">Oi,<br>eu sou o Arthur.</h1>
-          <p class="hero-sub" data-intro data-i18n="hero.hero-sub.1">Branding, embalagem e ilustração.</p>
+          <p class="hero-sub" data-intro data-altura-idioma data-i18n="hero.hero-sub.1">Branding, embalagem e ilustração.</p>
         </div>
 
         <div class="hero-pe">
@@ -936,7 +959,10 @@ html.case-fluxo .pagina{display:none}
   <div class="camada-in">
 
     <div class="camada-barra">
+      <div class="camada-acoes">
+      <button class="idioma" type="button" role="switch" aria-checked="false" aria-label="Inglês"><span class="idioma-bola" aria-hidden="true"></span><span class="idioma-sigla idioma-pt" aria-hidden="true">PT</span><span class="idioma-sigla idioma-en" aria-hidden="true">EN</span></button>
       <button class="fechar" type="button" data-i18n-txt="camada.fechar.1">Fechar<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      </div>
     </div>
 
     <!-- ===================== CASE 01: EASY LIFT (img/easy-lift-paginas/) ===================== -->
@@ -2222,7 +2248,7 @@ html.case-fluxo .pagina{display:none}
   // Textos que o JS principal escreve na hora (som dos vídeos, copiar e-mail)
   var FRASES = {"Desligar som":"Sound off","Ligar som":"Sound on","Copiado":"Copied","E-mail copiado":"Email copied","Copiar e-mail":"Copy email"};
   var WHATS = { pt: 'Oi, Arthur! Vi seu portfólio.', en: 'Hi, Arthur! I saw your portfolio.' };
-  var BOTAO = { pt: ['EN', 'Ver o site em inglês'], en: ['PT', 'View the site in Portuguese'] };
+  var ROTULO = { pt: 'Inglês', en: 'English' };   // nome do switch (ligado = inglês), no idioma da página
   var TIPOS = [['data-i18n', 'html'], ['data-i18n-txt', 'txt'], ['data-i18n-alt', 'alt'], ['data-i18n-aria', 'aria-label'], ['data-i18n-content', 'content']];
   var d = document, PT = {};
 
@@ -2260,11 +2286,13 @@ html.case-fluxo .pagina{display:none}
     d.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (a) {
       a.href = a.href.split('?')[0] + '?text=' + encodeURIComponent(WHATS[lang]);
     });
-    d.querySelectorAll('.idioma').forEach(function (b) {
-      b.textContent = BOTAO[lang][0];
-      b.setAttribute('aria-label', BOTAO[lang][1]);
-      b.setAttribute('lang', en ? 'pt-BR' : 'en');
-    });
+    marcar(lang);
+    d.querySelectorAll('.idioma').forEach(function (b) { b.setAttribute('aria-label', ROTULO[lang]); });
+  }
+
+  // Posição do switch (a bola anda assim que a troca começa, antes dos textos mudarem)
+  function marcar(lang) {
+    d.querySelectorAll('.idioma').forEach(function (b) { b.setAttribute('aria-checked', lang === 'en' ? 'true' : 'false'); });
   }
 
   function inicial() {
@@ -2278,6 +2306,10 @@ html.case-fluxo .pagina{display:none}
 
   var I18N = window.I18N = {
     lang: inicial(),
+    destino: null,   // durante a reanimação: o idioma que está entrando
+    marcar: marcar,
+    texto: function (k, lang) { return lang === 'en' ? EN[k] : PT['html:' + k]; },   // texto de um data-i18n numa língua
+    transicao: null, // o JS principal põe aqui a reanimação; sem ela (sem GSAP), a troca é na hora
     antes: [],    // o JS principal desfaz o SplitText aqui
     depois: [],   // e divide de novo aqui
     t: function (pt) { return (I18N.lang === 'en' && FRASES[pt]) || pt; },
@@ -2298,7 +2330,9 @@ html.case-fluxo .pagina{display:none}
   aplicar(I18N.lang);
   d.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.idioma');
-    if (b) I18N.trocar(I18N.lang === 'en' ? 'pt' : 'en');
+    if (!b) return;
+    var alvo = (I18N.destino || I18N.lang) === 'en' ? 'pt' : 'en';
+    if (I18N.transicao) I18N.transicao(alvo); else I18N.trocar(alvo);
   });
 })();
 </script>
@@ -3611,7 +3645,8 @@ html.case-fluxo .pagina{display:none}
     var refazer = [], ancora = null, ancoraTopo = 0;
     I18N.antes.push(function () {
       // o bloco que a pessoa está lendo (a 30% da tela) fica parado, mesmo que o texto acima mude de altura
-      var el = document.elementFromPoint(window.innerWidth / 2, window.innerHeight * 0.3);
+      // no topo da página fica no topo (a barra, com o switch que acabou de ser clicado, não sobe)
+      var el = window.scrollY < 2 ? null : document.elementFromPoint(window.innerWidth / 2, window.innerHeight * 0.3);
       ancora = el ? (el.closest('p, h1, h2, h3, li, figure, .moldura, section, article') || el) : null;
       ancoraTopo = ancora ? ancora.getBoundingClientRect().top : 0;
       refazer = [];
@@ -3637,6 +3672,165 @@ html.case-fluxo .pagina{display:none}
         b.querySelector('span').textContent = t(b.classList.contains('ligado') ? 'Desligar som' : 'Ligar som');
       });
       window.dispatchEvent(new Event('resize'));
+    });
+    if (animar) I18N.transicao = reanimarIdioma;
+  }
+
+  /* Reanimação da troca de idioma: só o que está na tela. Os títulos descem pra dentro da máscara,
+     textos e rótulos somem, os textos trocam escondidos (com a âncora de rolagem de sempre) e tudo
+     entra de novo como na abertura do site. O que está fora da tela troca na hora.
+     Saída 0,35 s + entrada 0,8 s. Durante a troca a rolagem fica parada e o switch guarda no máximo
+     um pedido. Com movimento reduzido: só cross-fade (0,2 s + 0,2 s). */
+  var SEL_TITULO = '.manchete, [data-titulo], .card-nome';
+  var idiomaOcupado = false, idiomaFila = null;
+
+  function naTela(el) {
+    var r = el.getBoundingClientRect();
+    return (r.width > 0 || r.height > 0) && r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth;
+  }
+  function porAltura(a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; }
+  function fecharMascaras(split) {
+    (split.masks || []).forEach(function (m) { m.style.overflow = 'hidden'; });
+  }
+  function semRolar(e) { e.preventDefault(); }
+  function semTeclaDeRolar(e) {
+    if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].indexOf(e.key) < 0) return;
+    if (e.target.closest && e.target.closest('button, a, input, textarea, select')) return;
+    e.preventDefault();
+  }
+  function travarIdioma(sim) {
+    travarScroll(sim);
+    var f = sim ? 'addEventListener' : 'removeEventListener';
+    window[f]('wheel', semRolar, { passive: false });
+    window[f]('touchmove', semRolar, { passive: false });
+    window[f]('keydown', semTeclaDeRolar);
+  }
+
+  function reanimarIdioma(alvo) {
+    if (idiomaOcupado) { idiomaFila = alvo; return; }
+    if (alvo === I18N.lang) return;
+    // no meio do voo de um case não dá pra animar por cima: troca na hora
+    if (ocupado) { I18N.marcar(alvo); I18N.trocar(alvo); return; }
+    idiomaOcupado = true;
+    I18N.destino = alvo;
+    var botoes = document.querySelectorAll('.idioma');
+    botoes.forEach(function (b) { b.classList.add('trocando'); });
+    I18N.marcar(alvo);
+    gsap.delayedCall(0.5, function () { botoes.forEach(function (b) { b.classList.remove('trocando'); }); });
+    travarIdioma(true);
+
+    // o que está na tela agora
+    var raizes = atual ? [cases[atual], document.querySelector('.camada-barra')] : [pagina];
+    function dentro(el) { return raizes.some(function (r) { return r && r.contains(el); }); }
+    var titulos = [], textos = [];
+    document.querySelectorAll(SEL_TITULO).forEach(function (el) {
+      if (!dentro(el) || !naTela(el)) return;
+      if (reduz) { if (getComputedStyle(el).visibility !== 'hidden') titulos.push(el); }
+      else if (el._split && el._subiu) titulos.push(el);   // título que ainda não entrou fica com a entrada dele
+    });
+    document.querySelectorAll('[data-i18n], [data-i18n-txt], .video-som span').forEach(function (el) {
+      if (!dentro(el) || el.closest(SEL_TITULO) || el.closest('.faixa') || !naTela(el)) return;
+      if (getComputedStyle(el).visibility === 'hidden') return;   // ainda vai aparecer com a rolagem
+      if (textos.some(function (p) { return p.contains(el); })) return;
+      textos.push(el);
+    });
+    var trilho = document.querySelector('.faixa-trilho');
+    if (!atual && trilho && naTela(trilho)) textos.push(trilho);   // a faixa esmaece junto com os textos
+    textos.sort(porAltura);
+    titulos.sort(porAltura);
+    // opacidade de cada um, pra voltar exatamente como estava
+    var opac = textos.map(function (el) { return gsap.getProperty(el, 'opacity'); });
+    var estilo = textos.map(function (el) { return el.style.opacity; });
+    var opacT = titulos.map(function (el) { return gsap.getProperty(el, 'opacity'); });
+    var estiloT = titulos.map(function (el) { return el.style.opacity; });
+
+    function fim() {
+      if (!reduz) titulos.forEach(function (el) { if (el._split) abrirMascaras(el._split); });
+      textos.forEach(function (el, i) { el.style.opacity = estilo[i]; });
+      if (reduz) titulos.forEach(function (el, i) { el.style.opacity = estiloT[i]; });
+      idiomaOcupado = false;
+      I18N.destino = null;
+      travarIdioma(false);
+      var f = idiomaFila;
+      idiomaFila = null;
+      if (f && f !== I18N.lang) reanimarIdioma(f);
+    }
+
+    var sai = gsap.timeline();
+    if (reduz) {
+      var todos = titulos.concat(textos);
+      if (todos.length) sai.to(todos, { opacity: 0, duration: 0.2, ease: 'none' }, 0);
+      sai.add(function () {
+        I18N.trocar(alvo);
+        var volta = gsap.timeline({ onComplete: fim });
+        if (titulos.length) volta.to(titulos, { opacity: function (i) { return opacT[i]; }, duration: 0.2, ease: 'none' }, 0);
+        if (textos.length) volta.to(textos, { opacity: function (i) { return opac[i]; }, duration: 0.2, ease: 'none' }, 0);
+        if (!todos.length) volta.set({}, {}, 0.2);
+      }, 0.2);
+      return;
+    }
+
+    // saída (0,35 s): linhas descem pra dentro da máscara, textos somem. 120% (como na entrada), e não 110%:
+    // a máscara tem 0,12em de respiro embaixo (por causa dos acentos) e com 110% o topo da linha ainda aparecia
+    var linhas = [];
+    titulos.forEach(function (el) { fecharMascaras(el._split); linhas = linhas.concat(el._split.lines); });
+    if (linhas.length) sai.to(linhas, { yPercent: 120, duration: 0.28, ease: 'power2.in', stagger: { amount: Math.min(0.07, 0.02 * (linhas.length - 1)) } }, 0);
+    if (textos.length) sai.to(textos, { opacity: 0, duration: 0.25, ease: 'power1.in' }, 0);
+    sai.add(function () {
+      // troca escondido; os títulos que mudaram de texto são divididos de novo e as linhas novas
+      // já nascem dentro da máscara (no mesmo quadro, sem piscar o idioma novo)
+      I18N.trocar(alvo);
+      var novas = [];
+      titulos.forEach(function (el) {
+        if (!el._split) return;
+        fecharMascaras(el._split);
+        gsap.set(el._split.lines, { yPercent: 120 });
+        novas = novas.concat(el._split.lines);
+      });
+      novas.sort(porAltura);
+      var n = novas.length;
+      // entrada (0,8 s): mesma curva da manchete na abertura; os textos voltam logo depois, de cima pra baixo
+      var entra = gsap.timeline({ onComplete: fim });
+      if (n) entra.to(novas, { yPercent: 0, duration: 0.62, ease: EASE.saida, stagger: n > 1 ? Math.min(0.1, 0.18 / (n - 1)) : 0 }, 0);
+      if (textos.length) entra.to(textos, { opacity: function (i) { return opac[i]; }, duration: 0.45, ease: EASE.saida, stagger: { amount: textos.length > 1 ? 0.15 : 0 } }, 0.15);
+      entra.set({}, {}, 0.8);
+    }, 0.35);
+  }
+
+  // Textos do hero que mudam de número de linhas entre as línguas (ex.: o texto da direita tem 2 linhas
+  // em português e 3 em inglês no desktop) reservam a altura da versão mais alta. Assim a troca de idioma
+  // no topo não empurra a manchete nem a esteira de imagens.
+  function reservarAlturaIdioma() {
+    if (!window.I18N || !I18N.texto) return;
+    var els = [].slice.call(document.querySelectorAll('[data-altura-idioma]'));
+    if (!els.length) return;
+    // mede no próprio lugar: põe os textos de uma língua, lê as alturas, põe os da outra, lê de novo e devolve
+    // (tudo no mesmo passo de JS, sem a tela pintar no meio)
+    function medir() {
+      var orig = els.map(function (el) { return el.innerHTML; });
+      els.forEach(function (el) { el.style.minHeight = ''; });
+      var maior = els.map(function (el) { return el.offsetHeight; });
+      ['pt', 'en'].forEach(function (l) {
+        els.forEach(function (el) { var t = I18N.texto(el.getAttribute('data-i18n'), l); if (t != null) el.innerHTML = t; });
+        els.forEach(function (el, i) { maior[i] = Math.max(maior[i], el.offsetHeight); });
+      });
+      els.forEach(function (el, i) { el.innerHTML = orig[i]; });
+      els.forEach(function (el, i) { if (maior[i] > el.offsetHeight + 0.5) el.style.minHeight = maior[i] + 'px'; });
+    }
+    medir();
+    // e de novo quando as fontes terminam de chegar (se a Stack Sans demorar mais que a espera do início,
+    // a primeira medida sai com a fonte reserva)
+    if (document.fonts) {
+      if (document.fonts.ready) document.fonts.ready.then(medir);
+      if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', medir);
+    }
+    // só quando a largura muda de verdade (a troca de idioma também dispara "resize", e aí não pode medir de novo)
+    var largura = window.innerWidth, espera = null;
+    window.addEventListener('resize', function () {
+      if (window.innerWidth === largura) return;
+      largura = window.innerWidth;
+      clearTimeout(espera);
+      espera = setTimeout(medir, 150);
     });
   }
 
@@ -3690,6 +3884,7 @@ html.case-fluxo .pagina{display:none}
     var inicial = idDoHash();
     esperarFontes(function () {
       try {
+        reservarAlturaIdioma();
         montarEsteira();
         intro();
         revelarHome();
