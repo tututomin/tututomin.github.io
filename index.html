@@ -445,6 +445,14 @@ html.case-fluxo .pagina{display:none}
 .linha--pequenas .linha-itens{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr))}
 .linha--pequenas .moldura{aspect-ratio:1;background:#fff}
 .linha--pequenas .moldura img{object-fit:scale-down}
+/* D'Avila, mockup 16 (calendário em cavalete): no desktop a moldura não passa de 82vh e corta só o fundo cinza.
+   O calendário vai da linha 211 à 964 da foto (de 1120), mais perto de baixo; por isso o recorte centraliza no calendário (59%), não no meio da foto.
+   O piso de 57cqi garante o calendário inteiro, com folga, em telas baixas. Sem parallax no desktop (ver JS). */
+@media (min-width:768px){
+  .linha--calendario .item{container-type:inline-size}
+  .linha--calendario .moldura{width:100%;max-height:max(82vh, 57cqi)}
+  .linha--calendario .moldura img{object-position:50% 59%}
+}
 /* Carrossel: fileira que rola pro lado (snap) e sangra até a borda direita da tela */
 .carrossel{margin-right:calc(50% - 50vw);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
 .carrossel::-webkit-scrollbar{display:none}
@@ -816,7 +824,7 @@ html.case-fluxo .pagina{display:none}
               <span class="card-img"><span class="card-zoom"><img class="foco-esq" src="img/tres-marias/01-foto-acesa-1.jpg" width="2000" height="1125" loading="lazy" alt=""></span></span>
               <span class="card-texto">
                 <span class="card-titulos">
-                  <span class="card-nome">Luminária Três Marias</span>
+                  <span class="card-nome" data-i18n="tres-marias.nome">Luminária Três Marias</span>
                   <span class="card-setor" data-i18n="produto.card-setor.1">Design de produto</span>
                 </span>
                 <span class="card-seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span>
@@ -1468,7 +1476,7 @@ html.case-fluxo .pagina{display:none}
               <p class="c-texto" data-fade data-i18n="davila.c-texto.3">Também desenhei o calendário de mesa de 2027 do escritório, com as ondas e o vinho da identidade. Os dois semestres ficam na mesma folha, que dobra e vira cavalete, e o lado de fora leva a marca.</p>
             </div>
           </div>
-          <figure class="linha linha--cheia">
+          <figure class="linha linha--cheia linha--calendario">
             <div class="linha-itens">
               <div class="item" style="--r:1.2518"><div class="moldura" data-imagem><img src="img/davila/16-calendario-cavalete-semestre.jpg" width="1402" height="1120" loading="lazy" decoding="async" alt="Mockup do calendário de mesa 2027 em cavalete, aberto no segundo semestre" data-i18n-alt="davila.alt.13"></div></div>
             </div>
@@ -1610,7 +1618,7 @@ html.case-fluxo .pagina{display:none}
             <h2 class="c-titulo" id="t-arymax" tabindex="-1" data-titulo>Arymax</h2>
             <p class="c-frase" data-i18n="arymax.c-frase.1">Cuidado é trabalho.</p>
             <dl class="ficha">
-              <div><dt data-i18n="easy-lift.dt.1">Cliente</dt><dd>Fundação Arymax</dd></div>
+              <div><dt data-i18n="easy-lift.dt.1">Cliente</dt><dd data-i18n="arymax.dd.1">Fundação Arymax</dd></div>
               <div><dt data-i18n="easy-lift.dt.2">Ano</dt><dd>2026</dd></div>
               <div><dt data-i18n="easy-lift.dt.3">Escopo</dt><dd data-i18n="arymax.dd.2">Ilustração, infografia, peças de evento</dd></div>
             </dl>
@@ -1689,7 +1697,7 @@ html.case-fluxo .pagina{display:none}
           <span class="wrap grade proximo-in">
             <span class="proximo-texto">
               <span class="c-titulinho" data-i18n="easy-lift.c-titulinho.2">Próximo projeto</span>
-              <span class="proximo-nome">Luminária Três Marias<svg class="proximo-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h18M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span>
+              <span class="proximo-nome" data-i18n-txt="tres-marias.nome">Luminária Três Marias<svg class="proximo-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h18M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span>
             </span>
             <span class="proximo-img"><img class="clareia" src="img/tres-marias/01-foto-acesa-1.jpg" width="2000" height="1125" loading="lazy" alt=""></span>
           </span>
@@ -1704,7 +1712,7 @@ html.case-fluxo .pagina{display:none}
           <div class="c-topo"><a class="marca" href="#topo" data-fechar>Arthur Tomin</a></div>
           <div class="grade c-cabeca">
             <p class="c-num" aria-hidden="true">07</p>
-            <h2 class="c-titulo" id="t-tres-marias" tabindex="-1" data-titulo>Luminária Três Marias</h2>
+            <h2 class="c-titulo" id="t-tres-marias" tabindex="-1" data-titulo data-i18n="tres-marias.nome">Luminária Três Marias</h2>
             <p class="c-frase" data-i18n="tres-marias.c-frase.1">Três lados, três pessoas, três luzes.</p>
             <dl class="ficha">
               <div><dt data-i18n="easy-lift.dt.1">Cliente</dt><dd data-i18n="tres-marias.dd.1">Projeto de faculdade</dd></div>
@@ -1926,6 +1934,8 @@ html.case-fluxo .pagina{display:none}
    "produto.produto-nota.1": "Objects I designed in college",
    "produto.card-setor.1": "Product design",
    "produto.card-nome.2": "MMA Glove",
+   "tres-marias.nome": "Três Marias Lamp",
+   "arymax.dd.1": "Arymax Foundation",
    "sobre.titulo-grande.1": "A bit about me",
    "sobre.alt.1": "Arthur de Tomin smiling, wearing glasses and a black hoodie",
    "sobre.sobre-lead.1": "I'm Arthur, in my 6th semester of Design at Mackenzie and focusing on branding. I work at Estúdio Cori, where I do identity, social media, illustration and video for a restaurant, a law firm, a broadcast company and a foundation. After branding, I want to move into packaging.",
@@ -2149,7 +2159,7 @@ html.case-fluxo .pagina{display:none}
    "arymax.c-frase.1": "Care is work.",
    "arymax.dd.2": "Illustration, infographics, event materials",
    "arymax.alt.1": "Mustard invitation for the Dialogues on the Care Economy in Brazil event",
-   "arymax.c-texto.1": "Fundação Arymax put together the event \"Diálogos sobre a Economia do Cuidado no Brasil\" (Dialogues on the Care Economy in Brazil) to talk about who takes care of children, older people and people with disabilities. One in four Brazilians works in this sector, but people still see care as a household chore, not as a profession.",
+   "arymax.c-texto.1": "Arymax Foundation put together the event \"Diálogos sobre a Economia do Cuidado no Brasil\" (Dialogues on the Care Economy in Brazil) to talk about who takes care of children, older people and people with disabilities. One in four Brazilians works in this sector, but people still see care as a household chore, not as a profession.",
    "arymax.alt.2": "Green invitation",
    "arymax.alt.3": "Orange invitation",
    "arymax.legenda.1": "Green and orange invitations and the save the date",
@@ -2173,7 +2183,7 @@ html.case-fluxo .pagina{display:none}
    "arymax.dt.5": "Illustration and infographics",
    "tres-marias.c-frase.1": "Three sides, three people, three lights.",
    "tres-marias.dd.1": "College project",
-   "tres-marias.alt.1": "Two photos of the Luminária Três Marias lit up",
+   "tres-marias.alt.1": "Two photos of the Três Marias Lamp lit up",
    "tres-marias.c-texto.1": "The brief asked for a lamp with a modernist language, using Niemeyer and Le Corbusier as references.",
    "tres-marias.legenda.1": "The finished piece, lit up",
    "tres-marias.alt.3": "Three photos of the lamp lit up",
@@ -3020,6 +3030,8 @@ html.case-fluxo .pagina{display:none}
         // Fora: posts, pequenas, ilustrações, o feed do D'Avila (print de tela, não pode cortar), carrosséis e vídeos. A imagem fica 8% mais alta pra não abrir borda.
         art.querySelectorAll('.c-fluxo .moldura').forEach(function (m) {
           if (m.closest('.linha--posts, .linha--pequenas, .linha--ilustras, .linha--feed, .carrossel, .videos')) return;
+          // Mockup 16 do D'Avila: no desktop a moldura já corta o fundo até perto do calendário; o parallax cortaria a borda dele.
+          if (m.closest('.linha--calendario') && window.matchMedia('(min-width: 768px)').matches) return;
           var img = m.querySelector('img');
           if (!img) return;
           gsap.set(img, { top: '-4%', height: '108%' });
